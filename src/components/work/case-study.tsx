@@ -58,7 +58,7 @@ const fileIcon = (
   </svg>
 );
 
-const tabRot = [1, -1, 0.8, -0.6, 1.2, -0.8];
+const tabRot = [1, -1, 0.8, -0.6, 1.2, -0.8, 0.6, -1.2, 0.9];
 
 /* ───────────────────────── crumb + file-tab switcher ───────────────────────── */
 function Switcher({ p }: { p: Project }) {
@@ -76,7 +76,7 @@ function Switcher({ p }: { p: Project }) {
           cd ..
         </Link>
         <span className="mono" style={{ fontSize: "0.875rem", color: "#4A4A4A", overflowWrap: "anywhere" }}>
-          ~/abhay/projects/<b style={{ color: INK, background: "#FFD23F", padding: "0.0625rem 0.375rem", borderRadius: "0.25rem" }}>{p.file}</b> · {p.size} · case study {p.num} of 06
+          ~/abhay/projects/<b style={{ color: INK, background: "#FFD23F", padding: "0.0625rem 0.375rem", borderRadius: "0.25rem" }}>{p.file}</b> · {p.size} · case study {p.num} of {String(projects.length).padStart(2, "0")}
         </span>
       </div>
 
@@ -97,7 +97,7 @@ function Switcher({ p }: { p: Project }) {
       </nav>
       <div style={{ height: "0.1875rem", background: INK, borderRadius: "0.125rem" }} />
       <p className="mono" style={{ margin: "1rem 0 0 0.75rem", fontSize: "0.8125rem", color: "#4A4A4A" }}>
-        6 files open · click a tab, or use prev / next at the bottom of the page
+        {projects.length} files open · click a tab, or use prev / next at the bottom of the page
       </p>
     </section>
   );
@@ -131,12 +131,14 @@ function Hero({ p }: { p: Project }) {
             &gt; {p.result}
           </p>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginTop: "2.5rem" }}>
-            <a className="btn" href={p.liveHref} target="_blank" rel="noreferrer" style={{ ...heroBtn, background: "#2F47D9", color: "#fff" }}>
-              <svg aria-hidden="true" width="1.25rem" height="1.25rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17L17 7M8 7h9v9" />
-              </svg>
-              Live · {p.liveLabel}
-            </a>
+            {p.liveHref && (
+              <a className="btn" href={p.liveHref} target="_blank" rel="noreferrer" style={{ ...heroBtn, background: "#2F47D9", color: "#fff" }}>
+                <svg aria-hidden="true" width="1.25rem" height="1.25rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg>
+                Live · {p.liveLabel}
+              </a>
+            )}
             <a className="btn" href={p.srcHref} target="_blank" rel="noreferrer" style={{ ...heroBtn, background: "#fff", color: INK }}>
               <svg aria-hidden="true" width="1.25rem" height="1.25rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />

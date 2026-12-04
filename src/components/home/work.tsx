@@ -5,7 +5,7 @@ import { useState, type CSSProperties } from "react";
 import { Win } from "@/components/win";
 import { Reveal } from "@/components/reveal";
 import { featured, flags, projects, type Filter, type HomeProject } from "@/data/home";
-import { LedgerlyCard, PatchworkCard, ReadmePreview, ReadmePreviewM } from "./previews";
+import { FeaturedPreview, ReadmePreview, ReadmePreviewM } from "./previews";
 import { FileIcon, SecHead, tilt } from "./ui";
 
 const flagStyle = (on: boolean, bg: string, fg: string, rot: number): CSSProperties =>
@@ -26,7 +26,7 @@ function FeaturedCard({ f }: { f: HomeProject }) {
       barRight={<span style={{ background: "#121212", color: "#FFD23F", borderRadius: "62.4375rem", padding: "0.1875rem 0.625rem", fontSize: "0.6875rem" }}>pinned</span>}
       style={tilt(f.tilt, { display: "flex", flexDirection: "column", minWidth: 0, position: "relative", cursor: "pointer" })}
     >
-      <div style={{ height: "23.75rem", position: "relative", overflow: "hidden", borderBottom: "0.1875rem solid #121212" }}>{f.id === "ledgerly" ? <LedgerlyCard /> : <PatchworkCard />}</div>
+      <div style={{ height: "23.75rem", position: "relative", overflow: "hidden", borderBottom: "0.1875rem solid #121212" }}><FeaturedPreview id={f.id} /></div>
       <div style={{ padding: "2.125rem 2.375rem 2.5rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
           <span className="mono" style={{ fontSize: "0.875rem", fontWeight: 700 }}>
@@ -60,7 +60,7 @@ function FeaturedCard({ f }: { f: HomeProject }) {
 
 export function Work() {
   const [filter, setFilter] = useState<Filter>("all");
-  const [sel, setSel] = useState<HomeProject["id"]>("ledgerly");
+  const [sel, setSel] = useState<HomeProject["id"]>("orbi");
 
   const vis = projects.filter((p) => filter === "all" || p.type === filter);
   const cur = vis.find((p) => p.id === sel) ?? vis[0];
@@ -78,7 +78,7 @@ export function Work() {
               </SecHead>
             </div>
             <p style={{ margin: 0, maxWidth: "27.5rem", fontSize: "1.1875rem", lineHeight: 1.5 }}>
-              Six projects, from a CLI that greps 10 GB in two seconds to a whiteboard 200 people can edit at once. Two pinned. The rest live in the file explorer.
+              Nine AI projects, from a voice agent that runs your PC to a browser agent that proves a demo works. Two pinned. The rest live in the file explorer.
             </p>
           </div>
         </Reveal>

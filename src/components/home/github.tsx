@@ -112,10 +112,12 @@ export function GitHub() {
                   <span style={{ width: "0.875rem", height: "0.875rem", borderRadius: "50%", border: "0.125rem solid #121212", display: "inline-block", background: r.lc }} />
                   {r.lang}
                 </span>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3125rem" }}>
-                  <StarIcon />
-                  {r.stars}
-                </span>
+                {r.stars !== "0" && (
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3125rem" }}>
+                    <StarIcon />
+                    {r.stars}
+                  </span>
+                )}
               </div>
             </a>
           ))}
@@ -158,10 +160,12 @@ export function GitHub() {
                 <b className="mono" style={{ fontSize: "0.9375rem" }}>
                   {r.name}
                 </b>
-                <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: "0.25rem", fontWeight: 700, fontSize: "0.875rem" }}>
-                  <StarIcon size={15} />
-                  {r.stars}
-                </span>
+                {r.stars !== "0" && (
+                  <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: "0.25rem", fontWeight: 700, fontSize: "0.875rem" }}>
+                    <StarIcon size={15} />
+                    {r.stars}
+                  </span>
+                )}
               </div>
               <p style={{ margin: "0.5rem 0 0.625rem", fontSize: "0.9375rem", lineHeight: 1.4 }}>{r.mDesc}</p>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: 700 }}>

@@ -79,7 +79,7 @@ export function Hero() {
                 {prompt} <b>~</b> % figlet -f block &quot;abhay&quot;
               </div>
               <h1 style={{ margin: "1.75rem 0 1.75rem", fontWeight: 700 }}>
-                <span className="sr">Abhay Agarwal — Full-stack Software Engineer</span>
+                <span className="sr">Abhay Agarwal — AI Engineer</span>
                 <AsciiWord lines={ascii} style={{ fontSize: "clamp(0.625rem,1.7vw,1.5rem)", color: "#121212" }} />
               </h1>
               <p style={{ margin: 0, fontSize: "clamp(1.75rem,2.6vw,2.5rem)", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.025em", maxWidth: "24ch" }}>
@@ -88,7 +88,7 @@ export function Hero() {
               </p>
               <div className="mono" style={{ display: "flex", gap: "0.75rem 1.75rem", flexWrap: "wrap", marginTop: "1.875rem", fontSize: "0.875rem" }}>
                 <span>
-                  <b style={hl("#7CE0B3")}>role</b> Full-stack Software Engineer
+                  <b style={hl("#7CE0B3")}>role</b> AI Engineer
                 </span>
                 <span>
                   <b style={hl("#FF7AB6")}>loc</b> Bengaluru, India
@@ -171,10 +171,10 @@ export function Hero() {
                     <b style={hl("#FFD23F")}>from Jan 2027</b>
                   </div>
                   <div>
-                    <b>[ .. ]</b> SWE II @ Northwind Labs
+                    <b>[ .. ]</b> building Vaani, a live video agent
                   </div>
                   <div>
-                    <b>[ .. ]</b> maintaining patchwork ★ 4.8k
+                    <b>[ .. ]</b> 9 agents shipped, 5 at hackathons
                   </div>
                   <div>
                     <b style={hl("#FF7AB6")}>[note]</b> replies within 24h, IST
@@ -287,7 +287,7 @@ export function Hero() {
             <b style={{ color: "#2F47D9" }}>abhay@os</b> <b>~</b> % figlet abhay
           </div>
           <h1 style={{ margin: "1.125rem 0", fontWeight: 700 }}>
-            <span className="sr">Abhay Agarwal — Full-stack Software Engineer</span>
+            <span className="sr">Abhay Agarwal — AI Engineer</span>
             <AsciiWord lines={ascii} style={{ fontSize: "0.7813rem", color: "#121212" }} />
           </h1>
           <p style={{ margin: 0, fontSize: "1.5625rem", lineHeight: 1.18, fontWeight: 700, letterSpacing: "-.025em" }}>
@@ -296,7 +296,7 @@ export function Hero() {
           </p>
           <div className="mono" style={{ marginTop: "1rem", fontSize: "0.75rem", lineHeight: 2 }}>
             <div>
-              <b style={hl("#7CE0B3", "0.0625rem 0.3125rem")}>role</b> Full-stack Software Engineer
+              <b style={hl("#7CE0B3", "0.0625rem 0.3125rem")}>role</b> AI Engineer
             </div>
             <div>
               <b style={hl("#FF7AB6", "0.0625rem 0.3125rem")}>loc</b> Bengaluru · IST (UTC+5:30)
@@ -392,7 +392,7 @@ export function Hero() {
                 <b style={hl("#7CE0B3", "0.0625rem 0.3125rem")}>[ ok ]</b> available from Jan 2027
               </div>
               <div>
-                <b>[ .. ]</b> SWE II @ Northwind Labs
+                <b>[ .. ]</b> building Vaani, a live video agent
               </div>
               <div>
                 <b style={hl("#FF7AB6", "0.0625rem 0.3125rem")}>[note]</b> replies within 24h, IST

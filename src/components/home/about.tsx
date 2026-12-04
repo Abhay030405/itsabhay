@@ -20,9 +20,9 @@ const stkStyle = (s: TreeItem, mobile: boolean): CSSProperties => ({
 });
 
 const principles = [
-  { bg: "#FFD23F", t: "Start from the data model, not the mockup.", m: "Start from the data model." },
-  { bg: "#FF7AB6", t: "Measure p95s before touching anything.", m: "Measure p95s before touching anything." },
-  { bg: "#7CE0B3", t: "Ship small, ship often, write it down.", m: "Ship small, ship often." },
+  { bg: "#FFD23F", t: "An agent acts once, checks, then claims.", m: "Act once, check, then claim." },
+  { bg: "#FF7AB6", t: "Evals before opinions.", m: "Evals before opinions." },
+  { bg: "#7CE0B3", t: "Ask a human before anything final.", m: "Ask before anything final." },
 ];
 
 export function About() {
@@ -39,14 +39,14 @@ export function About() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(33.75rem,100%),1fr))", gap: "3.5rem", alignItems: "start" }}>
           <Win title="cat about.md" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} className="lift" style={tilt(-0.6)} bodyStyle={{ padding: "3rem 3.125rem 3.125rem" }}>
             <p style={{ margin: "0 0 1.375rem", fontSize: "clamp(1.75rem,2.4vw,2.25rem)", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.03em" }}>
-              Schema to pixel,{" "}
-              <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.75rem", padding: "0 .14em", display: "inline-block", transform: "rotate(1.5deg)" }}>one person.</span>
+              Agents that act,{" "}
+              <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.75rem", padding: "0 .14em", display: "inline-block", transform: "rotate(1.5deg)" }}>and can be trusted.</span>
             </p>
             <p style={{ margin: "0 0 1rem", fontSize: "1.1875rem", lineHeight: 1.6 }}>
-              I&apos;m Abhay Agarwal — a full-stack engineer in Bengaluru who likes owning the whole thing: Postgres schemas, tRPC routers, edge caches and the hover state on the last button.
+              I&apos;m Abhay Agarwal — an AI engineer who builds agents that do real work: voice agents that run a PC and a phone, coding agents that edit in a hidden copy, browser agents that test live apps.
             </p>
             <p style={{ margin: "0 0 1.875rem", fontSize: "1.1875rem", lineHeight: 1.6 }}>
-              Today I&apos;m a Software Engineer II at Northwind Labs, where I led our move to edge rendering. Before that I built payments reconciliation at Brightline Fintech, and I maintain Patchwork in the open.
+              What I care about is the part demos skip: exactly-once actions, failover between models, retrieval that checks itself, safety rules in plain code, and evals for every change. Most of it was built at hackathons, the rest on my own.
             </p>
             <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.875rem" }}>
               {principles.map((p, i) => (
@@ -57,7 +57,7 @@ export function About() {
               ))}
             </ol>
             <p className="mono" style={{ margin: "1.875rem 0 0", fontSize: "0.8125rem" }}>
-              <b style={{ color: "#2F47D9" }}>$</b> education → B.Tech CS, Delhi Technological University · 8.9 CGPA
+              <b style={{ color: "#2F47D9" }}>$</b> education → MNNIT Allahabad
             </p>
           </Win>
           <Win title="tree ~/stack" bar="#7CE0B3" dots={["#FF7AB6", "#FFD23F", "#fff"]} className="lift" style={tilt(0.8)} bodyStyle={{ padding: "2.75rem 2.875rem 2.875rem" }}>
@@ -105,11 +105,11 @@ export function About() {
         </SecHead>
         <Win title="cat about.md" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} bodyStyle={{ padding: "1.625rem 1.125rem 1.625rem" }}>
           <p style={{ margin: "0 0 1rem", fontSize: "1.6875rem", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.03em" }}>
-            Schema to pixel,{" "}
-            <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.625rem", padding: "0 0.375rem", display: "inline-block", transform: "rotate(1.5deg)" }}>one person.</span>
+            Agents that act,{" "}
+            <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.625rem", padding: "0 0.375rem", display: "inline-block", transform: "rotate(1.5deg)" }}>and can be trusted.</span>
           </p>
           <p style={{ margin: "0 0 1.25rem", fontSize: "1rem", lineHeight: 1.55 }}>
-            A full-stack engineer in Bengaluru. Software Engineer II at Northwind Labs, where I led our move to edge rendering. Before that: payments reconciliation at Brightline Fintech. In the open: Patchwork.
+            An AI engineer who builds agents that do real work — voice, coding, browser and RAG — and makes them safe to trust: exactly-once actions, model failover, evals for every change.
           </p>
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.75rem" }}>
             {principles.map((p, i) => (

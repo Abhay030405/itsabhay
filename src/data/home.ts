@@ -100,26 +100,30 @@ export const termOut: Out = {
     ["out", "  clear      wipe the screen"],
   ],
   whoami: [
-    ["ok", "Abhay Agarwal — Full-stack Software Engineer"],
-    ["out", "Bengaluru, India · IST (UTC+5:30) · 6 yrs writing code"],
-    ["out", "I design and build fast, reliable web products."],
+    ["ok", "Abhay Agarwal — AI Engineer"],
+    ["out", "Bengaluru, India · IST (UTC+5:30)"],
+    ["out", "I build agents that act: voice, browser, coding, RAG."],
     ["warn", "status: available for full-time roles from Jan 2027"],
   ],
   projects: [
-    ["dim", "total 6 · ~/projects"],
-    ["out", "ledgerly.md     2025  product      Next.js · tRPC · Postgres"],
-    ["out", "patchwork.md    2025  open-source  TypeScript   ★ 4.8k"],
-    ["out", "fathom-cli.md   2024  tools        Go"],
-    ["out", "relay.md        2024  product      WebSockets · Redis · Yjs"],
-    ["out", "atlas.md        2023  tools        Python · Kafka · Lambda"],
-    ["out", "tidepool.md     2023  mobile       React Native · Expo"],
+    ["dim", "total 9 · ~/projects"],
+    ["out", "orbi.md         2026  voice    Gemini Live · Electron"],
+    ["out", "moon.md         2026  agents   TrueForge · MCP · VS Code"],
+    ["out", "talnex.md       2026  agents   Playwright · TinyFish"],
+    ["out", "vaani.md        2026  voice    LiveKit · Anthropic"],
+    ["out", "talkative.md    2026  ml       LangGraph · Qdrant · Neo4j"],
+    ["out", "autonomail.md   2026  agents   LangGraph · FastAPI"],
+    ["out", "wayfarer.md     2026  ml       Gaussian splatting · three.js"],
+    ["out", "leyline.md      2026  mobile   Kotlin · Bluetooth LE"],
+    ["out", "deskaway.md     2026  agents   early build"],
   ],
   stack: [
     ["ok", "~/stack"],
-    ["out", "├── lang    TypeScript  Go  Python"],
-    ["out", "├── front   React  Next.js  Tailwind CSS  Three.js"],
-    ["out", "├── back    Node.js  GraphQL  PostgreSQL  Redis"],
-    ["out", "└── infra   Docker  AWS"],
+    ["out", "├── lang    Python  TypeScript  Kotlin"],
+    ["out", "├── agents  LangGraph  MCP  LiveKit  Playwright"],
+    ["out", "├── models  Claude  Gemini  DeepSeek  Ragas evals"],
+    ["out", "├── data    PostgreSQL  Qdrant  Neo4j  Redis"],
+    ["out", "└── ship    FastAPI  Next.js  Docker"],
   ],
   contact: [
     ["out", "mail      itsabhay@abhay.si"],
@@ -139,27 +143,30 @@ export const termOutMobile: Out = {
     ["out", "  clear     wipe the screen"],
   ],
   whoami: [
-    ["ok", "Abhay Agarwal — Full-stack Engineer"],
-    ["out", "Bengaluru · IST · 6 yrs of code"],
-    ["out", "Fast, reliable web products."],
+    ["ok", "Abhay Agarwal — AI Engineer"],
+    ["out", "Bengaluru · IST"],
+    ["out", "Agents that act, safely."],
     ["warn", "open to work from Jan 2027"],
   ],
   projects: [
-    ["dim", "total 6 · ~/projects"],
-    ["out", "ledgerly.md    2025  product"],
-    ["out", "patchwork.md   2025  oss  ★ 4.8k"],
-    ["out", "fathom-cli.md  2024  tools"],
-    ["out", "relay.md       2024  product"],
-    ["out", "atlas.md       2023  tools"],
-    ["out", "tidepool.md    2023  mobile"],
+    ["dim", "total 9 · ~/projects"],
+    ["out", "orbi.md        voice"],
+    ["out", "moon.md        agents"],
+    ["out", "talnex.md      agents"],
+    ["out", "vaani.md       voice"],
+    ["out", "talkative.md   ml"],
+    ["out", "autonomail.md  agents"],
+    ["out", "wayfarer.md    ml"],
+    ["out", "leyline.md     mobile"],
+    ["out", "deskaway.md    agents"],
   ],
   stack: [
     ["ok", "~/stack"],
-    ["out", "├── lang   TypeScript Go Python"],
-    ["out", "├── front  React Next.js Tailwind"],
-    ["out", "├── back   Node.js GraphQL"],
-    ["out", "├── data   PostgreSQL Redis"],
-    ["out", "└── infra  Docker AWS"],
+    ["out", "├── lang   Python TS Kotlin"],
+    ["out", "├── agent  LangGraph MCP"],
+    ["out", "├── voice  LiveKit Gemini"],
+    ["out", "├── data   Qdrant Neo4j"],
+    ["out", "└── ship   FastAPI Docker"],
   ],
   contact: [
     ["out", "mail     itsabhay@abhay.si"],
@@ -193,13 +200,13 @@ export const chips: { cmd: Command; bg: string; fg: string; rot: number }[] = [
 
 /* ───────────────────────── marquee ───────────────────────── */
 
-const stackNames = ["TypeScript", "React", "Next.js", "Node.js", "Go", "Python", "PostgreSQL", "Redis", "Docker", "AWS", "GraphQL", "Three.js", "Tailwind CSS"];
+const stackNames = ["Python", "TypeScript", "LangGraph", "MCP", "LiveKit", "Gemini Live", "Claude", "Qdrant", "Neo4j", "PostgreSQL", "FastAPI", "Next.js", "Docker"];
 const mc = ["#FF7AB6", "#2F47D9", "#7CE0B3", "#FFFCF2"];
 export const marquee = stackNames.concat(stackNames).map((name, i) => ({ name, c: mc[i % 4] }));
 
 /* ───────────────────────── projects ───────────────────────── */
 
-export type ProjectType = "product" | "oss" | "tools" | "mobile";
+export type ProjectType = "agents" | "voice" | "ml" | "mobile";
 export type HomeProject = {
   id: ProjectSlug;
   file: string;
@@ -218,40 +225,28 @@ export type HomeProject = {
   tilt: number;
 };
 
+/** Home cards and the file explorer. Long-form versions live in projects.ts. */
 export const projects: HomeProject[] = [
-  { id: "ledgerly", file: "ledgerly.md", name: "Ledgerly", type: "product", typeLabel: "Product", year: "2025", size: "4.2K", num: "01", desc: "Expense-splitting & reconciliation for remote teams.", result: "Cut month-end reconciliation from 3 days to 40 minutes for 1,200 teams.", stack: ["Next.js", "tRPC", "Postgres"], url: "app.ledgerly.dev/close/oct-2026", urlMobile: "app.ledgerly.dev/close", bar: "#FFD23F", tilt: -1 },
-  { id: "patchwork", file: "patchwork.md", name: "Patchwork", type: "oss", typeLabel: "Open source", year: "2025", size: "3.1K", num: "02", desc: "Open-source React diff viewer with syntax-aware merges.", result: "4.8k stars, used by 300+ repos.", stack: ["TypeScript", "React"], url: "github.com/Abhay030405/patchwork", urlMobile: "github.com/Abhay030405/patchwork", bar: "#FF7AB6", tilt: 1.2 },
-  { id: "fathom", file: "fathom-cli.md", name: "Fathom CLI", type: "tools", typeLabel: "Tools", year: "2024", size: "2.7K", num: "03", desc: "Blazing-fast structured log search for the terminal.", result: "Searches 10 GB of logs in under 2 seconds.", stack: ["Go"], url: "~/fathom — zsh", urlMobile: "~/fathom — zsh", bar: "#fff", tilt: 0 },
-  { id: "relay", file: "relay.md", name: "Relay", type: "product", typeLabel: "Product", year: "2024", size: "3.6K", num: "04", desc: "Realtime collaborative whiteboard with CRDT sync.", result: "200 concurrent editors per board, 60fps.", stack: ["WebSockets", "Redis", "Yjs"], url: "relay.board/q3-planning · 200 editing", urlMobile: "relay.board/q3-planning", bar: "#7CE0B3", tilt: 0 },
-  { id: "atlas", file: "atlas-pipeline.md", name: "Atlas Pipeline", type: "tools", typeLabel: "Tools", year: "2023", size: "2.9K", num: "05", desc: "Event ingestion pipeline on AWS.", result: "2M events/day at $0.40 per million.", stack: ["Python", "Kafka", "Lambda"], url: "atlas · us-east-1 · prod", urlMobile: "atlas · us-east-1 · prod", bar: "#fff", tilt: 0 },
-  { id: "tidepool", file: "tidepool.md", name: "Tidepool", type: "mobile", typeLabel: "Mobile", year: "2023", size: "2.2K", num: "06", desc: "Habit tracker with streak analytics.", result: "Winner, HackBLR 2023 · 8k downloads.", stack: ["React Native", "Expo"], url: "tidepool · iOS & Android", urlMobile: "tidepool · iOS & Android", bar: "#fff", tilt: 0 },
+  { id: "orbi", file: "orbi.md", name: "Orbi", type: "voice", typeLabel: "Voice agent", year: "2026", size: "6.8K", num: "01", desc: "A voice agent that runs your Windows PC and Android phone — and stays correct when the connection drops.", result: "70+ tools, exactly-once actions, undo that survives a restart.", stack: ["Gemini Live", "Electron", "TypeScript", "SQLite"], url: "orbi · \"hey orbi\" · listening", urlMobile: "orbi · listening", bar: "#FFD23F", tilt: -0.6 },
+  { id: "moon", file: "moon.md", name: "Moon", type: "agents", typeLabel: "Coding agent", year: "2026", size: "7.4K", num: "02", desc: "A VS Code coding agent that works in a hidden copy and lands only when you say yes.", result: "Automatic failover to a backup model in ~10–12 s, files untouched.", stack: ["TrueForge", "MCP", "TypeScript", "tree-sitter"], url: "moon · agent mode · review 3 hunks", urlMobile: "moon · review", bar: "#FF7AB6", tilt: 0.6 },
+  { id: "talnex", file: "talnex.md", name: "TalNex", type: "agents", typeLabel: "Browser agent", year: "2026", size: "7.9K", num: "03", desc: "An agent that uses a project's live link like a real person and proves what works.", result: "A full proof report in 9–12 min for about $0.45.", stack: ["Python", "Playwright", "TinyFish", "Go"], url: "talnex · proof card", urlMobile: "talnex · proof", bar: "#7CE0B3", tilt: -0.4 },
+  { id: "vaani", file: "vaani.md", name: "Vaani", type: "voice", typeLabel: "Voice + video agent", year: "2026", size: "6.1K", num: "04", desc: "A face-to-face AI companion for 20-minute conversations in English or Hinglish.", result: "Real-time voice + avatar, plain-code safety rules, evals on every run.", stack: ["LiveKit", "Python", "Anthropic", "Sarvam"], url: "vaani · live call · 20:00", urlMobile: "vaani · live", bar: "#2F47D9", tilt: 0.5 },
+  { id: "talkative", file: "talkative.md", name: "Mr. Talkative", type: "ml", typeLabel: "RAG system", year: "2026", size: "5.6K", num: "05", desc: "A RAG system that checks every answer against its sources before you see it.", result: "Vector + graph retrieval with a self-correcting critique loop.", stack: ["LangGraph.js", "Qdrant", "Neo4j", "Cohere"], url: "talkative · POST /query", urlMobile: "talkative · query", bar: "#FFD23F", tilt: -0.5 },
+  { id: "autonomail", file: "autonomail.md", name: "Autonomail", type: "agents", typeLabel: "Multi-agent", year: "2026", size: "5.2K", num: "06", desc: "Six AI agents that plan, write and run email campaigns — a human approves every send.", result: "Live at autonomail.dev.", stack: ["LangGraph", "FastAPI", "MongoDB", "Gemini"], url: "autonomail.dev · pending approval", urlMobile: "autonomail.dev", bar: "#FF7AB6", tilt: 0.4 },
+  { id: "wayfarer", file: "wayfarer.md", name: "Wayfarer", type: "ml", typeLabel: "3D vision", year: "2026", size: "5.9K", num: "07", desc: "A phone video in, a photoreal walkable 3D twin with indoor navigation out.", result: "Metric scale to ~1%, A* routes and on-site AR arrows.", stack: ["Gaussian Splatting", "COLMAP", "three.js"], url: "wayfarer · ?scene=home", urlMobile: "wayfarer · twin", bar: "#7CE0B3", tilt: -0.6 },
+  { id: "leyline", file: "leyline.md", name: "Leyline", type: "mobile", typeLabel: "Mobile mesh", year: "2026", size: "4.3K", num: "08", desc: "An offline SOS app that hops emergency messages phone to phone over Bluetooth.", result: "SOS with no internet and no cell signal.", stack: ["Kotlin", "Android", "Bluetooth LE"], url: "leyline · SOS · 3 hops", urlMobile: "leyline · SOS", bar: "#2F47D9", tilt: 0.5 },
+  { id: "deskaway", file: "deskaway.md", name: "DeskAway", type: "agents", typeLabel: "Agent platform", year: "2026", size: "3.8K", num: "09", desc: "Run your desktop from your phone: an agent plans, you approve what can't be undone.", result: "Early build — the wire protocol is defined.", stack: ["Python", ".NET", "Kotlin", "JSON Schema"], url: "deskaway · awaiting approval", urlMobile: "deskaway", bar: "#FFD23F", tilt: -0.4 },
 ];
 export const featured = [projects[0], projects[1]];
 
 export type Filter = "all" | ProjectType;
 export const flags: { id: Filter; label: string; mLabel: string; bg: string; fg: string; rot: number }[] = [
   { id: "all", label: "--type=all", mLabel: "--all", bg: "#FFD23F", fg: "#121212", rot: 1 },
-  { id: "product", label: "--type=product", mLabel: "--product", bg: "#FF7AB6", fg: "#121212", rot: -1 },
-  { id: "oss", label: "--type=open-source", mLabel: "--oss", bg: "#7CE0B3", fg: "#121212", rot: 1.2 },
-  { id: "tools", label: "--type=tools", mLabel: "--tools", bg: "#fff", fg: "#121212", rot: -0.8 },
+  { id: "agents", label: "--type=agents", mLabel: "--agents", bg: "#FF7AB6", fg: "#121212", rot: -1 },
+  { id: "voice", label: "--type=voice", mLabel: "--voice", bg: "#7CE0B3", fg: "#121212", rot: 1.2 },
+  { id: "ml", label: "--type=rag-vision", mLabel: "--ml", bg: "#fff", fg: "#121212", rot: -0.8 },
   { id: "mobile", label: "--type=mobile", mLabel: "--mobile", bg: "#2F47D9", fg: "#fff", rot: 1 },
 ];
-
-const lh = [38, 55, 47, 72, 60, 88, 66, 94, 80];
-export const ledgerBars = (border: number): CSSProperties[] =>
-  lh.map((h, i) => ({ flex: 1, height: h + "%", background: i === 7 ? "#FF7AB6" : i % 2 ? "#2F47D9" : "#FFD23F", border: `${(border) / 16}rem solid #121212`, borderRadius: "0.1875rem" }));
-
-function makeAtlasBars(n: number, shift: number, hi: number): CSSProperties[] {
-  const ar = rng(42);
-  const out: CSSProperties[] = [];
-  for (let i = 0; i < n; i++) {
-    const h = Math.round(30 + 55 * (0.5 + 0.5 * Math.sin(((i - shift) / n) * Math.PI * 2)) * (0.75 + ar() * 0.25));
-    out.push({ flex: 1, height: h + "%", background: i === hi ? "#FF7AB6" : "#2F47D9", border: "0.0938rem solid #121212", borderRadius: "0.125rem" });
-  }
-  return out;
-}
-export const atlasBars = makeAtlasBars(24, 6, 14);
-export const atlasBarsMobile = makeAtlasBars(18, 5, 10);
 
 /* ───────────────────────── about / stack tree ───────────────────────── */
 
@@ -266,11 +261,11 @@ const stk = (name: string): TreeItem => {
   return { name, bg, fg: bg === "#2F47D9" ? "#fff" : "#121212", rot };
 };
 export const tree: { last: boolean; dir: string; items: TreeItem[] }[] = [
-  { last: false, dir: "lang/", items: ["TypeScript", "Go", "Python"].map(stk) },
-  { last: false, dir: "front/", items: ["React", "Next.js", "Tailwind CSS", "Three.js"].map(stk) },
-  { last: false, dir: "back/", items: ["Node.js", "GraphQL"].map(stk) },
-  { last: false, dir: "data/", items: ["PostgreSQL", "Redis"].map(stk) },
-  { last: true, dir: "infra/", items: ["Docker", "AWS"].map(stk) },
+  { last: false, dir: "lang/", items: ["Python", "TypeScript", "Kotlin"].map(stk) },
+  { last: false, dir: "agents/", items: ["LangGraph", "MCP", "LiveKit", "Playwright"].map(stk) },
+  { last: false, dir: "models/", items: ["Claude", "Gemini", "Ragas"].map(stk) },
+  { last: false, dir: "data/", items: ["PostgreSQL", "Qdrant", "Neo4j", "Redis"].map(stk) },
+  { last: true, dir: "ship/", items: ["FastAPI", "Next.js", "Docker"].map(stk) },
 ];
 
 /* ───────────────────────── experience + upstream ───────────────────────── */
@@ -295,10 +290,10 @@ export const prsMobile = prs.slice(0, 4);
 /* ───────────────────────── github ───────────────────────── */
 
 export const repos = [
-  { name: "patchwork", desc: "React diff viewer with syntax-aware merges", mDesc: "React diff viewer with syntax-aware merges", lang: "TypeScript", lc: "#2F47D9", stars: "4.8k", bg: "#FFD23F", t: -1, mt: -1 },
-  { name: "fathom", desc: "Log search at the speed of grep", mDesc: "Log search at the speed of grep", lang: "Go", lc: "#7CE0B3", stars: "1.1k", bg: "#fff", t: 1, mt: 0.8 },
-  { name: "relay-crdt", desc: "Tiny CRDT sync layer for canvases", mDesc: "Tiny CRDT sync layer for canvases", lang: "TypeScript", lc: "#2F47D9", stars: "640", bg: "#7CE0B3", t: -0.6, mt: -0.6 },
-  { name: "dotfiles", desc: "zsh, tmux and Neovim — the whole desk, in one command.", mDesc: "zsh, tmux and Neovim — the whole desk.", lang: "Shell", lc: "#FFD23F", stars: "210", bg: "#FF7AB6", t: 1.2, mt: 1 },
+  { name: "Orbi-voice-agent-inside-your-PC", desc: "Voice agent that runs your Windows PC and Android phone", mDesc: "Voice agent for your PC and phone", lang: "TypeScript", lc: "#2F47D9", stars: "0", bg: "#FFD23F", t: -1, mt: -1 },
+  { name: "moon-vscode-extension", desc: "VS Code coding agent on TrueForge — lands only when you say yes", mDesc: "VS Code coding agent on TrueForge", lang: "TypeScript", lc: "#2F47D9", stars: "0", bg: "#fff", t: 1, mt: 0.8 },
+  { name: "Talnex-HACKIIITD", desc: "Browser agent that tests live links and issues proof cards", mDesc: "Browser agent that proves demos work", lang: "Python", lc: "#7CE0B3", stars: "1", bg: "#7CE0B3", t: -0.6, mt: -0.6 },
+  { name: "Real-time-AI-video-call-agent", desc: "Vaani: a real-time AI video companion in English and Hinglish", mDesc: "Vaani: real-time AI video companion", lang: "Python", lc: "#7CE0B3", stars: "0", bg: "#FF7AB6", t: 1.2, mt: 1 },
 ].map((r) => ({ ...r, href: "https://github.com/Abhay030405/" + r.name }));
 
 export type HeatDay = { style: CSSProperties; label: string; mLabel: string };

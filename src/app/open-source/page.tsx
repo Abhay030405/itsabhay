@@ -659,8 +659,8 @@ export default function OpenSourcePage() {
                 <Link className="btn" href="/#contact" style={ctaBtn("#FFD23F")}>
                   $ say hello<span aria-hidden="true">→</span>
                 </Link>
-                <Link className="btn" href="/work/patchwork" style={ctaBtn("#fff")}>
-                  Patchwork case study<span aria-hidden="true">→</span>
+                <Link className="btn" href="/#work" style={ctaBtn("#fff")}>
+                  Project case studies<span aria-hidden="true">→</span>
                 </Link>
                 <Link className="btn" href="/experience" style={ctaBtn("#7CE0B3")}>
                   Full experience<span aria-hidden="true">→</span>
