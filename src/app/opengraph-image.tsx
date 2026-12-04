@@ -30,7 +30,7 @@ export default function Image() {
           </div>
           <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 64px" }}>
             <div style={{ fontSize: 34, color: "#2F47D9", fontWeight: 700 }}>abhay@os ~ % whoami</div>
-            <div style={{ fontSize: 132, fontWeight: 800, letterSpacing: -5, lineHeight: 1.05, marginTop: 10 }}>{profile.name}</div>
+            <div style={{ fontSize: 112, fontWeight: 800, letterSpacing: -4, lineHeight: 1.05, marginTop: 10 }}>{profile.name}</div>
             <div style={{ display: "flex", marginTop: 18 }}>
               <div style={{ fontSize: 44, fontWeight: 700, background: "#FFD23F", border: "5px solid #121212", borderRadius: 18, padding: "8px 24px" }}>
                 {profile.role}

@@ -13,14 +13,14 @@
   --font-sans: var(--font-space), "Space Grotesk", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, monospace;
 
-  --shadow-hard: 6px 6px 0 #121212;
-  --shadow-hard-sm: 3px 3px 0 #121212;
+  --shadow-hard: 0.375rem 0.375rem 0 #121212;
+  --shadow-hard-sm: 0.1875rem 0.1875rem 0 #121212;
 }
 
 /* ───────────────────────── Base ───────────────────────── */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 6rem;
 }
 /* Lenis drives the scrolling itself; CSS smoothing on top would make every frame re-animate. */
 html.lenis {
@@ -59,22 +59,22 @@ html {
   scrollbar-width: auto;
 }
 ::-webkit-scrollbar {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 ::-webkit-scrollbar-track {
   background: #fffcf2;
-  border-left: 3px solid #121212;
+  border-left: 0.1875rem solid #121212;
 }
 ::-webkit-scrollbar-thumb {
   background: #ffd23f;
-  border: 3px solid #121212;
-  border-radius: 999px;
-  box-shadow: inset -2px -2px 0 #e0b31f;
+  border: 0.1875rem solid #121212;
+  border-radius: 62.4375rem;
+  box-shadow: inset -0.125rem -0.125rem 0 #e0b31f;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #ff7ab6;
-  box-shadow: inset -2px -2px 0 #d95f97;
+  box-shadow: inset -0.125rem -0.125rem 0 #d95f97;
 }
 ::-webkit-scrollbar-thumb:active {
   background: #2f47d9;
@@ -86,8 +86,8 @@ html {
 /* Inner scroll boxes (diffs, tabs, tables): slimmer bar, no track rule */
 .win ::-webkit-scrollbar,
 [data-scroll-x]::-webkit-scrollbar {
-  height: 12px;
-  width: 12px;
+  height: 0.75rem;
+  width: 0.75rem;
 }
 .win ::-webkit-scrollbar-track {
   border-left: 0;
@@ -99,10 +99,10 @@ html {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -3px;
-  height: 6px;
+  bottom: -0.1875rem;
+  height: 0.375rem;
   background: #ff7ab6;
-  border-block: 3px solid #121212;
+  border-block: 0.1875rem solid #121212;
   transform-origin: 0 50%;
   pointer-events: none;
 }
@@ -112,48 +112,48 @@ html {
   font-family: var(--font-mono);
 }
 :focus-visible {
-  outline: 3px solid #2f47d9;
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline: 0.1875rem solid #2f47d9;
+  outline-offset: 0.1875rem;
+  border-radius: 0.375rem;
 }
 .sr {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
 .sec {
-  max-width: 1440px;
+  max-width: 90rem;
   margin: 0 auto;
-  padding-inline: 40px;
+  padding-inline: 2.5rem;
 }
 .win {
   background: #fff;
-  border: 3px solid #121212;
-  border-radius: 20px;
-  box-shadow: 6px 6px 0 #121212;
+  border: 0.1875rem solid #121212;
+  border-radius: 1.25rem;
+  box-shadow: 0.375rem 0.375rem 0 #121212;
   overflow: hidden;
 }
 .bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 50px;
-  padding: 0 18px;
-  border-bottom: 3px solid #121212;
+  gap: 0.5rem;
+  height: 3.125rem;
+  padding: 0 1.125rem;
+  border-bottom: 0.1875rem solid #121212;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #121212;
 }
 .dot {
   display: inline-block;
-  width: 15px;
-  height: 15px;
+  width: 0.9375rem;
+  height: 0.9375rem;
   border-radius: 50%;
-  border: 2.5px solid #121212;
+  border: 0.1563rem solid #121212;
   flex: none;
 }
 .lift {
@@ -163,8 +163,8 @@ html {
     box-shadow 0.2s ease;
 }
 .lift:hover {
-  transform: translate(-4px, -4px) rotate(0deg);
-  box-shadow: 10px 10px 0 #121212 !important;
+  transform: translate(-0.25rem, -0.25rem) rotate(0deg);
+  box-shadow: 0.625rem 0.625rem 0 #121212 !important;
 }
 .btn {
   transition:
@@ -173,20 +173,20 @@ html {
   cursor: pointer;
 }
 .btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #121212 !important;
+  transform: translate(-0.125rem, -0.125rem);
+  box-shadow: 0.375rem 0.375rem 0 #121212 !important;
 }
 .btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 #121212 !important;
+  transform: translate(0.1875rem, 0.1875rem);
+  box-shadow: 0.0625rem 0.0625rem 0 #121212 !important;
 }
 .navlink {
   text-decoration: none;
   font-weight: 500;
-  font-size: 16px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  border: 2px solid transparent;
+  font-size: 1rem;
+  padding: 0.5625rem 0.875rem;
+  border-radius: 62.4375rem;
+  border: 0.125rem solid transparent;
   transition:
     background 0.15s,
     border-color 0.15s;
@@ -199,60 +199,60 @@ html {
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 18px;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.125rem;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
-  border: 3px solid #121212;
-  border-radius: 999px;
-  box-shadow: 3px 3px 0 #121212;
+  border: 0.1875rem solid #121212;
+  border-radius: 62.4375rem;
+  box-shadow: 0.1875rem 0.1875rem 0 #121212;
   cursor: pointer;
   transition:
     transform 0.15s,
     box-shadow 0.15s;
 }
 .chip:hover {
-  transform: translate(-2px, -2px) rotate(-2deg);
-  box-shadow: 5px 5px 0 #121212;
+  transform: translate(-0.125rem, -0.125rem) rotate(-2deg);
+  box-shadow: 0.3125rem 0.3125rem 0 #121212;
 }
 .chip:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #121212;
+  transform: translate(0.125rem, 0.125rem);
+  box-shadow: 0.0625rem 0.0625rem 0 #121212;
 }
 .flag {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 16px;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1rem;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
-  border: 3px solid #121212;
-  border-radius: 999px;
+  border: 0.1875rem solid #121212;
+  border-radius: 62.4375rem;
   cursor: pointer;
   transition:
     transform 0.15s,
     box-shadow 0.15s;
 }
 .flag:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-0.125rem, -0.125rem);
 }
 .file {
   width: 100%;
   text-align: left;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 16px;
-  min-height: 56px;
-  border: 2.5px solid transparent;
-  border-radius: 12px;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  min-height: 3.5rem;
+  border: 0.1563rem solid transparent;
+  border-radius: 0.75rem;
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 0.9375rem;
   background: transparent;
   transition:
     background 0.15s,
@@ -274,8 +274,8 @@ html {
   z-index: 8;
 }
 .h2 {
-  margin: 18px 0 0;
-  font-size: clamp(56px, 9vw, 140px);
+  margin: 1.125rem 0 0;
+  font-size: clamp(3.5rem, 9vw, 8.75rem);
   line-height: 0.9;
   letter-spacing: -0.055em;
   font-weight: 700;
@@ -283,10 +283,10 @@ html {
 .us {
   display: inline-block;
   background: #ffd23f;
-  border: 4px solid #121212;
-  border-radius: 16px;
+  border: 0.25rem solid #121212;
+  border-radius: 1rem;
   padding: 0 0.1em 0.08em;
-  box-shadow: 6px 6px 0 #121212;
+  box-shadow: 0.375rem 0.375rem 0 #121212;
   transform: rotate(-5deg);
   margin-left: 0.08em;
   line-height: 0.85;
@@ -294,12 +294,12 @@ html {
 .tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   background: #121212;
   color: #fffcf2;
-  border-radius: 8px;
-  padding: 5px 12px;
+  border-radius: 0.5rem;
+  padding: 0.3125rem 0.75rem;
 }
 .marq {
   display: flex;
@@ -318,19 +318,19 @@ html {
 .ticket::after {
   content: "";
   position: absolute;
-  left: calc(var(--stub) - 15px);
-  width: 30px;
-  height: 30px;
+  left: calc(var(--stub) - 0.9375rem);
+  width: 1.875rem;
+  height: 1.875rem;
   border-radius: 50%;
   background: #fffcf2;
-  border: 3px solid #121212;
+  border: 0.1875rem solid #121212;
 }
 .ticket::before {
-  top: -16px;
+  top: -1rem;
   clip-path: inset(50% 0 0 0);
 }
 .ticket::after {
-  bottom: -16px;
+  bottom: -1rem;
   clip-path: inset(0 0 50% 0);
 }
 .toast {
@@ -339,13 +339,13 @@ html {
   white-space: nowrap;
   background: #ff7ab6;
   color: #121212;
-  border: 3px solid #121212;
-  border-radius: 14px;
-  padding: 8px 16px;
+  border: 0.1875rem solid #121212;
+  border-radius: 0.875rem;
+  padding: 0.5rem 1rem;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 18px;
-  box-shadow: 4px 4px 0 #121212;
+  font-size: 1.125rem;
+  box-shadow: 0.25rem 0.25rem 0 #121212;
   transform: rotate(-7deg);
   animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -357,18 +357,18 @@ html {
 }
 .cl {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 22px;
-  padding: 0 10px;
+  font-size: 0.6875rem;
+  line-height: 1.375rem;
+  padding: 0 0.625rem;
   white-space: nowrap;
   overflow: hidden;
 }
 .cl i {
   font-style: normal;
   color: #555;
-  width: 18px;
+  width: 1.125rem;
   text-align: right;
   flex: none;
 }
@@ -384,8 +384,8 @@ html {
 }
 .tl {
   font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 23px;
+  font-size: 0.75rem;
+  line-height: 1.4375rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -394,23 +394,23 @@ html {
   flex: 1;
   min-width: 0;
   text-align: center;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
-  border: 2px solid #121212;
-  border-radius: 8px;
-  padding: 10px 4px;
+  border: 0.125rem solid #121212;
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.25rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 2px 2px 0 #121212;
+  box-shadow: 0.125rem 0.125rem 0 #121212;
 }
 .pill {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  padding: 3px 11px;
+  border: 0.125rem solid currentColor;
+  border-radius: 62.4375rem;
+  padding: 0.1875rem 0.6875rem;
   white-space: nowrap;
 }
 .caret {
@@ -440,34 +440,34 @@ html {
 .cell {
   display: block;
   aspect-ratio: 1/1;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   transition: transform 0.1s;
 }
 .cell:hover {
   transform: scale(1.35);
-  box-shadow: 2px 2px 0 #121212;
+  box-shadow: 0.125rem 0.125rem 0 #121212;
   position: relative;
   z-index: 2;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 61.25em) {
   .stage {
-    padding: 24px 0 !important;
+    padding: 1.5rem 0 !important;
   }
   .stk {
     display: none;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .sec {
-    padding-inline: 16px;
+    padding-inline: 1rem;
   }
 }
 
 /* ───────────────────────── Scroll reveal (GSAP sets final state; this is the pre-state) ───────────────────────── */
 .js-reveal [data-reveal] {
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(2.5rem);
 }
 
 /* ───────────────────────── Route transitions (React <ViewTransition>) ───────────────────────── */
@@ -480,13 +480,13 @@ html {
 @keyframes page-out {
   to {
     opacity: 0;
-    transform: translateY(-24px) rotate(-0.6deg);
+    transform: translateY(-1.5rem) rotate(-0.6deg);
   }
 }
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(48px) rotate(0.6deg);
+    transform: translateY(3rem) rotate(0.6deg);
   }
 }
 

@@ -21,7 +21,7 @@ type Props = {
   "aria-label"?: string;
 };
 
-/** The sticker "window": white panel, 3px ink border, hard shadow, coloured title bar with three dots. */
+/** The sticker "window": white panel, 0.1875rem ink border, hard shadow, coloured title bar with three dots. */
 export function Win({
   title,
   bar = "#FFD23F",

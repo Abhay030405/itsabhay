@@ -42,31 +42,31 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="site-header" style={{ position: "sticky", top: 0, zIndex: 30, background: "#FFFCF2", borderBottom: "3px solid #121212" }}>
-      <div className="sec flex items-center gap-[22px] h-[76px] lg:h-[74px]">
+    <header className="site-header" style={{ position: "sticky", top: 0, zIndex: 30, background: "#FFFCF2", borderBottom: "0.1875rem solid #121212" }}>
+      <div className="sec flex items-center gap-[1.375rem] h-[4.75rem] lg:h-[4.625rem]">
         <Link
           href="/"
           className="mono"
           style={{
             textDecoration: "none",
             fontWeight: 700,
-            fontSize: 19,
+            fontSize: "1.1875rem",
             background: "#FFD23F",
-            border: "3px solid #121212",
-            borderRadius: 12,
-            padding: "5px 14px",
-            boxShadow: "3px 3px 0 #121212",
+            border: "0.1875rem solid #121212",
+            borderRadius: "0.75rem",
+            padding: "0.3125rem 0.875rem",
+            boxShadow: "0.1875rem 0.1875rem 0 #121212",
             transform: "rotate(-2deg)",
             display: "inline-flex",
             alignItems: "center",
-            gap: 8,
+            gap: "0.5rem",
           }}
         >
-          <span aria-hidden="true" style={{ width: 12, height: 12, background: "#121212", borderRadius: 3, display: "inline-block" }} />
+          <span aria-hidden="true" style={{ width: "0.75rem", height: "0.75rem", background: "#121212", borderRadius: "0.1875rem", display: "inline-block" }} />
           {profile.handle}
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:flex" style={{ gap: 4, flexWrap: "wrap" }}>
+        <nav aria-label="Primary" className="hidden lg:flex" style={{ gap: "0.25rem", flexWrap: "wrap" }}>
           {navLinks.map((l) => (
             <Link key={l.href} className="navlink" href={l.href} aria-current={isActive(pathname, l.href) ? "page" : undefined}>
               {l.label}
@@ -74,21 +74,21 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "0.75rem" }}>
           <span
             className="mono hidden xl:inline-flex"
-            style={{ alignItems: "center", gap: 8, fontSize: 12, fontWeight: 700, background: "#7CE0B3", border: "2px solid #121212", borderRadius: 999, padding: "6px 12px" }}
+            style={{ alignItems: "center", gap: "0.5rem", fontSize: "0.75rem", fontWeight: 700, background: "#7CE0B3", border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.375rem 0.75rem" }}
           >
-            <span className="pulse" style={{ width: 9, height: 9, borderRadius: "50%", background: "#121212", display: "inline-block" }} />
+            <span className="pulse" style={{ width: "0.5625rem", height: "0.5625rem", borderRadius: "50%", background: "#121212", display: "inline-block" }} />
             {profile.status}
           </span>
-          <span className="mono hidden sm:inline" style={{ fontSize: 12, fontWeight: 700, border: "2px solid #121212", borderRadius: 999, padding: "6px 12px", background: "#fff" }}>
+          <span className="mono hidden sm:inline" style={{ fontSize: "0.75rem", fontWeight: 700, border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.375rem 0.75rem", background: "#fff" }}>
             {profile.cityCode}
           </span>
           <span
             className="mono"
             suppressHydrationWarning
-            style={{ fontSize: 13, fontWeight: 700, background: "#2F47D9", color: "#fff", border: "2px solid #121212", borderRadius: 999, padding: "6px 14px", boxShadow: "2px 2px 0 #121212" }}
+            style={{ fontSize: "0.8125rem", fontWeight: 700, background: "#2F47D9", color: "#fff", border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.375rem 0.875rem", boxShadow: "0.125rem 0.125rem 0 #121212" }}
           >
             {clock}
           </span>
@@ -100,9 +100,9 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen(true)}
-            style={{ width: 50, height: 50, placeItems: "center", background: "#121212", color: "#FFD23F", border: "3px solid #121212", borderRadius: 14, boxShadow: "3px 3px 0 #FF7AB6" }}
+            style={{ width: "3.125rem", height: "3.125rem", placeItems: "center", background: "#121212", color: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "0.875rem", boxShadow: "0.1875rem 0.1875rem 0 #FF7AB6" }}
           >
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+            <svg aria-hidden="true" width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
               <path d="M4 7h16M4 12h16M4 17h10" />
             </svg>
           </button>
@@ -124,21 +124,21 @@ export function SiteHeader() {
             className="lg:hidden"
             style={{
               position: "fixed",
-              inset: 10,
-              maxWidth: 480,
+              inset: "0.625rem",
+              maxWidth: "30rem",
               zIndex: 50,
               background: "#FFD23F",
-              border: "3px solid #121212",
-              borderRadius: 24,
-              boxShadow: "8px 8px 0 #121212",
-              padding: "22px 24px 28px",
+              border: "0.1875rem solid #121212",
+              borderRadius: "1.5rem",
+              boxShadow: "0.5rem 0.5rem 0 #121212",
+              padding: "1.375rem 1.5rem 1.75rem",
               display: "flex",
               flexDirection: "column",
               overflowY: "auto",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="mono" style={{ fontSize: 13, fontWeight: 700, background: "#121212", color: "#FFD23F", borderRadius: 8, padding: "5px 10px" }}>
+              <span className="mono" style={{ fontSize: "0.8125rem", fontWeight: 700, background: "#121212", color: "#FFD23F", borderRadius: "0.5rem", padding: "0.3125rem 0.625rem" }}>
                 $ ls ~/abhay
               </span>
               <button
@@ -147,14 +147,14 @@ export function SiteHeader() {
                 type="button"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
-                style={{ width: 50, height: 50, display: "grid", placeItems: "center", background: "#fff", border: "3px solid #121212", borderRadius: 14, boxShadow: "3px 3px 0 #121212" }}
+                style={{ width: "3.125rem", height: "3.125rem", display: "grid", placeItems: "center", background: "#fff", border: "0.1875rem solid #121212", borderRadius: "0.875rem", boxShadow: "0.1875rem 0.1875rem 0 #121212" }}
               >
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+                <svg aria-hidden="true" width="1.375rem" height="1.375rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
                   <path d="M5 5l14 14M19 5L5 19" />
                 </svg>
               </button>
             </div>
-            <nav aria-label="Mobile" style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 36 }}>
+            <nav aria-label="Mobile" style={{ display: "flex", flexDirection: "column", gap: "0.25rem", marginTop: "2.25rem" }}>
               {[{ label: "Home", href: "/", n: "00" }, ...navLinks.filter((l) => !l.href.endsWith(".pdf"))].map((l) => (
                 <Link
                   key={l.href}
@@ -167,37 +167,37 @@ export function SiteHeader() {
                     alignItems: "center",
                     justifyContent: "space-between",
                     fontWeight: 700,
-                    fontSize: 44,
+                    fontSize: "2.75rem",
                     letterSpacing: "-.04em",
                     lineHeight: 1.15,
-                    padding: "6px 0",
-                    borderBottom: "3px solid #121212",
+                    padding: "0.375rem 0",
+                    borderBottom: "0.1875rem solid #121212",
                   }}
                 >
                   {l.label}
-                  <span className="mono" style={{ fontSize: 13, letterSpacing: 0 }}>
+                  <span className="mono" style={{ fontSize: "0.8125rem", letterSpacing: 0 }}>
                     {l.n}
                   </span>
                 </Link>
               ))}
             </nav>
-            <div style={{ marginTop: "auto", paddingTop: 28, display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ marginTop: "auto", paddingTop: "1.75rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               <a
                 className="btn"
                 href={profile.resume.href}
                 download
-                style={{ textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontWeight: 700, fontSize: 18, background: "#121212", color: "#FFFCF2", border: "3px solid #121212", borderRadius: 14, padding: 14, boxShadow: "4px 4px 0 #FF7AB6" }}
+                style={{ textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.625rem", fontWeight: 700, fontSize: "1.125rem", background: "#121212", color: "#FFFCF2", border: "0.1875rem solid #121212", borderRadius: "0.875rem", padding: "0.875rem", boxShadow: "0.25rem 0.25rem 0 #FF7AB6" }}
               >
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
                 </svg>
                 Résumé (PDF)
               </a>
               <span
                 className="mono"
-                style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: 8, fontSize: 12, fontWeight: 700, background: "#7CE0B3", border: "2px solid #121212", borderRadius: 999, padding: "6px 12px" }}
+                style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "0.5rem", fontSize: "0.75rem", fontWeight: 700, background: "#7CE0B3", border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.375rem 0.75rem" }}
               >
-                <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#121212" }} />
+                <span style={{ width: "0.625rem", height: "0.625rem", borderRadius: "50%", background: "#121212" }} />
                 {profile.status}
               </span>
             </div>

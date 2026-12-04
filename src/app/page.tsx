@@ -12,7 +12,7 @@ import "@/styles/home.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/** Structured data: tells search engines this site is the home page of the person "Abhay". */
+/** Structured data: tells search engines this site is the home page of the person Abhay Agarwal. */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -20,6 +20,9 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${profile.url}/#person`,
       name: profile.name,
+      givenName: profile.firstName,
+      familyName: profile.lastName,
+      alternateName: profile.firstName,
       url: profile.url,
       jobTitle: profile.role,
       description: profile.oneLiner,
@@ -31,7 +34,7 @@ const jsonLd = {
       "@id": `${profile.url}/#website`,
       url: profile.url,
       name: `${profile.name} — ${profile.role}`,
-      alternateName: ["abhay.si", profile.name],
+      alternateName: ["abhay.si", profile.firstName],
       publisher: { "@id": `${profile.url}/#person` },
     },
     {

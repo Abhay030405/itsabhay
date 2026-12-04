@@ -3,19 +3,19 @@ import { navLinks, profile } from "@/data/profile";
 
 export function SiteFooter() {
   return (
-    <footer className="sec" style={{ paddingBottom: 56 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", borderTop: "3px solid #121212", paddingTop: 28 }}>
+    <footer className="sec" style={{ paddingBottom: "3.5rem" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "1.25rem", flexWrap: "wrap", borderTop: "0.1875rem solid #121212", paddingTop: "1.75rem" }}>
         <Link
           href="/"
           className="mono"
-          style={{ textDecoration: "none", fontWeight: 700, fontSize: 17, background: "#FFD23F", border: "3px solid #121212", borderRadius: 12, padding: "4px 12px", transform: "rotate(-2deg)", display: "inline-block" }}
+          style={{ textDecoration: "none", fontWeight: 700, fontSize: "1.0625rem", background: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "0.75rem", padding: "0.25rem 0.75rem", transform: "rotate(-2deg)", display: "inline-block" }}
         >
           {profile.handle}
         </Link>
-        <span className="mono" style={{ fontSize: 13 }}>
+        <span className="mono" style={{ fontSize: "0.8125rem" }}>
           v6.0 · © 2026 {profile.name} · built in {profile.city}, IST
         </span>
-        <nav aria-label="Footer" style={{ marginLeft: "auto", display: "flex", gap: 4, flexWrap: "wrap" }}>
+        <nav aria-label="Footer" style={{ marginLeft: "auto", display: "flex", gap: "0.25rem", flexWrap: "wrap" }}>
           {navLinks.map((l) => (
             <Link key={l.href} className="navlink" href={l.href}>
               {l.label}

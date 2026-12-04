@@ -1,6 +1,8 @@
 /** Shared dummy profile data. Replace with real details later. */
 export const profile = {
-  name: "Abhay",
+  name: "Abhay Agarwal",
+  firstName: "Abhay",
+  lastName: "Agarwal",
   handle: "abhay.si",
   /** Production domain. Used for canonical URLs, the sitemap and robots.txt. */
   url: "https://abhay.si",

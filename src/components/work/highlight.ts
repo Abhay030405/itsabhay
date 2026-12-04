@@ -23,7 +23,7 @@ const KW: Record<CodeLang, string[]> = {
 const S = {
   kw: { color: "#2F47D9", fontWeight: 700 },
   fn: { color: "#121212", fontWeight: 700 },
-  str: { background: "#FFC9E2", color: "#121212", borderRadius: 3 },
+  str: { background: "#FFC9E2", color: "#121212", borderRadius: "0.1875rem" },
   num: { color: "#2F47D9" },
   com: { color: "#5E5E5E", fontStyle: "italic" },
   ty: { color: "#2F47D9" },

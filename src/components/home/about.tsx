@@ -3,15 +3,16 @@ import { Win } from "@/components/win";
 import { Reveal } from "@/components/reveal";
 import { tree, type TreeItem } from "@/data/home";
 import { SecHead, tilt } from "./ui";
+import { rem } from "@/lib/rem";
 
-const num = (bg: string, size: number): CSSProperties => ({ width: size, height: size, flex: "none", borderRadius: "50%", background: bg, border: "3px solid #121212", display: "grid", placeItems: "center", fontWeight: 700 });
+const num = (bg: string, size: number): CSSProperties => ({ width: rem(size), height: rem(size), flex: "none", borderRadius: "50%", background: bg, border: "0.1875rem solid #121212", display: "grid", placeItems: "center", fontWeight: 700 });
 const stkStyle = (s: TreeItem, mobile: boolean): CSSProperties => ({
   fontWeight: 700,
-  fontSize: mobile ? 14 : 18,
-  padding: mobile ? "5px 10px" : "8px 15px",
-  border: `${mobile ? 2.5 : 3}px solid #121212`,
-  borderRadius: mobile ? 10 : 12,
-  boxShadow: `${mobile ? 2 : 3}px ${mobile ? 2 : 3}px 0 #121212`,
+  fontSize: mobile ? "0.875rem" : "1.125rem",
+  padding: mobile ? "0.3125rem 0.625rem" : "0.5rem 0.9375rem",
+  border: `${(mobile ? 2.5 : 3) / 16}rem solid #121212`,
+  borderRadius: mobile ? "0.625rem" : "0.75rem",
+  boxShadow: `${(mobile ? 2 : 3) / 16}rem ${(mobile ? 2 : 3) / 16}rem 0 #121212`,
   background: s.bg,
   color: s.fg,
   transform: `rotate(${s.rot}deg)`,
@@ -27,45 +28,45 @@ const principles = [
 export function About() {
   return (
     <div id="about">
-      <section aria-labelledby="about-h" className="sec hidden lg:block" style={{ paddingTop: 190 }}>
+      <section aria-labelledby="about-h" className="sec hidden lg:block" style={{ paddingTop: "11.875rem" }}>
         <Reveal>
-          <div style={{ marginBottom: 72 }}>
+          <div style={{ marginBottom: "4.5rem" }}>
             <SecHead tag="// 02 — about + stack" id="about-h" us="#7CE0B3">
               ~/about
             </SecHead>
           </div>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(540px,100%),1fr))", gap: 56, alignItems: "start" }}>
-          <Win title="cat about.md" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} className="lift" style={tilt(-0.6)} bodyStyle={{ padding: "48px 50px 50px" }}>
-            <p style={{ margin: "0 0 22px", fontSize: "clamp(28px,2.4vw,36px)", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.03em" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(33.75rem,100%),1fr))", gap: "3.5rem", alignItems: "start" }}>
+          <Win title="cat about.md" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} className="lift" style={tilt(-0.6)} bodyStyle={{ padding: "3rem 3.125rem 3.125rem" }}>
+            <p style={{ margin: "0 0 1.375rem", fontSize: "clamp(1.75rem,2.4vw,2.25rem)", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.03em" }}>
               Schema to pixel,{" "}
-              <span style={{ background: "#7CE0B3", border: "3px solid #121212", borderRadius: 12, padding: "0 .14em", display: "inline-block", transform: "rotate(1.5deg)" }}>one person.</span>
+              <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.75rem", padding: "0 .14em", display: "inline-block", transform: "rotate(1.5deg)" }}>one person.</span>
             </p>
-            <p style={{ margin: "0 0 16px", fontSize: 19, lineHeight: 1.6 }}>
-              I&apos;m Abhay — a full-stack engineer in Bengaluru who likes owning the whole thing: Postgres schemas, tRPC routers, edge caches and the hover state on the last button.
+            <p style={{ margin: "0 0 1rem", fontSize: "1.1875rem", lineHeight: 1.6 }}>
+              I&apos;m Abhay Agarwal — a full-stack engineer in Bengaluru who likes owning the whole thing: Postgres schemas, tRPC routers, edge caches and the hover state on the last button.
             </p>
-            <p style={{ margin: "0 0 30px", fontSize: 19, lineHeight: 1.6 }}>
+            <p style={{ margin: "0 0 1.875rem", fontSize: "1.1875rem", lineHeight: 1.6 }}>
               Today I&apos;m a Software Engineer II at Northwind Labs, where I led our move to edge rendering. Before that I built payments reconciliation at Brightline Fintech, and I maintain Patchwork in the open.
             </p>
-            <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 14 }}>
+            <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.875rem" }}>
               {principles.map((p, i) => (
-                <li key={i} style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 18, fontWeight: 500 }}>
+                <li key={i} style={{ display: "flex", alignItems: "center", gap: "0.875rem", fontSize: "1.125rem", fontWeight: 500 }}>
                   <span style={num(p.bg, 40)}>{i + 1}</span>
                   {p.t}
                 </li>
               ))}
             </ol>
-            <p className="mono" style={{ margin: "30px 0 0", fontSize: 13 }}>
+            <p className="mono" style={{ margin: "1.875rem 0 0", fontSize: "0.8125rem" }}>
               <b style={{ color: "#2F47D9" }}>$</b> education → B.Tech CS, Delhi Technological University · 8.9 CGPA
             </p>
           </Win>
-          <Win title="tree ~/stack" bar="#7CE0B3" dots={["#FF7AB6", "#FFD23F", "#fff"]} className="lift" style={tilt(0.8)} bodyStyle={{ padding: "44px 46px 46px" }}>
-            <div className="mono" style={{ fontWeight: 700, fontSize: 16, marginBottom: 12 }}>
-              <span style={{ background: "#FFD23F", padding: "2px 8px", borderRadius: 4 }}>~/stack</span>
+          <Win title="tree ~/stack" bar="#7CE0B3" dots={["#FF7AB6", "#FFD23F", "#fff"]} className="lift" style={tilt(0.8)} bodyStyle={{ padding: "2.75rem 2.875rem 2.875rem" }}>
+            <div className="mono" style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "0.75rem" }}>
+              <span style={{ background: "#FFD23F", padding: "0.125rem 0.5rem", borderRadius: "0.25rem" }}>~/stack</span>
             </div>
             {tree.map((d) => (
-              <div key={d.dir} style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", padding: "12px 0" }}>
-                <span className="mono" style={{ fontSize: 15, fontWeight: 700, width: "12ch", flex: "none" }}>
+              <div key={d.dir} style={{ display: "flex", alignItems: "center", gap: "0.875rem", flexWrap: "wrap", padding: "0.75rem 0" }}>
+                <span className="mono" style={{ fontSize: "0.9375rem", fontWeight: 700, width: "12ch", flex: "none" }}>
                   {d.last ? "└──" : "├──"} {d.dir}
                 </span>
                 {d.items.map((s) => (
@@ -75,57 +76,57 @@ export function About() {
                 ))}
               </div>
             ))}
-            <div className="mono" style={{ marginTop: 14, fontSize: 13 }}>
+            <div className="mono" style={{ marginTop: "0.875rem", fontSize: "0.8125rem" }}>
               5 directories, 13 tools · last modified Dec 2026
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginTop: 30 }}>
-              <div style={{ background: "#FFD23F", border: "3px solid #121212", borderRadius: 16, boxShadow: "4px 4px 0 #121212", padding: "18px 20px", transform: "rotate(-1deg)" }}>
-                <span className="mono" style={{ fontSize: 11, fontWeight: 700 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem", marginTop: "1.875rem" }}>
+              <div style={{ background: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "1rem", boxShadow: "0.25rem 0.25rem 0 #121212", padding: "1.125rem 1.25rem", transform: "rotate(-1deg)" }}>
+                <span className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>
                   BASED IN
                 </span>
-                <b style={{ display: "block", fontSize: 24, marginTop: 4, letterSpacing: "-.02em" }}>Bengaluru, India</b>
-                <span style={{ fontSize: 15 }}>IST · UTC+5:30</span>
+                <b style={{ display: "block", fontSize: "1.5rem", marginTop: "0.25rem", letterSpacing: "-.02em" }}>Bengaluru, India</b>
+                <span style={{ fontSize: "0.9375rem" }}>IST · UTC+5:30</span>
               </div>
-              <div style={{ background: "#2F47D9", color: "#fff", border: "3px solid #121212", borderRadius: 16, boxShadow: "4px 4px 0 #121212", padding: "18px 20px", transform: "rotate(1deg)" }}>
-                <span className="mono" style={{ fontSize: 11, fontWeight: 700 }}>
+              <div style={{ background: "#2F47D9", color: "#fff", border: "0.1875rem solid #121212", borderRadius: "1rem", boxShadow: "0.25rem 0.25rem 0 #121212", padding: "1.125rem 1.25rem", transform: "rotate(1deg)" }}>
+                <span className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>
                   STATUS
                 </span>
-                <b style={{ display: "block", fontSize: 24, marginTop: 4, letterSpacing: "-.02em" }}>Available</b>
-                <span style={{ fontSize: 15 }}>Full-time roles from Jan 2027</span>
+                <b style={{ display: "block", fontSize: "1.5rem", marginTop: "0.25rem", letterSpacing: "-.02em" }}>Available</b>
+                <span style={{ fontSize: "0.9375rem" }}>Full-time roles from Jan 2027</span>
               </div>
             </div>
           </Win>
         </div>
       </section>
 
-      <section aria-labelledby="m-about-h" className="m mx-auto w-full max-w-[720px] lg:hidden" style={{ padding: "96px 16px 0" }}>
+      <section aria-labelledby="m-about-h" className="m mx-auto w-full max-w-[45rem] lg:hidden" style={{ padding: "6rem 1rem 0" }}>
         <SecHead tag="// 02 — about + stack" id="m-about-h" us="#7CE0B3">
           ~/about
         </SecHead>
-        <Win title="cat about.md" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} bodyStyle={{ padding: "26px 18px 26px" }}>
-          <p style={{ margin: "0 0 16px", fontSize: 27, lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.03em" }}>
+        <Win title="cat about.md" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} bodyStyle={{ padding: "1.625rem 1.125rem 1.625rem" }}>
+          <p style={{ margin: "0 0 1rem", fontSize: "1.6875rem", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.03em" }}>
             Schema to pixel,{" "}
-            <span style={{ background: "#7CE0B3", border: "3px solid #121212", borderRadius: 10, padding: "0 6px", display: "inline-block", transform: "rotate(1.5deg)" }}>one person.</span>
+            <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.625rem", padding: "0 0.375rem", display: "inline-block", transform: "rotate(1.5deg)" }}>one person.</span>
           </p>
-          <p style={{ margin: "0 0 20px", fontSize: 16, lineHeight: 1.55 }}>
+          <p style={{ margin: "0 0 1.25rem", fontSize: "1rem", lineHeight: 1.55 }}>
             A full-stack engineer in Bengaluru. Software Engineer II at Northwind Labs, where I led our move to edge rendering. Before that: payments reconciliation at Brightline Fintech. In the open: Patchwork.
           </p>
-          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12 }}>
+          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.75rem" }}>
             {principles.map((p, i) => (
-              <li key={i} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 16, fontWeight: 500 }}>
+              <li key={i} style={{ display: "flex", alignItems: "center", gap: "0.75rem", fontSize: "1rem", fontWeight: 500 }}>
                 <span style={num(p.bg, 34)}>{i + 1}</span>
                 {p.m}
               </li>
             ))}
           </ol>
         </Win>
-        <Win title="tree ~/stack" bar="#7CE0B3" dots={["#FF7AB6", "#FFD23F", "#fff"]} style={{ marginTop: 28, transform: "rotate(.6deg)" }} bodyStyle={{ padding: "22px 16px 22px" }}>
-          <div className="mono" style={{ fontWeight: 700, fontSize: 13, marginBottom: 6 }}>
-            <span style={{ background: "#FFD23F", padding: "1px 6px", borderRadius: 4 }}>~/stack</span>
+        <Win title="tree ~/stack" bar="#7CE0B3" dots={["#FF7AB6", "#FFD23F", "#fff"]} style={{ marginTop: "1.75rem", transform: "rotate(.6deg)" }} bodyStyle={{ padding: "1.375rem 1rem 1.375rem" }}>
+          <div className="mono" style={{ fontWeight: 700, fontSize: "0.8125rem", marginBottom: "0.375rem" }}>
+            <span style={{ background: "#FFD23F", padding: "0.0625rem 0.375rem", borderRadius: "0.25rem" }}>~/stack</span>
           </div>
           {tree.map((d) => (
-            <div key={d.dir} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: "8px 0" }}>
-              <span className="mono" style={{ fontSize: 12, fontWeight: 700, width: "10ch", flex: "none" }}>
+            <div key={d.dir} style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap", padding: "0.5rem 0" }}>
+              <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700, width: "10ch", flex: "none" }}>
                 {d.last ? "└─" : "├─"} {d.dir}
               </span>
               {d.items.map((s) => (
@@ -135,7 +136,7 @@ export function About() {
               ))}
             </div>
           ))}
-          <div className="mono" style={{ marginTop: 8, fontSize: 11 }}>
+          <div className="mono" style={{ marginTop: "0.5rem", fontSize: "0.6875rem" }}>
             5 directories, 13 tools
           </div>
         </Win>

@@ -1,16 +1,17 @@
 import type { CSSProperties, ReactNode } from "react";
 import { atlasBars, atlasBarsMobile, ledgerBars, type HomeProject } from "@/data/home";
+import { rem } from "@/lib/rem";
 
 /* Faux product screenshots, built in HTML/CSS as in the design. */
 
-const B = "2px solid #121212";
+const B = "0.125rem solid #121212";
 const arrow = (size: number) => (
-  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}>
+  <svg aria-hidden="true" width={rem(size)} height={rem(size)} viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}>
     <path d="M4 12h15M13 6l6 6-6 6" />
   </svg>
 );
 const cursor = (w: number, h: number, fill: string) => (
-  <svg aria-hidden="true" width={w} height={h} viewBox="0 0 18 20">
+  <svg aria-hidden="true" width={rem(w)} height={rem(h)} viewBox="0 0 18 20">
     <path d="M2 2l13 7-6 1.5L6 17z" fill={fill} stroke="#121212" strokeWidth="2" strokeLinejoin="round" />
   </svg>
 );
@@ -27,59 +28,59 @@ const CL = ({ n, kind, children }: { n: string; kind?: "add" | "del"; children?:
     <span>{children}</span>
   </div>
 );
-const tag = (bg: string, pad: string): CSSProperties => ({ background: bg, border: "1.5px solid #121212", borderRadius: 4, padding: pad });
-const sev = (bg: string, pad = "0 5px"): CSSProperties => ({ background: bg, padding: pad, borderRadius: 3 });
+const tag = (bg: string, pad: string): CSSProperties => ({ background: bg, border: "0.0938rem solid #121212", borderRadius: "0.25rem", padding: pad });
+const sev = (bg: string, pad = "0 0.3125rem"): CSSProperties => ({ background: bg, padding: pad, borderRadius: "0.1875rem" });
 
-/* ───────── featured cards (380px tall) ───────── */
+/* ───────── featured cards (23.75rem tall) ───────── */
 
 const person = (initials: string, bg: string, name: string, amount: string, rowBg = "#fff") => (
-  <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, border: B, borderRadius: 10, background: rowBg, padding: "6px 8px" }}>
-    <span style={{ width: 24, height: 24, borderRadius: "50%", background: bg, border: B, display: "grid", placeItems: "center", fontSize: 9, fontWeight: 700, flex: "none" }}>{initials}</span>
+  <div style={{ display: "flex", alignItems: "center", gap: "0.4375rem", fontSize: "0.75rem", border: B, borderRadius: "0.625rem", background: rowBg, padding: "0.375rem 0.5rem" }}>
+    <span style={{ width: "1.5rem", height: "1.5rem", borderRadius: "50%", background: bg, border: B, display: "grid", placeItems: "center", fontSize: "0.5625rem", fontWeight: 700, flex: "none" }}>{initials}</span>
     <span style={{ flex: 1, whiteSpace: "nowrap", overflow: "hidden" }}>{name}</span>
     <b>{amount}</b>
   </div>
 );
 const kpi = (label: string, value: string, bg: string, r: number, pad: string, lf: number, vf: number) => (
-  <div style={{ border: B, borderRadius: r, padding: pad, background: bg }}>
-    <div className="mono" style={{ fontSize: lf }}>
+  <div style={{ border: B, borderRadius: rem(r), padding: pad, background: bg }}>
+    <div className="mono" style={{ fontSize: rem(lf) }}>
       {label}
     </div>
-    <b style={{ fontSize: vf }}>{value}</b>
+    <b style={{ fontSize: rem(vf) }}>{value}</b>
   </div>
 );
 
 export function LedgerlyCard() {
   return (
     <div style={{ display: "flex", height: "100%", background: "#FFFCF2" }}>
-      <div style={{ width: "28%", minWidth: 110, maxWidth: 170, borderRight: "3px solid #121212", padding: "16px 12px", display: "flex", flexDirection: "column", gap: 6, background: "#fff" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-          <span style={{ width: 26, height: 26, borderRadius: 7, background: "#FFD23F", border: B, display: "grid", placeItems: "center", fontWeight: 700, fontSize: 13 }}>L</span>
-          <b style={{ fontSize: 15 }}>Ledgerly</b>
+      <div style={{ width: "28%", minWidth: "6.875rem", maxWidth: "10.625rem", borderRight: "0.1875rem solid #121212", padding: "1rem 0.75rem", display: "flex", flexDirection: "column", gap: "0.375rem", background: "#fff" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.625rem" }}>
+          <span style={{ width: "1.625rem", height: "1.625rem", borderRadius: "0.4375rem", background: "#FFD23F", border: B, display: "grid", placeItems: "center", fontWeight: 700, fontSize: "0.8125rem" }}>L</span>
+          <b style={{ fontSize: "0.9375rem" }}>Ledgerly</b>
         </div>
-        <span style={{ fontSize: 12, padding: "6px 9px", borderRadius: 7, background: "#121212", color: "#FFFCF2" }}>Overview</span>
+        <span style={{ fontSize: "0.75rem", padding: "0.375rem 0.5625rem", borderRadius: "0.4375rem", background: "#121212", color: "#FFFCF2" }}>Overview</span>
         {["Splits", "Reconcile", "Teams", "Exports"].map((t) => (
-          <span key={t} style={{ fontSize: 12, padding: "6px 9px" }}>
+          <span key={t} style={{ fontSize: "0.75rem", padding: "0.375rem 0.5625rem" }}>
             {t}
           </span>
         ))}
       </div>
-      <div style={{ flex: 1, minWidth: 0, padding: "18px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-          <b style={{ fontSize: 18, whiteSpace: "nowrap" }}>October close</b>
-          <span className="mono" style={{ fontSize: 11, fontWeight: 700, background: "#7CE0B3", border: B, borderRadius: 999, padding: "3px 10px", whiteSpace: "nowrap" }}>
+      <div style={{ flex: 1, minWidth: 0, padding: "1.125rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.875rem" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+          <b style={{ fontSize: "1.125rem", whiteSpace: "nowrap" }}>October close</b>
+          <span className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700, background: "#7CE0B3", border: B, borderRadius: "62.4375rem", padding: "0.1875rem 0.625rem", whiteSpace: "nowrap" }}>
             reconciled · 40 min
           </span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 10 }}>
-          {kpi("OWED", "₹1.2L", "#fff", 10, "8px 10px", 10, 20)}
-          {kpi("SETTLED", "94%", "#FFD23F", 10, "8px 10px", 10, 20)}
-          {kpi("TEAMS", "1,200", "#fff", 10, "8px 10px", 10, 20)}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "0.625rem" }}>
+          {kpi("OWED", "₹1.2L", "#fff", 10, "0.5rem 0.625rem", 10, 20)}
+          {kpi("SETTLED", "94%", "#FFD23F", 10, "0.5rem 0.625rem", 10, 20)}
+          {kpi("TEAMS", "1,200", "#fff", 10, "0.5rem 0.625rem", 10, 20)}
         </div>
-        <div style={{ flex: 1, display: "flex", gap: 12, minHeight: 0 }}>
-          <div style={{ flex: 1.2, minWidth: 0, border: B, borderRadius: 10, background: "#fff", padding: 10, display: "flex", alignItems: "flex-end", gap: 6 }}>
+        <div style={{ flex: 1, display: "flex", gap: "0.75rem", minHeight: 0 }}>
+          <div style={{ flex: 1.2, minWidth: 0, border: B, borderRadius: "0.625rem", background: "#fff", padding: "0.625rem", display: "flex", alignItems: "flex-end", gap: "0.375rem" }}>
             <Bars styles={ledgerBars(2)} />
           </div>
-          <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "0.5rem" }}>
             {person("RK", "#FF7AB6", "Rohan", "₹4,200")}
             {person("AS", "#7CE0B3", "Aisha", "₹1,850")}
             {person("MN", "#FFD23F", "Meera", "settled")}
@@ -94,13 +95,13 @@ export function LedgerlyCard() {
 export function PatchworkCard() {
   return (
     <div style={{ height: "100%", background: "#fff", display: "flex", flexDirection: "column" }}>
-      <div className="mono" style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 14px", borderBottom: B, fontSize: 12, whiteSpace: "nowrap" }}>
+      <div className="mono" style={{ display: "flex", gap: "0.625rem", alignItems: "center", padding: "0.625rem 0.875rem", borderBottom: B, fontSize: "0.75rem", whiteSpace: "nowrap" }}>
         <b>src/merge.ts</b>
-        <span style={tag("#7CE0B3", "0 6px")}>+24</span>
-        <span style={tag("#FF7AB6", "0 6px")}>−9</span>
+        <span style={tag("#7CE0B3", "0 0.375rem")}>+24</span>
+        <span style={tag("#FF7AB6", "0 0.375rem")}>−9</span>
         <span style={{ marginLeft: "auto" }}>split view · syntax-aware</span>
       </div>
-      <div style={{ flex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: 0, paddingTop: 10 }}>
+      <div style={{ flex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: 0, paddingTop: "0.625rem" }}>
         <div style={{ borderRight: B, minWidth: 0 }}>
           <CL n="11">import {"{ tokenize }"} from &apos;./lex&apos;</CL>
           <CL n="12" />
@@ -126,8 +127,8 @@ export function PatchworkCard() {
           <CL n="20">{"// v2: AST-aware hunks"}</CL>
         </div>
       </div>
-      <span style={{ position: "absolute", right: 16, bottom: 16, display: "inline-flex", alignItems: "center", gap: 6, background: "#FFD23F", border: "2.5px solid #121212", borderRadius: 10, padding: "7px 12px", fontSize: 14, fontWeight: 700, boxShadow: "3px 3px 0 #121212", transform: "rotate(-3deg)" }}>
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <span style={{ position: "absolute", right: "1rem", bottom: "1rem", display: "inline-flex", alignItems: "center", gap: "0.375rem", background: "#FFD23F", border: "0.1563rem solid #121212", borderRadius: "0.625rem", padding: "0.4375rem 0.75rem", fontSize: "0.875rem", fontWeight: 700, boxShadow: "0.1875rem 0.1875rem 0 #121212", transform: "rotate(-3deg)" }}>
+        <svg aria-hidden="true" width="1rem" height="1rem" viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
           <path d="M4 12l5 5L20 6" />
         </svg>
         conflict auto-resolved
@@ -136,7 +137,7 @@ export function PatchworkCard() {
   );
 }
 
-/* ───────── README panel, desktop (340px window) ───────── */
+/* ───────── README panel, desktop (21.25rem window) ───────── */
 
 const DiffShort = ({ mobile }: { mobile?: boolean }) => (
   <>
@@ -156,31 +157,31 @@ export function ReadmePreview({ id }: { id: HomeProject["id"] }) {
     case "ledgerly":
       return (
         <div style={{ display: "flex", height: "100%", background: "#FFFCF2" }}>
-          <div style={{ width: "24%", minWidth: 100, maxWidth: 150, borderRight: "3px solid #121212", padding: "12px 10px", display: "flex", flexDirection: "column", gap: 5, background: "#fff" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}>
-              <span style={{ width: 22, height: 22, borderRadius: 6, background: "#FFD23F", border: B, display: "grid", placeItems: "center", fontWeight: 700, fontSize: 12 }}>L</span>
-              <b style={{ fontSize: 13 }}>Ledgerly</b>
+          <div style={{ width: "24%", minWidth: "6.25rem", maxWidth: "9.375rem", borderRight: "0.1875rem solid #121212", padding: "0.75rem 0.625rem", display: "flex", flexDirection: "column", gap: "0.3125rem", background: "#fff" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.375rem", marginBottom: "0.5rem" }}>
+              <span style={{ width: "1.375rem", height: "1.375rem", borderRadius: "0.375rem", background: "#FFD23F", border: B, display: "grid", placeItems: "center", fontWeight: 700, fontSize: "0.75rem" }}>L</span>
+              <b style={{ fontSize: "0.8125rem" }}>Ledgerly</b>
             </div>
-            <span style={{ fontSize: 11, padding: "4px 7px", borderRadius: 6, background: "#121212", color: "#FFFCF2" }}>Overview</span>
+            <span style={{ fontSize: "0.6875rem", padding: "0.25rem 0.4375rem", borderRadius: "0.375rem", background: "#121212", color: "#FFFCF2" }}>Overview</span>
             {["Splits", "Reconcile", "Teams"].map((t) => (
-              <span key={t} style={{ fontSize: 11, padding: "4px 7px" }}>
+              <span key={t} style={{ fontSize: "0.6875rem", padding: "0.25rem 0.4375rem" }}>
                 {t}
               </span>
             ))}
           </div>
-          <div style={{ flex: 1, minWidth: 0, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-              <b style={{ fontSize: 15 }}>October close</b>
-              <span className="mono" style={{ fontSize: 10, fontWeight: 700, background: "#7CE0B3", border: B, borderRadius: 999, padding: "2px 8px" }}>
+          <div style={{ flex: 1, minWidth: 0, padding: "0.875rem 1rem", display: "flex", flexDirection: "column", gap: "0.625rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+              <b style={{ fontSize: "0.9375rem" }}>October close</b>
+              <span className="mono" style={{ fontSize: "0.625rem", fontWeight: 700, background: "#7CE0B3", border: B, borderRadius: "62.4375rem", padding: "0.125rem 0.5rem" }}>
                 reconciled · 40 min
               </span>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 8 }}>
-              {kpi("OWED", "₹1.2L", "#fff", 8, "6px 8px", 9, 16)}
-              {kpi("SETTLED", "94%", "#FFD23F", 8, "6px 8px", 9, 16)}
-              {kpi("TEAMS", "1,200", "#fff", 8, "6px 8px", 9, 16)}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "0.5rem" }}>
+              {kpi("OWED", "₹1.2L", "#fff", 8, "0.375rem 0.5rem", 9, 16)}
+              {kpi("SETTLED", "94%", "#FFD23F", 8, "0.375rem 0.5rem", 9, 16)}
+              {kpi("TEAMS", "1,200", "#fff", 8, "0.375rem 0.5rem", 9, 16)}
             </div>
-            <div style={{ flex: 1, minHeight: 0, border: B, borderRadius: 8, background: "#fff", padding: 8, display: "flex", alignItems: "flex-end", gap: 5 }}>
+            <div style={{ flex: 1, minHeight: 0, border: B, borderRadius: "0.5rem", background: "#fff", padding: "0.5rem", display: "flex", alignItems: "flex-end", gap: "0.3125rem" }}>
               <Bars styles={ledgerBars(2)} />
             </div>
           </div>
@@ -189,22 +190,22 @@ export function ReadmePreview({ id }: { id: HomeProject["id"] }) {
     case "patchwork":
       return (
         <div style={{ height: "100%", background: "#fff", display: "flex", flexDirection: "column" }}>
-          <div className="mono" style={{ display: "flex", gap: 8, alignItems: "center", padding: "8px 12px", borderBottom: B, fontSize: 11, whiteSpace: "nowrap" }}>
+          <div className="mono" style={{ display: "flex", gap: "0.5rem", alignItems: "center", padding: "0.5rem 0.75rem", borderBottom: B, fontSize: "0.6875rem", whiteSpace: "nowrap" }}>
             <b>src/merge.ts</b>
-            <span style={tag("#7CE0B3", "0 5px")}>+24</span>
-            <span style={tag("#FF7AB6", "0 5px")}>−9</span>
+            <span style={tag("#7CE0B3", "0 0.3125rem")}>+24</span>
+            <span style={tag("#FF7AB6", "0 0.3125rem")}>−9</span>
           </div>
-          <div style={{ flex: 1, paddingTop: 8, minHeight: 0 }}>
+          <div style={{ flex: 1, paddingTop: "0.5rem", minHeight: 0 }}>
             <DiffShort />
           </div>
-          <span style={{ position: "absolute", right: 14, bottom: 14, display: "inline-flex", alignItems: "center", gap: 6, background: "#FFD23F", border: B, borderRadius: 10, padding: "5px 10px", fontSize: 12, fontWeight: 700, boxShadow: "3px 3px 0 #121212", transform: "rotate(-3deg)" }}>
+          <span style={{ position: "absolute", right: "0.875rem", bottom: "0.875rem", display: "inline-flex", alignItems: "center", gap: "0.375rem", background: "#FFD23F", border: B, borderRadius: "0.625rem", padding: "0.3125rem 0.625rem", fontSize: "0.75rem", fontWeight: 700, boxShadow: "0.1875rem 0.1875rem 0 #121212", transform: "rotate(-3deg)" }}>
             conflict auto-resolved
           </span>
         </div>
       );
     case "fathom":
       return (
-        <div style={{ height: "100%", background: "#FFFCF2", padding: "16px 18px", display: "flex", flexDirection: "column" }}>
+        <div style={{ height: "100%", background: "#FFFCF2", padding: "1rem 1.125rem", display: "flex", flexDirection: "column" }}>
           <div className="tl">
             <b style={{ color: "#2F47D9" }}>$</b> fathom search &apos;status=500 route=/pay&apos; --since 24h
           </div>
@@ -226,17 +227,17 @@ export function ReadmePreview({ id }: { id: HomeProject["id"] }) {
           <div className="tl">
             <b>16:47:12</b> <b style={sev("#FF7AB6")}>ERR</b> /pay 500 idempotency clash
           </div>
-          <div className="tl" style={{ marginTop: 8 }}>
-            <b style={{ background: "#7CE0B3", border: B, padding: "1px 8px", borderRadius: 6 }}>312 matches · 10.2 GB in 1.84s</b>
+          <div className="tl" style={{ marginTop: "0.5rem" }}>
+            <b style={{ background: "#7CE0B3", border: B, padding: "0.0625rem 0.5rem", borderRadius: "0.375rem" }}>312 matches · 10.2 GB in 1.84s</b>
           </div>
           <div className="tl">
-            <b style={{ color: "#2F47D9" }}>$</b> <span className="blink" style={{ display: "inline-block", width: 9, height: 15, background: "#2F47D9", verticalAlign: "middle" }} />
+            <b style={{ color: "#2F47D9" }}>$</b> <span className="blink" style={{ display: "inline-block", width: "0.5625rem", height: "0.9375rem", background: "#2F47D9", verticalAlign: "middle" }} />
           </div>
         </div>
       );
     case "relay":
       return (
-        <div style={{ height: "100%", backgroundColor: "#FFFCF2", backgroundImage: "radial-gradient(#D9D0B6 1.5px,transparent 1.5px)", backgroundSize: "20px 20px", position: "relative" }}>
+        <div style={{ height: "100%", backgroundColor: "#FFFCF2", backgroundImage: "radial-gradient(#D9D0B6 0.0938rem,transparent 0.0938rem)", backgroundSize: "1.25rem 1.25rem", position: "relative" }}>
           <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
             <path d="M22 44 C 22 56, 26 58, 26 64" fill="none" stroke="#121212" strokeWidth="3" strokeDasharray="6 5" vectorEffect="non-scaling-stroke" />
             <path d="M44 52 C 52 70, 60 70, 66 64" fill="none" stroke="#121212" strokeWidth="3" vectorEffect="non-scaling-stroke" />
@@ -244,24 +245,24 @@ export function ReadmePreview({ id }: { id: HomeProject["id"] }) {
           <div style={note("7%", 22, "#FFD23F", -4, 120, 90, 8, 14)}>Q3 roadmap</div>
           <div style={note("34%", 50, "#FF7AB6", 3, 120, 90, 8, 14)}>Ship CRDT sync</div>
           <div style={note("62%", 20, "#7CE0B3", -2, 120, 90, 8, 14)}>Fix cursor jitter</div>
-          <div style={{ position: "absolute", left: "12%", top: 178, width: 160, height: 54, background: "#2F47D9", color: "#fff", border: B, borderRadius: 12, display: "grid", placeItems: "center", fontSize: 15, fontWeight: 700 }}>Launch v2</div>
-          <div style={{ position: "absolute", left: "47%", top: 150, display: "flex", alignItems: "flex-start", gap: 2 }}>
+          <div style={{ position: "absolute", left: "12%", top: "11.125rem", width: "10rem", height: "3.375rem", background: "#2F47D9", color: "#fff", border: B, borderRadius: "0.75rem", display: "grid", placeItems: "center", fontSize: "0.9375rem", fontWeight: 700 }}>Launch v2</div>
+          <div style={{ position: "absolute", left: "47%", top: "9.375rem", display: "flex", alignItems: "flex-start", gap: "0.125rem" }}>
             {cursor(18, 20, "#FF7AB6")}
-            <span style={{ background: "#FF7AB6", border: B, borderRadius: 6, fontSize: 11, fontWeight: 700, padding: "1px 6px", marginTop: 12 }}>Priya</span>
+            <span style={{ background: "#FF7AB6", border: B, borderRadius: "0.375rem", fontSize: "0.6875rem", fontWeight: 700, padding: "0.0625rem 0.375rem", marginTop: "0.75rem" }}>Priya</span>
           </div>
-          <div style={{ position: "absolute", left: "78%", top: 140, display: "flex", alignItems: "flex-start", gap: 2 }}>
+          <div style={{ position: "absolute", left: "78%", top: "8.75rem", display: "flex", alignItems: "flex-start", gap: "0.125rem" }}>
             {cursor(18, 20, "#7CE0B3")}
-            <span style={{ background: "#7CE0B3", border: B, borderRadius: 6, fontSize: 11, fontWeight: 700, padding: "1px 6px", marginTop: 12 }}>Sam</span>
+            <span style={{ background: "#7CE0B3", border: B, borderRadius: "0.375rem", fontSize: "0.6875rem", fontWeight: 700, padding: "0.0625rem 0.375rem", marginTop: "0.75rem" }}>Sam</span>
           </div>
-          <span className="mono" style={{ position: "absolute", right: 12, bottom: 12, fontSize: 11, fontWeight: 700, background: "#121212", color: "#FFFCF2", borderRadius: 8, padding: "4px 9px" }}>
+          <span className="mono" style={{ position: "absolute", right: "0.75rem", bottom: "0.75rem", fontSize: "0.6875rem", fontWeight: 700, background: "#121212", color: "#FFFCF2", borderRadius: "0.5rem", padding: "0.25rem 0.5625rem" }}>
             60 fps · 200 editors
           </span>
         </div>
       );
     case "atlas":
       return (
-        <div style={{ height: "100%", background: "#fff", padding: 18, display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+        <div style={{ height: "100%", background: "#fff", padding: "1.125rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
             <span className="node" style={{ background: "#FFD23F" }}>API GW</span>
             {arrow(16)}
             <span className="node" style={{ background: "#FF7AB6" }}>Kafka</span>
@@ -270,23 +271,23 @@ export function ReadmePreview({ id }: { id: HomeProject["id"] }) {
             {arrow(16)}
             <span className="node" style={{ background: "#2F47D9", color: "#fff" }}>S3</span>
           </div>
-          <div style={{ flex: 1, display: "flex", gap: 12, minHeight: 0 }}>
-            <div style={{ flex: 1, minWidth: 0, border: B, borderRadius: 10, padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
-              <span className="mono" style={{ fontSize: 10, fontWeight: 700 }}>
+          <div style={{ flex: 1, display: "flex", gap: "0.75rem", minHeight: 0 }}>
+            <div style={{ flex: 1, minWidth: 0, border: B, borderRadius: "0.625rem", padding: "0.625rem", display: "flex", flexDirection: "column", gap: "0.375rem" }}>
+              <span className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>
                 EVENTS / HOUR
               </span>
-              <div style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: 3 }}>
+              <div style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: "0.1875rem" }}>
                 <Bars styles={atlasBars} />
               </div>
             </div>
-            <div style={{ width: 130, flex: "none", display: "flex", flexDirection: "column", gap: 10 }}>
-              <div style={{ flex: 1, border: B, borderRadius: 10, padding: "8px 10px", background: "#FFD23F" }}>
-                <b style={{ fontSize: 26, letterSpacing: "-.03em" }}>2.0M</b>
-                <div className="mono" style={{ fontSize: 10 }}>events / day</div>
+            <div style={{ width: "8.125rem", flex: "none", display: "flex", flexDirection: "column", gap: "0.625rem" }}>
+              <div style={{ flex: 1, border: B, borderRadius: "0.625rem", padding: "0.5rem 0.625rem", background: "#FFD23F" }}>
+                <b style={{ fontSize: "1.625rem", letterSpacing: "-.03em" }}>2.0M</b>
+                <div className="mono" style={{ fontSize: "0.625rem" }}>events / day</div>
               </div>
-              <div style={{ flex: 1, border: B, borderRadius: 10, padding: "8px 10px", background: "#7CE0B3" }}>
-                <b style={{ fontSize: 26, letterSpacing: "-.03em" }}>$0.40</b>
-                <div className="mono" style={{ fontSize: 10 }}>per million</div>
+              <div style={{ flex: 1, border: B, borderRadius: "0.625rem", padding: "0.5rem 0.625rem", background: "#7CE0B3" }}>
+                <b style={{ fontSize: "1.625rem", letterSpacing: "-.03em" }}>$0.40</b>
+                <div className="mono" style={{ fontSize: "0.625rem" }}>per million</div>
               </div>
             </div>
           </div>
@@ -294,21 +295,21 @@ export function ReadmePreview({ id }: { id: HomeProject["id"] }) {
       );
     case "tidepool":
       return (
-        <div style={{ height: "100%", background: "#2F47D9", display: "flex", alignItems: "center", justifyContent: "center", gap: 28, padding: 14 }}>
-          <div style={{ width: 136, height: 238, flex: "none", background: "#FFFCF2", border: "3px solid #121212", borderRadius: 24, boxShadow: "5px 5px 0 #121212", padding: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-            <span style={{ width: 40, height: 6, borderRadius: 99, background: "#121212" }} />
-            <span className="mono" style={{ fontSize: 10, fontWeight: 700, marginTop: 4 }}>STREAK</span>
+        <div style={{ height: "100%", background: "#2F47D9", display: "flex", alignItems: "center", justifyContent: "center", gap: "1.75rem", padding: "0.875rem" }}>
+          <div style={{ width: "8.5rem", height: "14.875rem", flex: "none", background: "#FFFCF2", border: "0.1875rem solid #121212", borderRadius: "1.5rem", boxShadow: "0.3125rem 0.3125rem 0 #121212", padding: "0.625rem", display: "flex", flexDirection: "column", alignItems: "center", gap: "0.375rem" }}>
+            <span style={{ width: "2.5rem", height: "0.375rem", borderRadius: "6.1875rem", background: "#121212" }} />
+            <span className="mono" style={{ fontSize: "0.625rem", fontWeight: 700, marginTop: "0.25rem" }}>STREAK</span>
             <Ring size={86} />
-            <b style={{ fontSize: 12 }}>days in a row</b>
-            <div style={{ display: "flex", gap: 3, marginTop: 4 }}>
+            <b style={{ fontSize: "0.75rem" }}>days in a row</b>
+            <div style={{ display: "flex", gap: "0.1875rem", marginTop: "0.25rem" }}>
               {[1, 1, 1, 1, 1, 0, 0].map((on, i) => (
-                <span key={i} style={{ width: 12, height: 12, borderRadius: "50%", background: on ? "#7CE0B3" : "#fff", border: B }} />
+                <span key={i} style={{ width: "0.75rem", height: "0.75rem", borderRadius: "50%", background: on ? "#7CE0B3" : "#fff", border: B }} />
               ))}
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
-            <span style={badge("#FFD23F", -4, "9px 13px", 12, 15)}>HackBLR 2023 · Winner</span>
-            <span style={badge("#fff", 3, "9px 13px", 12, 15)}>8k downloads</span>
+          <div style={{ display: "flex", flexDirection: "column", gap: "1rem", alignItems: "flex-start" }}>
+            <span style={badge("#FFD23F", -4, "0.5625rem 0.8125rem", 12, 15)}>HackBLR 2023 · Winner</span>
+            <span style={badge("#fff", 3, "0.5625rem 0.8125rem", 12, 15)}>8k downloads</span>
           </div>
         </div>
       );
@@ -319,29 +320,29 @@ const note = (left: string, top: number, bg: string, rot: number, w: number, h: 
   position: "absolute",
   left,
   top,
-  width: w,
-  height: h,
+  width: rem(w),
+  height: rem(h),
   background: bg,
   border: B,
-  borderRadius: 6,
-  padding: pad,
-  fontSize: fs,
+  borderRadius: "0.375rem",
+  padding: rem(pad),
+  fontSize: rem(fs),
   fontWeight: 700,
   transform: `rotate(${rot}deg)`,
-  boxShadow: "3px 3px 0 #121212",
+  boxShadow: "0.1875rem 0.1875rem 0 #121212",
 });
 const badge = (bg: string, rot: number, pad: string, r: number, fs: number): CSSProperties => ({
   background: bg,
-  border: "3px solid #121212",
-  borderRadius: r,
+  border: "0.1875rem solid #121212",
+  borderRadius: rem(r),
   padding: pad,
   fontWeight: 700,
-  fontSize: fs,
-  boxShadow: "3px 3px 0 #121212",
+  fontSize: rem(fs),
+  boxShadow: "0.1875rem 0.1875rem 0 #121212",
   transform: `rotate(${rot}deg)`,
 });
 const Ring = ({ size }: { size: number }) => (
-  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 86 86">
+  <svg aria-hidden="true" width={rem(size)} height={rem(size)} viewBox="0 0 86 86">
     <circle cx="43" cy="43" r="32" fill="none" stroke="#EDE6D3" strokeWidth="10" />
     <circle cx="43" cy="43" r="32" fill="none" stroke="#FF7AB6" strokeWidth="10" strokeDasharray="160 201" transform="rotate(-90 43 43)" />
     <circle cx="43" cy="43" r="37.5" fill="none" stroke="#121212" strokeWidth="1.5" />
@@ -352,36 +353,36 @@ const Ring = ({ size }: { size: number }) => (
   </svg>
 );
 
-/* ───────── README panel, mobile (226px window) ───────── */
+/* ───────── README panel, mobile (14.125rem window) ───────── */
 
 export function ReadmePreviewM({ id }: { id: HomeProject["id"] }) {
   switch (id) {
     case "ledgerly": {
       const row = (ini: string, bg: string, name: string, amt: string) => (
-        <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 10, border: B, borderRadius: 8, background: "#fff", padding: "3px 5px" }}>
-          <span style={{ width: 18, height: 18, borderRadius: "50%", background: bg, border: B, display: "grid", placeItems: "center", fontSize: 7, fontWeight: 700, flex: "none" }}>{ini}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.3125rem", fontSize: "0.625rem", border: B, borderRadius: "0.5rem", background: "#fff", padding: "0.1875rem 0.3125rem" }}>
+          <span style={{ width: "1.125rem", height: "1.125rem", borderRadius: "50%", background: bg, border: B, display: "grid", placeItems: "center", fontSize: "0.4375rem", fontWeight: 700, flex: "none" }}>{ini}</span>
           <span style={{ flex: 1 }}>{name}</span>
           <b>{amt}</b>
         </div>
       );
       return (
-        <div style={{ height: "100%", background: "#FFFCF2", padding: 10, display: "flex", flexDirection: "column", gap: 8 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
-            <b style={{ fontSize: 13 }}>October close</b>
-            <span className="mono" style={{ fontSize: 9, fontWeight: 700, background: "#7CE0B3", border: B, borderRadius: 999, padding: "1px 7px" }}>
+        <div style={{ height: "100%", background: "#FFFCF2", padding: "0.625rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.375rem" }}>
+            <b style={{ fontSize: "0.8125rem" }}>October close</b>
+            <span className="mono" style={{ fontSize: "0.5625rem", fontWeight: 700, background: "#7CE0B3", border: B, borderRadius: "62.4375rem", padding: "0.0625rem 0.4375rem" }}>
               reconciled · 40 min
             </span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 6 }}>
-            {kpi("OWED", "₹1.2L", "#fff", 8, "4px 6px", 8, 13)}
-            {kpi("SETTLED", "94%", "#FFD23F", 8, "4px 6px", 8, 13)}
-            {kpi("TEAMS", "1,200", "#fff", 8, "4px 6px", 8, 13)}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "0.375rem" }}>
+            {kpi("OWED", "₹1.2L", "#fff", 8, "0.25rem 0.375rem", 8, 13)}
+            {kpi("SETTLED", "94%", "#FFD23F", 8, "0.25rem 0.375rem", 8, 13)}
+            {kpi("TEAMS", "1,200", "#fff", 8, "0.25rem 0.375rem", 8, 13)}
           </div>
-          <div style={{ flex: 1, display: "flex", gap: 7, minHeight: 0 }}>
-            <div style={{ flex: 1, minWidth: 0, border: B, borderRadius: 8, background: "#fff", padding: 6, display: "flex", alignItems: "flex-end", gap: 3 }}>
+          <div style={{ flex: 1, display: "flex", gap: "0.4375rem", minHeight: 0 }}>
+            <div style={{ flex: 1, minWidth: 0, border: B, borderRadius: "0.5rem", background: "#fff", padding: "0.375rem", display: "flex", alignItems: "flex-end", gap: "0.1875rem" }}>
               <Bars styles={ledgerBars(1.5)} />
             </div>
-            <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 5 }}>
+            <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "0.3125rem" }}>
               {row("RK", "#FF7AB6", "Rohan", "₹4,200")}
               {row("AS", "#7CE0B3", "Aisha", "₹1,850")}
               {row("MN", "#FFD23F", "Meera", "settled")}
@@ -393,20 +394,20 @@ export function ReadmePreviewM({ id }: { id: HomeProject["id"] }) {
     case "patchwork":
       return (
         <div style={{ height: "100%", background: "#fff", display: "flex", flexDirection: "column" }}>
-          <div className="mono" style={{ display: "flex", gap: 6, alignItems: "center", padding: "6px 10px", borderBottom: B, fontSize: 10, whiteSpace: "nowrap" }}>
+          <div className="mono" style={{ display: "flex", gap: "0.375rem", alignItems: "center", padding: "0.375rem 0.625rem", borderBottom: B, fontSize: "0.625rem", whiteSpace: "nowrap" }}>
             <b>src/merge.ts</b>
-            <span style={tag("#7CE0B3", "0 4px")}>+24</span>
-            <span style={tag("#FF7AB6", "0 4px")}>−9</span>
+            <span style={tag("#7CE0B3", "0 0.25rem")}>+24</span>
+            <span style={tag("#FF7AB6", "0 0.25rem")}>−9</span>
           </div>
-          <div style={{ flex: 1, paddingTop: 6, minHeight: 0 }}>
+          <div style={{ flex: 1, paddingTop: "0.375rem", minHeight: 0 }}>
             <DiffShort mobile />
           </div>
-          <span style={{ position: "absolute", right: 10, bottom: 10, background: "#FFD23F", border: B, borderRadius: 10, padding: "4px 9px", fontSize: 11, fontWeight: 700, boxShadow: "3px 3px 0 #121212", transform: "rotate(-3deg)" }}>auto-resolved</span>
+          <span style={{ position: "absolute", right: "0.625rem", bottom: "0.625rem", background: "#FFD23F", border: B, borderRadius: "0.625rem", padding: "0.25rem 0.5625rem", fontSize: "0.6875rem", fontWeight: 700, boxShadow: "0.1875rem 0.1875rem 0 #121212", transform: "rotate(-3deg)" }}>auto-resolved</span>
         </div>
       );
     case "fathom":
       return (
-        <div style={{ height: "100%", background: "#FFFCF2", padding: "10px 12px", display: "flex", flexDirection: "column" }}>
+        <div style={{ height: "100%", background: "#FFFCF2", padding: "0.625rem 0.75rem", display: "flex", flexDirection: "column" }}>
           <div className="tl">
             <b style={{ color: "#2F47D9" }}>$</b> fathom search &apos;status=500&apos; --since 24h
           </div>
@@ -414,48 +415,48 @@ export function ReadmePreviewM({ id }: { id: HomeProject["id"] }) {
             scanning 10.2 GB across 48 files…
           </div>
           <div className="tl">
-            <b>09:41:07</b> <b style={sev("#FF7AB6", "0 4px")}>ERR</b> /pay timeout upstream
+            <b>09:41:07</b> <b style={sev("#FF7AB6", "0 0.25rem")}>ERR</b> /pay timeout upstream
           </div>
           <div className="tl">
-            <b>11:02:55</b> <b style={sev("#FF7AB6", "0 4px")}>ERR</b> /pay 500 pool exhausted
+            <b>11:02:55</b> <b style={sev("#FF7AB6", "0 0.25rem")}>ERR</b> /pay 500 pool exhausted
           </div>
           <div className="tl">
-            <b>14:18:30</b> <b style={sev("#FFD23F", "0 4px")}>WRN</b> /pay slow 1.9s p95
+            <b>14:18:30</b> <b style={sev("#FFD23F", "0 0.25rem")}>WRN</b> /pay slow 1.9s p95
           </div>
           <div className="tl">
-            <b>16:47:12</b> <b style={sev("#FF7AB6", "0 4px")}>ERR</b> /pay idempotency clash
+            <b>16:47:12</b> <b style={sev("#FF7AB6", "0 0.25rem")}>ERR</b> /pay idempotency clash
           </div>
-          <div className="tl" style={{ marginTop: 6 }}>
-            <b style={{ background: "#7CE0B3", border: B, padding: "0 6px", borderRadius: 5 }}>312 matches · 10.2 GB in 1.84s</b>
+          <div className="tl" style={{ marginTop: "0.375rem" }}>
+            <b style={{ background: "#7CE0B3", border: B, padding: "0 0.375rem", borderRadius: "0.3125rem" }}>312 matches · 10.2 GB in 1.84s</b>
           </div>
           <div className="tl">
-            <b style={{ color: "#2F47D9" }}>$</b> <span className="blink" style={{ display: "inline-block", width: 8, height: 13, background: "#2F47D9", verticalAlign: "middle" }} />
+            <b style={{ color: "#2F47D9" }}>$</b> <span className="blink" style={{ display: "inline-block", width: "0.5rem", height: "0.8125rem", background: "#2F47D9", verticalAlign: "middle" }} />
           </div>
         </div>
       );
     case "relay":
       return (
-        <div style={{ height: "100%", backgroundColor: "#FFFCF2", backgroundImage: "radial-gradient(#D9D0B6 1.5px,transparent 1.5px)", backgroundSize: "16px 16px", position: "relative" }}>
+        <div style={{ height: "100%", backgroundColor: "#FFFCF2", backgroundImage: "radial-gradient(#D9D0B6 0.0938rem,transparent 0.0938rem)", backgroundSize: "1rem 1rem", position: "relative" }}>
           <div style={note("5%", 14, "#FFD23F", -4, 92, 70, 7, 12)}>Q3 roadmap</div>
           <div style={note("38%", 36, "#FF7AB6", 3, 92, 70, 7, 12)}>Ship CRDT sync</div>
-          <div style={{ position: "absolute", left: "8%", top: 124, width: 124, height: 44, background: "#2F47D9", color: "#fff", border: B, borderRadius: 12, display: "grid", placeItems: "center", fontSize: 13, fontWeight: 700 }}>Launch v2</div>
-          <div style={{ position: "absolute", left: "56%", top: 118, display: "flex", alignItems: "flex-start", gap: 2 }}>
+          <div style={{ position: "absolute", left: "8%", top: "7.75rem", width: "7.75rem", height: "2.75rem", background: "#2F47D9", color: "#fff", border: B, borderRadius: "0.75rem", display: "grid", placeItems: "center", fontSize: "0.8125rem", fontWeight: 700 }}>Launch v2</div>
+          <div style={{ position: "absolute", left: "56%", top: "7.375rem", display: "flex", alignItems: "flex-start", gap: "0.125rem" }}>
             {cursor(16, 18, "#FF7AB6")}
-            <span style={{ background: "#FF7AB6", border: B, borderRadius: 6, fontSize: 10, fontWeight: 700, padding: "1px 6px", marginTop: 10 }}>Priya</span>
+            <span style={{ background: "#FF7AB6", border: B, borderRadius: "0.375rem", fontSize: "0.625rem", fontWeight: 700, padding: "0.0625rem 0.375rem", marginTop: "0.625rem" }}>Priya</span>
           </div>
-          <div style={{ position: "absolute", left: "76%", top: 56, display: "flex", alignItems: "flex-start", gap: 2 }}>
+          <div style={{ position: "absolute", left: "76%", top: "3.5rem", display: "flex", alignItems: "flex-start", gap: "0.125rem" }}>
             {cursor(16, 18, "#7CE0B3")}
-            <span style={{ background: "#7CE0B3", border: B, borderRadius: 6, fontSize: 10, fontWeight: 700, padding: "1px 6px", marginTop: 10 }}>Sam</span>
+            <span style={{ background: "#7CE0B3", border: B, borderRadius: "0.375rem", fontSize: "0.625rem", fontWeight: 700, padding: "0.0625rem 0.375rem", marginTop: "0.625rem" }}>Sam</span>
           </div>
-          <span className="mono" style={{ position: "absolute", right: 8, bottom: 8, fontSize: 9.5, fontWeight: 700, background: "#121212", color: "#FFFCF2", borderRadius: 8, padding: "3px 8px" }}>
+          <span className="mono" style={{ position: "absolute", right: "0.5rem", bottom: "0.5rem", fontSize: "0.5938rem", fontWeight: 700, background: "#121212", color: "#FFFCF2", borderRadius: "0.5rem", padding: "0.1875rem 0.5rem" }}>
             60 fps · 200 editors
           </span>
         </div>
       );
     case "atlas":
       return (
-        <div style={{ height: "100%", background: "#fff", padding: 10, display: "flex", flexDirection: "column", gap: 10 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 3 }}>
+        <div style={{ height: "100%", background: "#fff", padding: "0.625rem", display: "flex", flexDirection: "column", gap: "0.625rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.1875rem" }}>
             <span className="node" style={{ background: "#FFD23F" }}>API GW</span>
             {arrow(12)}
             <span className="node" style={{ background: "#FF7AB6" }}>Kafka</span>
@@ -464,23 +465,23 @@ export function ReadmePreviewM({ id }: { id: HomeProject["id"] }) {
             {arrow(12)}
             <span className="node" style={{ background: "#2F47D9", color: "#fff" }}>S3</span>
           </div>
-          <div style={{ flex: 1, display: "flex", gap: 8, minHeight: 0 }}>
-            <div style={{ flex: 1, minWidth: 0, border: B, borderRadius: 10, padding: 7, display: "flex", flexDirection: "column", gap: 4 }}>
-              <span className="mono" style={{ fontSize: 8.5, fontWeight: 700 }}>
+          <div style={{ flex: 1, display: "flex", gap: "0.5rem", minHeight: 0 }}>
+            <div style={{ flex: 1, minWidth: 0, border: B, borderRadius: "0.625rem", padding: "0.4375rem", display: "flex", flexDirection: "column", gap: "0.25rem" }}>
+              <span className="mono" style={{ fontSize: "0.5313rem", fontWeight: 700 }}>
                 EVENTS / HOUR
               </span>
-              <div style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: 2 }}>
+              <div style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: "0.125rem" }}>
                 <Bars styles={atlasBarsMobile} />
               </div>
             </div>
-            <div style={{ width: 90, flex: "none", display: "flex", flexDirection: "column", gap: 8 }}>
-              <div style={{ flex: 1, border: B, borderRadius: 10, padding: "5px 8px", background: "#FFD23F" }}>
-                <b style={{ fontSize: 19 }}>2.0M</b>
-                <div className="mono" style={{ fontSize: 8.5 }}>events / day</div>
+            <div style={{ width: "5.625rem", flex: "none", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              <div style={{ flex: 1, border: B, borderRadius: "0.625rem", padding: "0.3125rem 0.5rem", background: "#FFD23F" }}>
+                <b style={{ fontSize: "1.1875rem" }}>2.0M</b>
+                <div className="mono" style={{ fontSize: "0.5313rem" }}>events / day</div>
               </div>
-              <div style={{ flex: 1, border: B, borderRadius: 10, padding: "5px 8px", background: "#7CE0B3" }}>
-                <b style={{ fontSize: 19 }}>$0.40</b>
-                <div className="mono" style={{ fontSize: 8.5 }}>per million</div>
+              <div style={{ flex: 1, border: B, borderRadius: "0.625rem", padding: "0.3125rem 0.5rem", background: "#7CE0B3" }}>
+                <b style={{ fontSize: "1.1875rem" }}>$0.40</b>
+                <div className="mono" style={{ fontSize: "0.5313rem" }}>per million</div>
               </div>
             </div>
           </div>
@@ -488,20 +489,20 @@ export function ReadmePreviewM({ id }: { id: HomeProject["id"] }) {
       );
     case "tidepool":
       return (
-        <div style={{ height: "100%", background: "#2F47D9", display: "flex", alignItems: "center", justifyContent: "center", gap: 16, padding: 8 }}>
-          <div style={{ width: 100, height: 174, flex: "none", background: "#FFFCF2", border: "3px solid #121212", borderRadius: 18, boxShadow: "4px 4px 0 #121212", padding: 8, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-            <span style={{ width: 30, height: 5, borderRadius: 99, background: "#121212" }} />
-            <span className="mono" style={{ fontSize: 8, fontWeight: 700, marginTop: 2 }}>STREAK</span>
+        <div style={{ height: "100%", background: "#2F47D9", display: "flex", alignItems: "center", justifyContent: "center", gap: "1rem", padding: "0.5rem" }}>
+          <div style={{ width: "6.25rem", height: "10.875rem", flex: "none", background: "#FFFCF2", border: "0.1875rem solid #121212", borderRadius: "1.125rem", boxShadow: "0.25rem 0.25rem 0 #121212", padding: "0.5rem", display: "flex", flexDirection: "column", alignItems: "center", gap: "0.25rem" }}>
+            <span style={{ width: "1.875rem", height: "0.3125rem", borderRadius: "6.1875rem", background: "#121212" }} />
+            <span className="mono" style={{ fontSize: "0.5rem", fontWeight: 700, marginTop: "0.125rem" }}>STREAK</span>
             <Ring size={66} />
-            <b style={{ fontSize: 10 }}>days in a row</b>
+            <b style={{ fontSize: "0.625rem" }}>days in a row</b>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
-            <span style={badge("#FFD23F", -4, "6px 10px", 10, 12)}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "flex-start" }}>
+            <span style={badge("#FFD23F", -4, "0.375rem 0.625rem", 10, 12)}>
               HackBLR 2023
               <br />
               Winner
             </span>
-            <span style={badge("#fff", 3, "6px 10px", 10, 12)}>8k downloads</span>
+            <span style={badge("#fff", 3, "0.375rem 0.625rem", 10, 12)}>8k downloads</span>
           </div>
         </div>
       );

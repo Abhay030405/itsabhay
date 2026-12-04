@@ -8,20 +8,20 @@ import { useOssFilter } from "./filter-context";
 export function RepoCloud() {
   const { setRepo, setStatus } = useOssFilter();
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "28px 26px" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1.75rem 1.625rem" }}>
       {cloud.map((c) => {
         const size = Number((20 + c.count * 2.2).toFixed(0));
         const style = {
           "--r": `${c.r}deg`,
           // design size on desktop; scaled down on narrow phones so the biggest sticker still fits
-          fontSize: `min(${size}px, ${(size * 0.2).toFixed(1)}vw)`,
+          fontSize: `min(${(size) / 16}rem, ${(size * 0.2).toFixed(1)}vw)`,
           background: c.bg,
           color: c.fg,
         } as CSSProperties;
         const pill = (
           <span
             className="mono"
-            style={{ fontSize: 12, letterSpacing: 0, border: "2px solid currentColor", borderRadius: 999, padding: "3px 9px" }}
+            style={{ fontSize: "0.75rem", letterSpacing: 0, border: "0.125rem solid currentColor", borderRadius: "62.4375rem", padding: "0.1875rem 0.5625rem" }}
           >
             {c.count} PRs
           </span>

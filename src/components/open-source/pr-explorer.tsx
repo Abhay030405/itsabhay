@@ -14,10 +14,10 @@ const DOTS = (
 );
 
 const dotStyle = (c: string): CSSProperties => ({
-  width: 14,
-  height: 14,
+  width: "0.875rem",
+  height: "0.875rem",
   borderRadius: "50%",
-  border: "2px solid #121212",
+  border: "0.125rem solid #121212",
   display: "inline-block",
   flex: "none",
   background: c,
@@ -26,25 +26,25 @@ const dotStyle = (c: string): CSSProperties => ({
 const statusStyle = (p: Pr): CSSProperties => ({
   marginLeft: "auto",
   fontFamily: "var(--font-mono)",
-  fontSize: 11,
+  fontSize: "0.6875rem",
   fontWeight: 700,
-  border: "2px solid #121212",
-  borderRadius: 999,
-  padding: "2px 10px",
+  border: "0.125rem solid #121212",
+  borderRadius: "62.4375rem",
+  padding: "0.125rem 0.625rem",
   whiteSpace: "nowrap",
   ...(p.state === "merged"
     ? { background: "#7CE0B3", color: "#121212" }
-    : { background: "#fff", color: "#121212", boxShadow: "2px 2px 0 #121212" }),
+    : { background: "#fff", color: "#121212", boxShadow: "0.125rem 0.125rem 0 #121212" }),
 });
 
 const statusBig = (p: Pr): CSSProperties => ({
   fontFamily: "var(--font-mono)",
-  fontSize: 13,
+  fontSize: "0.8125rem",
   fontWeight: 700,
-  border: "2.5px solid #121212",
-  borderRadius: 999,
-  padding: "4px 14px",
-  boxShadow: "3px 3px 0 #121212",
+  border: "0.1563rem solid #121212",
+  borderRadius: "62.4375rem",
+  padding: "0.25rem 0.875rem",
+  boxShadow: "0.1875rem 0.1875rem 0 #121212",
   transform: "rotate(-3deg)",
   display: "inline-block",
   background: p.state === "merged" ? "#7CE0B3" : "#FFD23F",
@@ -59,30 +59,30 @@ const diffStyle: Record<DiffLine["kind"], CSSProperties> = {
 
 const flagStyle = (on: boolean, bg: string, fg: string, r: number): CSSProperties =>
   on
-    ? { background: "#121212", color: "#FFD23F", boxShadow: "1px 1px 0 #121212", transform: "rotate(-2deg)" }
-    : { background: bg, color: fg, boxShadow: "3px 3px 0 #121212", transform: `rotate(${r}deg)` };
+    ? { background: "#121212", color: "#FFD23F", boxShadow: "0.0625rem 0.0625rem 0 #121212", transform: "rotate(-2deg)" }
+    : { background: bg, color: fg, boxShadow: "0.1875rem 0.1875rem 0 #121212", transform: `rotate(${r}deg)` };
 
-const countPill: CSSProperties = { fontSize: 11, border: "2px solid currentColor", borderRadius: 999, padding: "0 7px" };
-const flagLabel: CSSProperties = { fontSize: 14, fontWeight: 700, width: 96 };
+const countPill: CSSProperties = { fontSize: "0.6875rem", border: "0.125rem solid currentColor", borderRadius: "62.4375rem", padding: "0 0.4375rem" };
+const flagLabel: CSSProperties = { fontSize: "0.875rem", fontWeight: 700, width: "6rem" };
 
 const secTag = (bg: string, fg = "#121212"): CSSProperties => ({
-  fontSize: 13,
+  fontSize: "0.8125rem",
   fontWeight: 700,
   background: bg,
   color: fg,
-  border: "2px solid #121212",
-  borderRadius: 6,
-  padding: "3px 10px",
+  border: "0.125rem solid #121212",
+  borderRadius: "0.375rem",
+  padding: "0.1875rem 0.625rem",
 });
 
 const reviewSticker = (bg: string, r: number): CSSProperties => ({
-  fontSize: 13,
+  fontSize: "0.8125rem",
   fontWeight: 700,
   background: bg,
-  border: "2.5px solid #121212",
-  borderRadius: 10,
-  padding: "6px 12px",
-  boxShadow: "2px 2px 0 #121212",
+  border: "0.1563rem solid #121212",
+  borderRadius: "0.625rem",
+  padding: "0.375rem 0.75rem",
+  boxShadow: "0.125rem 0.125rem 0 #121212",
   transform: `rotate(${r}deg)`,
 });
 
@@ -109,9 +109,9 @@ export function PrExplorer() {
 
       <div
         className="os-filters"
-        style={{ borderBottom: "3px solid #121212", background: "#FFFCF2", display: "flex", flexDirection: "column", gap: 20 }}
+        style={{ borderBottom: "0.1875rem solid #121212", background: "#FFFCF2", display: "flex", flexDirection: "column", gap: "1.25rem" }}
       >
-        <div role="group" aria-label="Filter by repo" style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+        <div role="group" aria-label="Filter by repo" style={{ display: "flex", alignItems: "center", gap: "0.875rem", flexWrap: "wrap" }}>
           <span className="mono" style={flagLabel}>
             <span style={{ color: "#2F47D9" }}>--</span>repo
           </span>
@@ -125,7 +125,7 @@ export function PrExplorer() {
             );
           })}
         </div>
-        <div role="group" aria-label="Filter by state" style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+        <div role="group" aria-label="Filter by state" style={{ display: "flex", alignItems: "center", gap: "0.875rem", flexWrap: "wrap" }}>
           <span className="mono" style={flagLabel}>
             <span style={{ color: "#2F47D9" }}>--</span>state
           </span>
@@ -142,8 +142,8 @@ export function PrExplorer() {
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start" }}>
-        <div className="os-list" style={{ flex: "1 1 420px", maxWidth: "100%", display: "flex", flexDirection: "column", gap: 18 }}>
-          <div className="mono" style={{ display: "flex", justifyContent: "space-between", fontSize: 12, fontWeight: 700, padding: "0 4px 4px" }}>
+        <div className="os-list" style={{ flex: "1 1 26.25rem", maxWidth: "100%", display: "flex", flexDirection: "column", gap: "1.125rem" }}>
+          <div className="mono" style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", fontWeight: 700, padding: "0 0.25rem 0.25rem" }}>
             <span>REPO · # · TITLE</span>
             <span>DIFF · DATE</span>
           </div>
@@ -158,33 +158,33 @@ export function PrExplorer() {
                 onClick={() => setSel(p.id)}
                 style={
                   on
-                    ? { background: "#FFD23F", boxShadow: "5px 5px 0 #121212", transform: "translate(-2px,-2px)" }
-                    : { background: "#fff", boxShadow: "3px 3px 0 #121212" }
+                    ? { background: "#FFD23F", boxShadow: "0.3125rem 0.3125rem 0 #121212", transform: "translate(-0.125rem,-0.125rem)" }
+                    : { background: "#fff", boxShadow: "0.1875rem 0.1875rem 0 #121212" }
                 }
               >
-                <span style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", flexWrap: "wrap" }}>
+                <span style={{ display: "flex", alignItems: "center", gap: "0.625rem", width: "100%", flexWrap: "wrap" }}>
                   <span style={dotStyle(p.color)} />
-                  <span className="mono" style={{ fontSize: 13, fontWeight: 700 }}>
+                  <span className="mono" style={{ fontSize: "0.8125rem", fontWeight: 700 }}>
                     {p.repoFull}
                   </span>
-                  <span className="mono" style={{ fontSize: 13, fontWeight: 700, color: "#2F47D9" }}>
+                  <span className="mono" style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#2F47D9" }}>
                     #{p.num}
                   </span>
                   <span style={statusStyle(p)}>{p.statusLabel}</span>
                 </span>
-                <b style={{ fontSize: 19, lineHeight: 1.3, letterSpacing: "-.01em" }}>{p.title}</b>
-                <span className="mono" style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", fontSize: 12, fontWeight: 700 }}>
-                  <span style={{ background: "#7CE0B3", border: "2px solid #121212", borderRadius: 6, padding: "1px 7px" }}>+{p.add}</span>
-                  <span style={{ background: "#FF7AB6", border: "2px solid #121212", borderRadius: 6, padding: "1px 7px" }}>−{p.del}</span>
+                <b style={{ fontSize: "1.1875rem", lineHeight: 1.3, letterSpacing: "-.01em" }}>{p.title}</b>
+                <span className="mono" style={{ display: "flex", alignItems: "center", gap: "0.5rem", width: "100%", fontSize: "0.75rem", fontWeight: 700 }}>
+                  <span style={{ background: "#7CE0B3", border: "0.125rem solid #121212", borderRadius: "0.375rem", padding: "0.0625rem 0.4375rem" }}>+{p.add}</span>
+                  <span style={{ background: "#FF7AB6", border: "0.125rem solid #121212", borderRadius: "0.375rem", padding: "0.0625rem 0.4375rem" }}>−{p.del}</span>
                   <span style={{ marginLeft: "auto" }}>{p.month}</span>
                 </span>
               </button>
             );
           })}
           {vis.length === 0 && (
-            <div style={{ border: "3px dashed #121212", borderRadius: 16, padding: "40px 28px", textAlign: "center" }}>
-              <b style={{ display: "block", fontSize: 22 }}>No PRs match those flags.</b>
-              <p className="mono" style={{ margin: "12px 0 22px", fontSize: 13 }}>
+            <div style={{ border: "0.1875rem dashed #121212", borderRadius: "1rem", padding: "2.5rem 1.75rem", textAlign: "center" }}>
+              <b style={{ display: "block", fontSize: "1.375rem" }}>No PRs match those flags.</b>
+              <p className="mono" style={{ margin: "0.75rem 0 1.375rem", fontSize: "0.8125rem" }}>
                 exit 1 · try a different repo or state
               </p>
               <button
@@ -197,32 +197,32 @@ export function PrExplorer() {
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  minHeight: 46,
-                  padding: "0 18px",
+                  minHeight: "2.875rem",
+                  padding: "0 1.125rem",
                   background: "#FFD23F",
-                  border: "3px solid #121212",
-                  borderRadius: 12,
+                  border: "0.1875rem solid #121212",
+                  borderRadius: "0.75rem",
                   fontWeight: 700,
-                  fontSize: 15,
-                  boxShadow: "3px 3px 0 #121212",
+                  fontSize: "0.9375rem",
+                  boxShadow: "0.1875rem 0.1875rem 0 #121212",
                 }}
               >
                 $ reset flags
               </button>
             </div>
           )}
-          <div className="mono" style={{ marginTop: 10, padding: "18px 4px 0", fontSize: 12, lineHeight: 1.6, borderTop: "3px dashed #121212", overflowWrap: "anywhere" }}>
+          <div className="mono" style={{ marginTop: "0.625rem", padding: "1.125rem 0.25rem 0", fontSize: "0.75rem", lineHeight: 1.6, borderTop: "0.1875rem dashed #121212", overflowWrap: "anywhere" }}>
             showing 8 of 34 merged + 1 open · full list on github.com/pulls?q=author:Abhay030405
           </div>
         </div>
 
-        <div className="os-detail-col" style={{ flex: "1.6 1 660px", minWidth: 0 }}>
+        <div className="os-detail-col" style={{ flex: "1.6 1 41.25rem", minWidth: 0 }}>
           {cur && (
             <motion.article
               key={cur.id}
               className="win"
               aria-live="polite"
-              style={{ boxShadow: "8px 8px 0 #121212" }}
+              style={{ boxShadow: "0.5rem 0.5rem 0 #121212" }}
               initial={reduce ? false : { opacity: 0, y: 18, rotate: -0.6 }}
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
@@ -231,12 +231,12 @@ export function PrExplorer() {
             </motion.article>
           )}
           {vis.length === 0 && (
-            <div className="win" style={{ boxShadow: "8px 8px 0 #121212" }}>
+            <div className="win" style={{ boxShadow: "0.5rem 0.5rem 0 #121212" }}>
               <div className="bar" style={{ background: "#fff" }}>
                 {DOTS}
                 <span style={{ flex: 1, textAlign: "center" }}>gh pr view</span>
               </div>
-              <div className="mono" style={{ padding: "80px 44px", fontSize: 15, lineHeight: 1.8 }}>
+              <div className="mono" style={{ padding: "5rem 2.75rem", fontSize: "0.9375rem", lineHeight: 1.8 }}>
                 <b style={{ color: "#2F47D9" }}>$</b> gh pr view
                 <br />
                 no pull requests found for the current flags.
@@ -261,51 +261,51 @@ function PrDetail({ p }: { p: Pr }) {
         </span>
       </div>
       <div className="os-detail-body">
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
           <span style={dotStyle(p.color)} />
-          <span className="mono" style={{ fontSize: 14, fontWeight: 700 }}>
+          <span className="mono" style={{ fontSize: "0.875rem", fontWeight: 700 }}>
             {p.repoFull} <span style={{ color: "#2F47D9" }}>#{p.num}</span>
           </span>
           <span style={statusBig(p)}>{p.statusLabel}</span>
-          <span className="mono" style={{ marginLeft: "auto", fontSize: 13, fontWeight: 700 }}>
+          <span className="mono" style={{ marginLeft: "auto", fontSize: "0.8125rem", fontWeight: 700 }}>
             {p.month}
           </span>
         </div>
-        <h3 style={{ margin: "22px 0 0", fontSize: "clamp(30px,2.6vw,42px)", lineHeight: 1.08, letterSpacing: "-.035em" }}>{p.title}</h3>
-        <div className="mono" style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20, fontSize: 12, fontWeight: 700 }}>
-          <span style={{ background: "#7CE0B3", border: "2px solid #121212", borderRadius: 6, padding: "3px 9px" }}>+{p.add}</span>
-          <span style={{ background: "#FF7AB6", border: "2px solid #121212", borderRadius: 6, padding: "3px 9px" }}>−{p.del}</span>
-          <span style={{ background: "#fff", border: "2px solid #121212", borderRadius: 6, padding: "3px 9px" }}>{p.files} files</span>
-          <span style={{ background: "#121212", color: "#FFFCF2", border: "2px solid #121212", borderRadius: 6, padding: "3px 9px", overflowWrap: "anywhere" }}>
+        <h3 style={{ margin: "1.375rem 0 0", fontSize: "clamp(1.875rem,2.6vw,2.625rem)", lineHeight: 1.08, letterSpacing: "-.035em" }}>{p.title}</h3>
+        <div className="mono" style={{ display: "flex", gap: "0.625rem", flexWrap: "wrap", marginTop: "1.25rem", fontSize: "0.75rem", fontWeight: 700 }}>
+          <span style={{ background: "#7CE0B3", border: "0.125rem solid #121212", borderRadius: "0.375rem", padding: "0.1875rem 0.5625rem" }}>+{p.add}</span>
+          <span style={{ background: "#FF7AB6", border: "0.125rem solid #121212", borderRadius: "0.375rem", padding: "0.1875rem 0.5625rem" }}>−{p.del}</span>
+          <span style={{ background: "#fff", border: "0.125rem solid #121212", borderRadius: "0.375rem", padding: "0.1875rem 0.5625rem" }}>{p.files} files</span>
+          <span style={{ background: "#121212", color: "#FFFCF2", border: "0.125rem solid #121212", borderRadius: "0.375rem", padding: "0.1875rem 0.5625rem", overflowWrap: "anywhere" }}>
             {p.branch}
           </span>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))", gap: 36, marginTop: 40 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(18.75rem,100%),1fr))", gap: "2.25rem", marginTop: "2.5rem" }}>
           <div>
             <span className="mono" style={secTag("#FF7AB6")}>
               ## the problem
             </span>
-            <p style={{ margin: "18px 0 0", fontSize: 18, lineHeight: 1.55 }}>{p.problem}</p>
+            <p style={{ margin: "1.125rem 0 0", fontSize: "1.125rem", lineHeight: 1.55 }}>{p.problem}</p>
           </div>
           <div>
             <span className="mono" style={secTag("#7CE0B3")}>
               ## what I changed
             </span>
-            <ol style={{ listStyle: "none", margin: "18px 0 0", padding: 0, display: "grid", gap: 14 }}>
+            <ol style={{ listStyle: "none", margin: "1.125rem 0 0", padding: 0, display: "grid", gap: "0.875rem" }}>
               {p.changes.map((c) => (
-                <li key={c.n} style={{ display: "flex", gap: 12, alignItems: "flex-start", fontSize: 17, lineHeight: 1.45 }}>
+                <li key={c.n} style={{ display: "flex", gap: "0.75rem", alignItems: "flex-start", fontSize: "1.0625rem", lineHeight: 1.45 }}>
                   <span
                     style={{
-                      width: 30,
-                      height: 30,
+                      width: "1.875rem",
+                      height: "1.875rem",
                       flex: "none",
                       borderRadius: "50%",
-                      border: "2.5px solid #121212",
+                      border: "0.1563rem solid #121212",
                       display: "grid",
                       placeItems: "center",
                       fontWeight: 700,
-                      fontSize: 14,
+                      fontSize: "0.875rem",
                       background: c.bg,
                       color: c.fg,
                     }}
@@ -319,37 +319,37 @@ function PrDetail({ p }: { p: Pr }) {
           </div>
         </div>
 
-        <div style={{ marginTop: 44 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
+        <div style={{ marginTop: "2.75rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginBottom: "1rem" }}>
             <span className="mono" style={secTag("#FFD23F")}>
               ## the diff
             </span>
-            <span className="mono" style={{ fontSize: 12, fontWeight: 700, overflowWrap: "anywhere" }}>
+            <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700, overflowWrap: "anywhere" }}>
               {p.path}
             </span>
           </div>
-          <div style={{ border: "3px solid #121212", borderRadius: 14, boxShadow: "5px 5px 0 #121212", overflow: "hidden", background: "#fff" }}>
+          <div style={{ border: "0.1875rem solid #121212", borderRadius: "0.875rem", boxShadow: "0.3125rem 0.3125rem 0 #121212", overflow: "hidden", background: "#fff" }}>
             <div
               className="mono"
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 10,
-                padding: "10px 16px",
-                borderBottom: "3px solid #121212",
+                gap: "0.625rem",
+                padding: "0.625rem 1rem",
+                borderBottom: "0.1875rem solid #121212",
                 background: "#FFFCF2",
-                fontSize: 12,
+                fontSize: "0.75rem",
                 fontWeight: 700,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
               }}
             >
               <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{p.path}</span>
-              <span style={{ marginLeft: "auto", background: "#7CE0B3", border: "1.5px solid #121212", borderRadius: 4, padding: "0 6px" }}>+{p.dAdd}</span>
-              <span style={{ background: "#FF7AB6", border: "1.5px solid #121212", borderRadius: 4, padding: "0 6px" }}>−{p.dDel}</span>
+              <span style={{ marginLeft: "auto", background: "#7CE0B3", border: "0.0938rem solid #121212", borderRadius: "0.25rem", padding: "0 0.375rem" }}>+{p.dAdd}</span>
+              <span style={{ background: "#FF7AB6", border: "0.0938rem solid #121212", borderRadius: "0.25rem", padding: "0 0.375rem" }}>−{p.dDel}</span>
               <span>unified</span>
             </div>
-            <div style={{ overflowX: "auto", padding: "8px 0" }} tabIndex={0} role="region" aria-label={`Diff of ${p.path}`}>
+            <div style={{ overflowX: "auto", padding: "0.5rem 0" }} tabIndex={0} role="region" aria-label={`Diff of ${p.path}`}>
               <div style={{ minWidth: "100%", width: "max-content" }}>
                 {p.diff.map((d, i) => (
                   <div key={i} className="dl" style={diffStyle[d.kind]}>
@@ -363,12 +363,12 @@ function PrDetail({ p }: { p: Pr }) {
           </div>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))", gap: 36, marginTop: 44 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(18.75rem,100%),1fr))", gap: "2.25rem", marginTop: "2.75rem" }}>
           <div>
             <span className="mono" style={secTag("#2F47D9", "#fff")}>
               ## review
             </span>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 18 }}>
+            <div style={{ display: "flex", gap: "0.625rem", flexWrap: "wrap", marginTop: "1.125rem" }}>
               <span className="mono" style={reviewSticker("#FFD23F", -2)}>
                 {p.rounds}
               </span>
@@ -379,7 +379,7 @@ function PrDetail({ p }: { p: Pr }) {
                 {p.comments}
               </span>
             </div>
-            <p style={{ margin: "18px 0 0", fontSize: 17, lineHeight: 1.5 }}>{p.review}</p>
+            <p style={{ margin: "1.125rem 0 0", fontSize: "1.0625rem", lineHeight: 1.5 }}>{p.review}</p>
           </div>
           <div>
             <span className="mono" style={secTag("#121212", "#FFD23F")}>
@@ -387,15 +387,15 @@ function PrDetail({ p }: { p: Pr }) {
             </span>
             <p
               style={{
-                margin: "18px 0 0",
-                fontSize: 19,
+                margin: "1.125rem 0 0",
+                fontSize: "1.1875rem",
                 lineHeight: 1.4,
                 fontWeight: 700,
                 background: "#FFD23F",
-                border: "3px solid #121212",
-                borderRadius: 14,
-                padding: "16px 18px",
-                boxShadow: "4px 4px 0 #121212",
+                border: "0.1875rem solid #121212",
+                borderRadius: "0.875rem",
+                padding: "1rem 1.125rem",
+                boxShadow: "0.25rem 0.25rem 0 #121212",
                 transform: "rotate(-.6deg)",
               }}
             >
@@ -404,7 +404,7 @@ function PrDetail({ p }: { p: Pr }) {
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginTop: 44, paddingTop: 28, borderTop: "3px dashed #121212" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginTop: "2.75rem", paddingTop: "1.75rem", borderTop: "0.1875rem dashed #121212" }}>
           <a
             className="btn"
             href={p.url}
@@ -414,21 +414,21 @@ function PrDetail({ p }: { p: Pr }) {
               textDecoration: "none",
               display: "inline-flex",
               alignItems: "center",
-              gap: 10,
-              minHeight: 52,
-              padding: "0 22px",
+              gap: "0.625rem",
+              minHeight: "3.25rem",
+              padding: "0 1.375rem",
               background: "#2F47D9",
               color: "#fff",
-              border: "3px solid #121212",
-              borderRadius: 14,
+              border: "0.1875rem solid #121212",
+              borderRadius: "0.875rem",
               fontWeight: 700,
-              fontSize: 18,
-              boxShadow: "5px 5px 0 #121212",
+              fontSize: "1.125rem",
+              boxShadow: "0.3125rem 0.3125rem 0 #121212",
             }}
           >
             View on GitHub ↗
           </a>
-          <span className="mono" style={{ fontSize: 12, color: "#4A4A4A", overflowWrap: "anywhere" }}>
+          <span className="mono" style={{ fontSize: "0.75rem", color: "#4A4A4A", overflowWrap: "anywhere" }}>
             {p.url}
           </span>
         </div>

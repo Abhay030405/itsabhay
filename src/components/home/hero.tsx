@@ -24,11 +24,11 @@ import { Bar, CopyIcon, HeartIcon, ShuffleIcon, Smiley, StarIcon, tilt } from ".
 type Cmd = Exclude<Command, "clear">;
 
 const prompt = <span style={{ color: "#2F47D9", fontWeight: 700 }}>abhay@os</span>;
-const statBox = (bg: string, color?: string): CSSProperties => ({ background: bg, color, border: "2.5px solid #121212", borderRadius: 14, padding: 14 });
-const statNum: CSSProperties = { display: "block", fontSize: 38, letterSpacing: "-.04em", lineHeight: 1.1 };
-const statBoxM = (bg: string, color?: string): CSSProperties => ({ background: bg, color, border: "2.5px solid #121212", borderRadius: 12, padding: 12 });
-const statNumM: CSSProperties = { display: "block", fontSize: 32, letterSpacing: "-.04em", lineHeight: 1.1 };
-const hl = (bg: string, pad = "1px 6px"): CSSProperties => ({ background: bg, padding: pad, borderRadius: 4 });
+const statBox = (bg: string, color?: string): CSSProperties => ({ background: bg, color, border: "0.1563rem solid #121212", borderRadius: "0.875rem", padding: "0.875rem" });
+const statNum: CSSProperties = { display: "block", fontSize: "2.375rem", letterSpacing: "-.04em", lineHeight: 1.1 };
+const statBoxM = (bg: string, color?: string): CSSProperties => ({ background: bg, color, border: "0.1563rem solid #121212", borderRadius: "0.75rem", padding: "0.75rem" });
+const statNumM: CSSProperties = { display: "block", fontSize: "2rem", letterSpacing: "-.04em", lineHeight: 1.1 };
+const hl = (bg: string, pad = "0.0625rem 0.375rem"): CSSProperties => ({ background: bg, padding: pad, borderRadius: "0.25rem" });
 
 export function Hero() {
   const [history, setHistory] = useState<Cmd[]>(["whoami"]);
@@ -57,14 +57,14 @@ export function Hero() {
   return (
     <>
       {/* ───────── desktop (Main.dc.html) ───────── */}
-      <section aria-label="Intro" className="sec hidden lg:block" style={{ paddingTop: 96, paddingBottom: 160 }}>
-        <div className="mono enter enter-0" style={{ display: "flex", justifyContent: "space-between", gap: 24, flexWrap: "wrap", fontSize: 13, color: "#4A4A4A" }}>
+      <section aria-label="Intro" className="sec hidden lg:block" style={{ paddingTop: "6rem", paddingBottom: "10rem" }}>
+        <div className="mono enter enter-0" style={{ display: "flex", justifyContent: "space-between", gap: "1.5rem", flexWrap: "wrap", fontSize: "0.8125rem", color: "#4A4A4A" }}>
           <span>Last login: Fri Dec 4 10:00:00 on ttys001 — Bengaluru, IN</span>
           <span>session 06y · pid 2019 · utf-8</span>
         </div>
 
-        <div className="stage" style={{ position: "relative", padding: "150px 96px 170px" }}>
-          <div style={{ display: "flex", gap: 48, flexWrap: "wrap", alignItems: "flex-start", position: "relative", zIndex: 2 }}>
+        <div className="stage" style={{ position: "relative", padding: "9.375rem 6rem 10.625rem" }}>
+          <div style={{ display: "flex", gap: "3rem", flexWrap: "wrap", alignItems: "flex-start", position: "relative", zIndex: 2 }}>
             <Win
               className="enter enter-1"
               title="~/abhay — zsh — 120×40"
@@ -72,21 +72,21 @@ export function Hero() {
               barText="#fff"
               dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]}
               barRight={<span>⌘1</span>}
-              style={{ flex: "1 1 700px", minWidth: 0, boxShadow: "10px 10px 0 #121212" }}
-              bodyStyle={{ padding: "40px 44px 36px" }}
+              style={{ flex: "1 1 43.75rem", minWidth: 0, boxShadow: "0.625rem 0.625rem 0 #121212" }}
+              bodyStyle={{ padding: "2.5rem 2.75rem 2.25rem" }}
             >
-              <div className="mono" style={{ fontSize: 15 }}>
+              <div className="mono" style={{ fontSize: "0.9375rem" }}>
                 {prompt} <b>~</b> % figlet -f block &quot;abhay&quot;
               </div>
-              <h1 style={{ margin: "28px 0 28px", fontWeight: 700 }}>
-                <span className="sr">Abhay — Full-stack Software Engineer</span>
-                <AsciiWord lines={ascii} style={{ fontSize: "clamp(10px,1.7vw,24px)", color: "#121212" }} />
+              <h1 style={{ margin: "1.75rem 0 1.75rem", fontWeight: 700 }}>
+                <span className="sr">Abhay Agarwal — Full-stack Software Engineer</span>
+                <AsciiWord lines={ascii} style={{ fontSize: "clamp(0.625rem,1.7vw,1.5rem)", color: "#121212" }} />
               </h1>
-              <p style={{ margin: 0, fontSize: "clamp(28px,2.6vw,40px)", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.025em", maxWidth: "24ch" }}>
+              <p style={{ margin: 0, fontSize: "clamp(1.75rem,2.6vw,2.5rem)", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.025em", maxWidth: "24ch" }}>
                 I design and build fast, reliable web products —{" "}
                 <span style={{ background: "#FFD23F", padding: "0 .12em", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>from database schema to the last pixel.</span>
               </p>
-              <div className="mono" style={{ display: "flex", gap: "12px 28px", flexWrap: "wrap", marginTop: 30, fontSize: 14 }}>
+              <div className="mono" style={{ display: "flex", gap: "0.75rem 1.75rem", flexWrap: "wrap", marginTop: "1.875rem", fontSize: "0.875rem" }}>
                 <span>
                   <b style={hl("#7CE0B3")}>role</b> Full-stack Software Engineer
                 </span>
@@ -100,10 +100,10 @@ export function Hero() {
               <div
                 aria-live="polite"
                 className="mono"
-                style={{ marginTop: 28, paddingTop: 12, borderTop: "3px dashed #121212", height: 290, overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end", fontSize: 14, lineHeight: 1.7 }}
+                style={{ marginTop: "1.75rem", paddingTop: "0.75rem", borderTop: "0.1875rem dashed #121212", height: "18.125rem", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end", fontSize: "0.875rem", lineHeight: 1.7 }}
               >
                 {history.slice(-3).map((cmd, hi) => (
-                  <div key={`${history.length}-${hi}`} style={{ marginTop: 12 }}>
+                  <div key={`${history.length}-${hi}`} style={{ marginTop: "0.75rem" }}>
                     <div>
                       {prompt} <b>~</b> % {cmd}
                     </div>
@@ -114,47 +114,47 @@ export function Hero() {
                     ))}
                   </div>
                 ))}
-                <div style={{ marginTop: 12 }}>
+                <div style={{ marginTop: "0.75rem" }}>
                   {prompt} <b>~</b> % <span className="caret" />
                 </div>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
-                <span className="mono" style={{ fontSize: 13, fontWeight: 700, marginRight: 4 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
+                <span className="mono" style={{ fontSize: "0.8125rem", fontWeight: 700, marginRight: "0.25rem" }}>
                   run →
                 </span>
                 {chipButtons}
               </div>
             </Win>
 
-            <div style={{ flex: "1 1 320px", minWidth: 0, display: "flex", flexDirection: "column", gap: 48 }}>
-              <Win title="sysinfo" bar="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} className="lift enter enter-2" style={tilt(1.4)} bodyStyle={{ padding: 24 }}>
-                <div className="mono" style={{ fontSize: 13, marginBottom: 16 }}>
+            <div style={{ flex: "1 1 20rem", minWidth: 0, display: "flex", flexDirection: "column", gap: "3rem" }}>
+              <Win title="sysinfo" bar="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} className="lift enter enter-2" style={tilt(1.4)} bodyStyle={{ padding: "1.5rem" }}>
+                <div className="mono" style={{ fontSize: "0.8125rem", marginBottom: "1rem" }}>
                   <b style={{ color: "#2F47D9" }}>abhay</b>@<b style={{ color: "#2F47D9" }}>bengaluru</b>
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.875rem" }}>
                   <div style={statBox("#7CE0B3")}>
-                    <div className="mono" style={{ fontSize: 11, fontWeight: 700 }}>UPTIME</div>
+                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>UPTIME</div>
                     <b style={statNum}>6 yrs</b>
                   </div>
                   <div style={statBox("#FF7AB6")}>
-                    <div className="mono" style={{ fontSize: 11, fontWeight: 700 }}>SHIPPED</div>
+                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>SHIPPED</div>
                     <b style={statNum}>40+</b>
                   </div>
                   <div style={statBox("#fff")}>
-                    <div className="mono" style={{ fontSize: 11, fontWeight: 700 }}>COMMITS · 2026</div>
+                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>COMMITS · 2026</div>
                     <b style={statNum}>1,284</b>
                   </div>
                   <div style={statBox("#2F47D9", "#fff")}>
-                    <div className="mono" style={{ fontSize: 11, fontWeight: 700 }}>STARS</div>
+                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>STARS</div>
                     <b style={statNum}>4.8k</b>
                   </div>
                 </div>
-                <div className="mono" style={{ marginTop: 18, fontSize: 13, lineHeight: 2 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
+                <div className="mono" style={{ marginTop: "1.125rem", fontSize: "0.8125rem", lineHeight: 2 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: "0.625rem" }}>
                     <span>cpu</span>
                     <b>TypeScript · Go · Python</b>
                   </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: "0.625rem" }}>
                     <span>shell</span>
                     <b>zsh · neovim · tmux</b>
                   </div>
@@ -162,8 +162,8 @@ export function Hero() {
               </Win>
 
               <div className="win lift enter enter-3" style={tilt(-1.2, { overflow: "visible" })}>
-                <Bar bg="#FF7AB6" dots={["#FFD23F", "#fff", "#7CE0B3"]} title="tail -f status.log" style={{ borderRadius: "17px 17px 0 0" }} />
-                <div className="mono" style={{ padding: "22px 24px 26px", fontSize: 13.5, lineHeight: 2.1 }}>
+                <Bar bg="#FF7AB6" dots={["#FFD23F", "#fff", "#7CE0B3"]} title="tail -f status.log" style={{ borderRadius: "1.0625rem 1.0625rem 0 0" }} />
+                <div className="mono" style={{ padding: "1.375rem 1.5rem 1.625rem", fontSize: "0.8438rem", lineHeight: 2.1 }}>
                   <div>
                     <b style={hl("#7CE0B3")}>[ ok ]</b> available for full-time roles
                   </div>
@@ -179,11 +179,11 @@ export function Hero() {
                   <div>
                     <b style={hl("#FF7AB6")}>[note]</b> replies within 24h, IST
                   </div>
-                  <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 20, position: "relative", lineHeight: 1.2 }}>
+                  <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.25rem", position: "relative", lineHeight: 1.2 }}>
                     <a
                       className="btn"
                       href="#contact"
-                      style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 46, padding: "0 16px", background: "#2F47D9", color: "#fff", border: "3px solid #121212", borderRadius: 12, fontWeight: 700, boxShadow: "3px 3px 0 #121212" }}
+                      style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: "2.875rem", padding: "0 1rem", background: "#2F47D9", color: "#fff", border: "0.1875rem solid #121212", borderRadius: "0.75rem", fontWeight: 700, boxShadow: "0.1875rem 0.1875rem 0 #121212" }}
                     >
                       ./contact
                     </a>
@@ -191,13 +191,13 @@ export function Hero() {
                       className="btn"
                       type="button"
                       onClick={() => copy("hero")}
-                      style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 46, padding: "0 16px", background: "#fff", border: "3px solid #121212", borderRadius: 12, fontWeight: 700, fontSize: 13.5, boxShadow: "3px 3px 0 #121212" }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", minHeight: "2.875rem", padding: "0 1rem", background: "#fff", border: "0.1875rem solid #121212", borderRadius: "0.75rem", fontWeight: 700, fontSize: "0.8438rem", boxShadow: "0.1875rem 0.1875rem 0 #121212" }}
                     >
                       <CopyIcon />
                       pbcopy email
                     </button>
                     {copied === "hero" && (
-                      <span className="toast" role="status" style={{ left: 120, top: -46 }}>
+                      <span className="toast" role="status" style={{ left: "7.5rem", top: "-2.875rem" }}>
                         Copied!
                       </span>
                     )}
@@ -205,13 +205,13 @@ export function Hero() {
                       className="btn"
                       type="button"
                       onClick={shuffle}
-                      style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 46, padding: "0 16px", background: "#FFD23F", border: "3px solid #121212", borderRadius: 999, font: "700 15px var(--font-sans)", boxShadow: "3px 3px 0 #121212" }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", minHeight: "2.875rem", padding: "0 1rem", background: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "62.4375rem", font: "700 0.9375rem var(--font-sans)", boxShadow: "0.1875rem 0.1875rem 0 #121212" }}
                     >
                       <ShuffleIcon />
                       Shuffle stickers
                     </button>
                   </div>
-                  <div style={{ fontSize: 12, marginTop: 12, lineHeight: 1.5 }}>
+                  <div style={{ fontSize: "0.75rem", marginTop: "0.75rem", lineHeight: 1.5 }}>
                     seed #{seedLabel(seed)} · re-stuck {shuffles}×
                   </div>
                 </div>
@@ -220,21 +220,21 @@ export function Hero() {
           </div>
 
           <div className="stk" style={{ ...st[0], "--i": 0 } as CSSProperties}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#7CE0B3", border: "3px solid #121212", borderRadius: 999, padding: "12px 20px", fontWeight: 700, fontSize: 22, boxShadow: "5px 5px 0 #121212", whiteSpace: "nowrap" }}>
-              <span style={{ width: 14, height: 14, borderRadius: "50%", background: "#121212" }} />
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.625rem", background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "62.4375rem", padding: "0.75rem 1.25rem", fontWeight: 700, fontSize: "1.375rem", boxShadow: "0.3125rem 0.3125rem 0 #121212", whiteSpace: "nowrap" }}>
+              <span style={{ width: "0.875rem", height: "0.875rem", borderRadius: "50%", background: "#121212" }} />
               Open to work
             </span>
           </div>
           <div className="stk" style={{ ...st[1], "--i": 1 } as CSSProperties}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#2F47D9", color: "#fff", border: "3px solid #121212", borderRadius: 16, padding: "12px 18px", fontWeight: 700, fontSize: 22, boxShadow: "5px 5px 0 #121212" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.625rem", background: "#2F47D9", color: "#fff", border: "0.1875rem solid #121212", borderRadius: "1rem", padding: "0.75rem 1.125rem", fontWeight: 700, fontSize: "1.375rem", boxShadow: "0.3125rem 0.3125rem 0 #121212" }}>
               TypeScript
               <HeartIcon />
             </span>
           </div>
           <div className="stk" style={{ ...st[2], "--i": 2 } as CSSProperties}>
-            <span style={{ width: 140, height: 140, borderRadius: "50%", background: "#FFD23F", border: "3px solid #121212", boxShadow: "5px 5px 0 #121212", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
-              <b style={{ fontSize: 56, letterSpacing: "-.04em" }}>6</b>
-              <span className="mono" style={{ fontSize: 12, fontWeight: 700, marginTop: 4 }}>
+            <span style={{ width: "8.75rem", height: "8.75rem", borderRadius: "50%", background: "#FFD23F", border: "0.1875rem solid #121212", boxShadow: "0.3125rem 0.3125rem 0 #121212", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
+              <b style={{ fontSize: "3.5rem", letterSpacing: "-.04em" }}>6</b>
+              <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700, marginTop: "0.25rem" }}>
                 YRS OF CODE
               </span>
             </span>
@@ -243,25 +243,25 @@ export function Hero() {
             <Smiley size={130} />
           </div>
           <div className="stk" style={{ ...st[4], "--i": 4 } as CSSProperties}>
-            <div style={{ position: "relative", width: 170, height: 170 }}>
-              <svg aria-hidden="true" width="170" height="170" viewBox="0 0 170 170" style={{ position: "absolute", inset: 0 }}>
+            <div style={{ position: "relative", width: "10.625rem", height: "10.625rem" }}>
+              <svg aria-hidden="true" width="10.625rem" height="10.625rem" viewBox="0 0 170 170" style={{ position: "absolute", inset: 0 }}>
                 <polygon points={burstShadow} fill="#121212" />
                 <polygon points={burstPts} fill="#FF7AB6" stroke="#121212" strokeWidth="3" strokeLinejoin="round" />
               </svg>
               <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
-                <b style={{ fontSize: 38, letterSpacing: "-.03em", display: "flex", alignItems: "center", gap: 3 }}>
+                <b style={{ fontSize: "2.375rem", letterSpacing: "-.03em", display: "flex", alignItems: "center", gap: "0.1875rem" }}>
                   4.8k
                   <StarIcon size={24} />
                 </b>
-                <span className="mono" style={{ fontSize: 12, fontWeight: 700, marginTop: 4 }}>
+                <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700, marginTop: "0.25rem" }}>
                   OSS STARS
                 </span>
               </div>
             </div>
           </div>
           <div className="stk" style={{ ...st[5], "--i": 5 } as CSSProperties}>
-            <span className="mono" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", border: "3px solid #121212", borderRadius: 12, padding: "10px 14px", fontSize: 14, fontWeight: 700, boxShadow: "4px 4px 0 #121212", whiteSpace: "nowrap" }}>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <span className="mono" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#fff", border: "0.1875rem solid #121212", borderRadius: "0.75rem", padding: "0.625rem 0.875rem", fontSize: "0.875rem", fontWeight: 700, boxShadow: "0.25rem 0.25rem 0 #121212", whiteSpace: "nowrap" }}>
+              <svg aria-hidden="true" width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
@@ -269,7 +269,7 @@ export function Hero() {
             </span>
           </div>
           <div className="stk" style={{ ...st[6], "--i": 6 } as CSSProperties}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#121212", color: "#FFD23F", border: "3px solid #121212", borderRadius: 14, padding: "10px 16px", fontWeight: 700, fontSize: 20, boxShadow: "5px 5px 0 #FF7AB6", whiteSpace: "nowrap" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#121212", color: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "0.875rem", padding: "0.625rem 1rem", fontWeight: 700, fontSize: "1.25rem", boxShadow: "0.3125rem 0.3125rem 0 #FF7AB6", whiteSpace: "nowrap" }}>
               40+ shipped
             </span>
           </div>
@@ -277,38 +277,38 @@ export function Hero() {
       </section>
 
       {/* ───────── mobile (Mobile.dc.html) ───────── */}
-      <section aria-label="Intro" className="m mx-auto w-full max-w-[720px] lg:hidden" style={{ padding: "36px 16px 88px" }}>
-        <div className="mono enter enter-0" style={{ fontSize: 11, color: "#4A4A4A", marginBottom: 16, padding: "0 4px" }}>
+      <section aria-label="Intro" className="m mx-auto w-full max-w-[45rem] lg:hidden" style={{ padding: "2.25rem 1rem 5.5rem" }}>
+        <div className="mono enter enter-0" style={{ fontSize: "0.6875rem", color: "#4A4A4A", marginBottom: "1rem", padding: "0 0.25rem" }}>
           Last login: Fri Dec 4 10:00 on ttys001
         </div>
 
-        <Win className="enter enter-1" title="~/abhay — zsh" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} style={{ boxShadow: "7px 7px 0 #121212" }} bodyStyle={{ padding: "22px 16px 22px" }}>
-          <div className="mono" style={{ fontSize: 12 }}>
+        <Win className="enter enter-1" title="~/abhay — zsh" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} style={{ boxShadow: "0.4375rem 0.4375rem 0 #121212" }} bodyStyle={{ padding: "1.375rem 1rem 1.375rem" }}>
+          <div className="mono" style={{ fontSize: "0.75rem" }}>
             <b style={{ color: "#2F47D9" }}>abhay@os</b> <b>~</b> % figlet abhay
           </div>
-          <h1 style={{ margin: "18px 0", fontWeight: 700 }}>
-            <span className="sr">Abhay — Full-stack Software Engineer</span>
-            <AsciiWord lines={ascii} style={{ fontSize: 12.5, color: "#121212" }} />
+          <h1 style={{ margin: "1.125rem 0", fontWeight: 700 }}>
+            <span className="sr">Abhay Agarwal — Full-stack Software Engineer</span>
+            <AsciiWord lines={ascii} style={{ fontSize: "0.7813rem", color: "#121212" }} />
           </h1>
-          <p style={{ margin: 0, fontSize: 25, lineHeight: 1.18, fontWeight: 700, letterSpacing: "-.025em" }}>
+          <p style={{ margin: 0, fontSize: "1.5625rem", lineHeight: 1.18, fontWeight: 700, letterSpacing: "-.025em" }}>
             I design and build fast, reliable web products —{" "}
-            <span style={{ background: "#FFD23F", padding: "0 4px", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>from database schema to the last pixel.</span>
+            <span style={{ background: "#FFD23F", padding: "0 0.25rem", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>from database schema to the last pixel.</span>
           </p>
-          <div className="mono" style={{ marginTop: 16, fontSize: 12, lineHeight: 2 }}>
+          <div className="mono" style={{ marginTop: "1rem", fontSize: "0.75rem", lineHeight: 2 }}>
             <div>
-              <b style={hl("#7CE0B3", "1px 5px")}>role</b> Full-stack Software Engineer
+              <b style={hl("#7CE0B3", "0.0625rem 0.3125rem")}>role</b> Full-stack Software Engineer
             </div>
             <div>
-              <b style={hl("#FF7AB6", "1px 5px")}>loc</b> Bengaluru · IST (UTC+5:30)
+              <b style={hl("#FF7AB6", "0.0625rem 0.3125rem")}>loc</b> Bengaluru · IST (UTC+5:30)
             </div>
           </div>
           <div
             aria-live="polite"
             className="mono"
-            style={{ height: 230, overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end", fontSize: 11, lineHeight: 1.65, marginTop: 16, paddingTop: 10, borderTop: "3px dashed #121212" }}
+            style={{ height: "14.375rem", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end", fontSize: "0.6875rem", lineHeight: 1.65, marginTop: "1rem", paddingTop: "0.625rem", borderTop: "0.1875rem dashed #121212" }}
           >
             {history.slice(-2).map((cmd, hi) => (
-              <div key={`${history.length}-${hi}`} style={{ marginTop: 8 }}>
+              <div key={`${history.length}-${hi}`} style={{ marginTop: "0.5rem" }}>
                 <div>
                   <b style={{ color: "#2F47D9" }}>~</b> % {cmd}
                 </div>
@@ -319,30 +319,30 @@ export function Hero() {
                 ))}
               </div>
             ))}
-            <div style={{ marginTop: 8 }}>
+            <div style={{ marginTop: "0.5rem" }}>
               <b style={{ color: "#2F47D9" }}>~</b> % <span className="caret" />
             </div>
           </div>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 18 }}>{chipButtons}</div>
+          <div style={{ display: "flex", gap: "0.625rem", flexWrap: "wrap", marginTop: "1.125rem" }}>{chipButtons}</div>
         </Win>
 
-        <div style={{ position: "relative", height: 290, marginTop: 28 }}>
+        <div style={{ position: "relative", height: "18.125rem", marginTop: "1.75rem" }}>
           <div className="mstk" style={{ ...stM[0], "--i": 0 } as CSSProperties}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#7CE0B3", border: "3px solid #121212", borderRadius: 999, padding: "9px 15px", fontWeight: 700, fontSize: 17, boxShadow: "4px 4px 0 #121212", whiteSpace: "nowrap" }}>
-              <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#121212" }} />
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "62.4375rem", padding: "0.5625rem 0.9375rem", fontWeight: 700, fontSize: "1.0625rem", boxShadow: "0.25rem 0.25rem 0 #121212", whiteSpace: "nowrap" }}>
+              <span style={{ width: "0.6875rem", height: "0.6875rem", borderRadius: "50%", background: "#121212" }} />
               Open to work
             </span>
           </div>
           <div className="mstk" style={{ ...stM[1], "--i": 1 } as CSSProperties}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#2F47D9", color: "#fff", border: "3px solid #121212", borderRadius: 14, padding: "9px 14px", fontWeight: 700, fontSize: 17, boxShadow: "4px 4px 0 #121212" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#2F47D9", color: "#fff", border: "0.1875rem solid #121212", borderRadius: "0.875rem", padding: "0.5625rem 0.875rem", fontWeight: 700, fontSize: "1.0625rem", boxShadow: "0.25rem 0.25rem 0 #121212" }}>
               TypeScript
               <HeartIcon size={20} />
             </span>
           </div>
           <div className="mstk" style={{ ...stM[2], "--i": 2 } as CSSProperties}>
-            <span style={{ width: 110, height: 110, borderRadius: "50%", background: "#FFD23F", border: "3px solid #121212", boxShadow: "4px 4px 0 #121212", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
-              <b style={{ fontSize: 44, letterSpacing: "-.04em" }}>6</b>
-              <span className="mono" style={{ fontSize: 9, fontWeight: 700, marginTop: 3 }}>
+            <span style={{ width: "6.875rem", height: "6.875rem", borderRadius: "50%", background: "#FFD23F", border: "0.1875rem solid #121212", boxShadow: "0.25rem 0.25rem 0 #121212", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
+              <b style={{ fontSize: "2.75rem", letterSpacing: "-.04em" }}>6</b>
+              <span className="mono" style={{ fontSize: "0.5625rem", fontWeight: 700, marginTop: "0.1875rem" }}>
                 YRS OF CODE
               </span>
             </span>
@@ -351,14 +351,14 @@ export function Hero() {
             <Smiley size={100} />
           </div>
           <div className="mstk" style={{ ...stM[4], "--i": 4 } as CSSProperties}>
-            <div style={{ position: "relative", width: 130, height: 130 }}>
-              <svg aria-hidden="true" width="130" height="130" viewBox="0 0 170 170" style={{ position: "absolute", inset: 0 }}>
+            <div style={{ position: "relative", width: "8.125rem", height: "8.125rem" }}>
+              <svg aria-hidden="true" width="8.125rem" height="8.125rem" viewBox="0 0 170 170" style={{ position: "absolute", inset: 0 }}>
                 <polygon points={burstShadow} fill="#121212" />
                 <polygon points={burstPts} fill="#FF7AB6" stroke="#121212" strokeWidth="3" strokeLinejoin="round" />
               </svg>
               <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
-                <b style={{ fontSize: 29, letterSpacing: "-.03em" }}>4.8k</b>
-                <span className="mono" style={{ fontSize: 9, fontWeight: 700, marginTop: 3 }}>
+                <b style={{ fontSize: "1.8125rem", letterSpacing: "-.03em" }}>4.8k</b>
+                <span className="mono" style={{ fontSize: "0.5625rem", fontWeight: 700, marginTop: "0.1875rem" }}>
                   OSS STARS
                 </span>
               </div>
@@ -366,49 +366,49 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="win enter enter-2" style={{ marginTop: 20, overflow: "visible" }}>
-          <Bar bg="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} title="sysinfo · status.log" style={{ borderRadius: "15px 15px 0 0" }} />
-          <div style={{ padding: "18px 16px 20px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <div className="win enter enter-2" style={{ marginTop: "1.25rem", overflow: "visible" }}>
+          <Bar bg="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} title="sysinfo · status.log" style={{ borderRadius: "0.9375rem 0.9375rem 0 0" }} />
+          <div style={{ padding: "1.125rem 1rem 1.25rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
               <div style={statBoxM("#7CE0B3")}>
-                <div className="mono" style={{ fontSize: 10, fontWeight: 700 }}>UPTIME</div>
+                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>UPTIME</div>
                 <b style={statNumM}>6 yrs</b>
               </div>
               <div style={statBoxM("#FF7AB6")}>
-                <div className="mono" style={{ fontSize: 10, fontWeight: 700 }}>SHIPPED</div>
+                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>SHIPPED</div>
                 <b style={statNumM}>40+</b>
               </div>
               <div style={statBoxM("#fff")}>
-                <div className="mono" style={{ fontSize: 10, fontWeight: 700 }}>COMMITS · 2026</div>
+                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>COMMITS · 2026</div>
                 <b style={statNumM}>1,284</b>
               </div>
               <div style={statBoxM("#2F47D9", "#fff")}>
-                <div className="mono" style={{ fontSize: 10, fontWeight: 700 }}>STARS</div>
+                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>STARS</div>
                 <b style={statNumM}>4.8k</b>
               </div>
             </div>
-            <div className="mono" style={{ marginTop: 16, fontSize: 12, lineHeight: 2.1 }}>
+            <div className="mono" style={{ marginTop: "1rem", fontSize: "0.75rem", lineHeight: 2.1 }}>
               <div>
-                <b style={hl("#7CE0B3", "1px 5px")}>[ ok ]</b> available from Jan 2027
+                <b style={hl("#7CE0B3", "0.0625rem 0.3125rem")}>[ ok ]</b> available from Jan 2027
               </div>
               <div>
                 <b>[ .. ]</b> SWE II @ Northwind Labs
               </div>
               <div>
-                <b style={hl("#FF7AB6", "1px 5px")}>[note]</b> replies within 24h, IST
+                <b style={hl("#FF7AB6", "0.0625rem 0.3125rem")}>[note]</b> replies within 24h, IST
               </div>
             </div>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16, position: "relative" }}>
+            <div style={{ display: "flex", gap: "0.625rem", flexWrap: "wrap", marginTop: "1rem", position: "relative" }}>
               <button
                 className="btn"
                 type="button"
                 onClick={() => copy("hero")}
-                style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 46, padding: "0 14px", background: "#fff", border: "3px solid #121212", borderRadius: 12, fontFamily: "var(--font-mono)", fontWeight: 700, fontSize: 13, boxShadow: "3px 3px 0 #121212" }}
+                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", minHeight: "2.875rem", padding: "0 0.875rem", background: "#fff", border: "0.1875rem solid #121212", borderRadius: "0.75rem", fontFamily: "var(--font-mono)", fontWeight: 700, fontSize: "0.8125rem", boxShadow: "0.1875rem 0.1875rem 0 #121212" }}
               >
                 pbcopy email
               </button>
               {copied === "hero" && (
-                <span className="toast" role="status" style={{ left: 60, top: -44 }}>
+                <span className="toast" role="status" style={{ left: "3.75rem", top: "-2.75rem" }}>
                   Copied!
                 </span>
               )}
@@ -416,13 +416,13 @@ export function Hero() {
                 className="btn"
                 type="button"
                 onClick={shuffle}
-                style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 46, padding: "0 14px", background: "#FFD23F", border: "3px solid #121212", borderRadius: 999, font: "700 15px var(--font-sans)", boxShadow: "3px 3px 0 #121212" }}
+                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", minHeight: "2.875rem", padding: "0 0.875rem", background: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "62.4375rem", font: "700 0.9375rem var(--font-sans)", boxShadow: "0.1875rem 0.1875rem 0 #121212" }}
               >
                 <ShuffleIcon size={17} />
                 Shuffle stickers
               </button>
             </div>
-            <div className="mono" style={{ fontSize: 11, marginTop: 10 }}>
+            <div className="mono" style={{ fontSize: "0.6875rem", marginTop: "0.625rem" }}>
               seed #{seedLabel(seed)}
             </div>
           </div>

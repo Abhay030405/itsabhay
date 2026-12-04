@@ -2,16 +2,16 @@
    or whose rules differ there. Everything is scoped to .work so other pages are unaffected. */
 
 .work .h2 {
-  margin: 18px 0 0;
-  font-size: clamp(56px, 6.2vw, 100px);
+  margin: 1.125rem 0 0;
+  font-size: clamp(3.5rem, 6.2vw, 6.25rem);
   line-height: 0.92;
   letter-spacing: -0.05em;
   font-weight: 700;
 }
 .work .tl {
   font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 28px;
+  font-size: 0.875rem;
+  line-height: 1.75rem;
   white-space: pre;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -20,47 +20,47 @@
 .ftab {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 58px;
-  padding: 0 20px;
+  gap: 0.625rem;
+  min-height: 3.625rem;
+  padding: 0 1.25rem;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
-  border: 3px solid #121212;
+  border: 0.1875rem solid #121212;
   border-bottom: 0;
-  border-radius: 16px 16px 0 0;
+  border-radius: 1rem 1rem 0 0;
   cursor: pointer;
   transition:
     transform 0.15s,
     background 0.15s;
-  margin-bottom: -3px;
+  margin-bottom: -0.1875rem;
   position: relative;
   flex: none;
-  transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg));
+  transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
 }
 .ftab:hover {
-  transform: translateY(-10px) rotate(0deg);
+  transform: translateY(-0.625rem) rotate(0deg);
 }
 .ftab[aria-current="page"] {
   z-index: 2;
-  min-height: 66px;
+  min-height: 4.125rem;
 }
 
 .cl2 {
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 27px;
-  padding: 0 14px;
+  font-size: 0.8125rem;
+  line-height: 1.6875rem;
+  padding: 0 0.875rem;
   white-space: nowrap;
   overflow: hidden;
 }
 .cl2 i {
   font-style: normal;
   color: #555;
-  width: 22px;
+  width: 1.375rem;
   text-align: right;
   flex: none;
 }
@@ -78,8 +78,8 @@
 
 .code {
   font-family: var(--font-mono);
-  font-size: 15px;
-  line-height: 30px;
+  font-size: 0.9375rem;
+  line-height: 1.875rem;
   white-space: pre;
 }
 
@@ -98,7 +98,7 @@
 @keyframes swap {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(1.125rem);
   }
 }
 
@@ -109,19 +109,19 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  border: 3px solid #121212;
-  border-radius: 12px;
-  box-shadow: 4px 4px 0 #121212;
+  border: 0.1875rem solid #121212;
+  border-radius: 0.75rem;
+  box-shadow: 0.25rem 0.25rem 0 #121212;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.15;
-  padding: 4px;
+  padding: 0.25rem;
 }
 .node2 small {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 0.6563rem;
   font-weight: 700;
-  margin-top: 3px;
+  margin-top: 0.1875rem;
   opacity: 0.85;
 }
 
@@ -129,11 +129,11 @@
   text-decoration: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 34px 38px;
-  border: 3px solid #121212;
-  border-radius: 22px;
-  box-shadow: 6px 6px 0 #121212;
+  gap: 0.625rem;
+  padding: 2.125rem 2.375rem;
+  border: 0.1875rem solid #121212;
+  border-radius: 1.375rem;
+  box-shadow: 0.375rem 0.375rem 0 #121212;
   transition:
     transform 0.15s,
     box-shadow 0.15s;
@@ -142,23 +142,23 @@
   font-family: var(--font-sans);
 }
 .navbtn:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0 #121212;
+  transform: translate(-0.1875rem, -0.1875rem);
+  box-shadow: 0.625rem 0.625rem 0 #121212;
 }
 .navbtn:active {
-  transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0 #121212;
+  transform: translate(0.1875rem, 0.1875rem);
+  box-shadow: 0.125rem 0.125rem 0 #121212;
 }
 
 /* ── Layout helpers (desktop values = the design's inline styles) ── */
 .work-sec {
-  padding-top: 170px;
+  padding-top: 10.625rem;
 }
 .case-h1 {
-  font-size: clamp(84px, 10.5vw, 168px);
+  font-size: clamp(5.25rem, 10.5vw, 10.5rem);
 }
 .res-num {
-  font-size: clamp(68px, 7vw, 112px);
+  font-size: clamp(4.25rem, 7vw, 7rem);
 }
 .arch-row {
   display: flex;
@@ -169,28 +169,28 @@
   flex: 1 1 0;
 }
 .arch-arrow {
-  width: 88px;
+  width: 5.5rem;
   flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .tl-line {
   display: block;
 }
 .ftabs {
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
   flex-wrap: wrap;
   align-items: flex-end;
-  margin-top: 56px;
-  padding-left: 12px;
+  margin-top: 3.5rem;
+  padding-left: 0.75rem;
 }
 
 /* Stacks into a single readable column on tablets / phones. */
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .arch-row {
     flex-direction: column;
   }
@@ -200,56 +200,56 @@
   .arch-arrow {
     width: auto;
     flex-direction: row;
-    padding: 14px 0;
+    padding: 0.875rem 0;
   }
   .arch-arrow svg {
     transform: rotate(90deg);
-    width: 40px;
+    width: 2.5rem;
   }
   .tl-line {
     display: none;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .work-sec {
-    padding-top: 104px;
+    padding-top: 6.5rem;
   }
   .case-h1 {
-    font-size: clamp(48px, 15vw, 84px);
+    font-size: clamp(3rem, 15vw, 5.25rem);
   }
   .work .h2 {
-    font-size: clamp(42px, 12vw, 56px);
+    font-size: clamp(2.625rem, 12vw, 3.5rem);
   }
   .res-num {
-    font-size: clamp(52px, 16vw, 68px);
+    font-size: clamp(3.25rem, 16vw, 4.25rem);
   }
   .work .code {
-    font-size: 13px;
-    line-height: 26px;
+    font-size: 0.8125rem;
+    line-height: 1.625rem;
   }
   .navbtn {
-    padding: 24px 22px;
+    padding: 1.5rem 1.375rem;
   }
   /* file tabs: one scrollable row instead of wrapping into stacked rows */
   .ftabs {
     flex-wrap: nowrap;
     overflow-x: auto;
-    margin-top: 32px;
-    padding: 14px 12px 0;
+    margin-top: 2rem;
+    padding: 0.875rem 0.75rem 0;
     scrollbar-width: none;
   }
   .ftabs::-webkit-scrollbar {
     display: none;
   }
   .ftab {
-    min-height: 50px;
-    padding: 0 14px;
-    font-size: 13px;
+    min-height: 3.125rem;
+    padding: 0 0.875rem;
+    font-size: 0.8125rem;
   }
   .ftab[aria-current="page"] {
-    min-height: 58px;
+    min-height: 3.625rem;
   }
   .wp {
-    padding: 28px 20px 32px !important;
+    padding: 1.75rem 1.25rem 2rem !important;
   }
 }

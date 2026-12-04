@@ -10,10 +10,10 @@ import { FileIcon, SecHead, tilt } from "./ui";
 
 const flagStyle = (on: boolean, bg: string, fg: string, rot: number): CSSProperties =>
   on
-    ? { background: "#121212", color: "#FFD23F", boxShadow: "1px 1px 0 #121212", transform: "rotate(-2deg)" }
-    : { background: bg, color: fg, boxShadow: "3px 3px 0 #121212", transform: `rotate(${rot}deg)` };
-const fileStyle = (on: boolean): CSSProperties | undefined => (on ? { background: "#FFD23F", borderColor: "#121212", boxShadow: "3px 3px 0 #121212" } : undefined);
-const label: CSSProperties = { fontSize: 13, fontWeight: 700 };
+    ? { background: "#121212", color: "#FFD23F", boxShadow: "0.0625rem 0.0625rem 0 #121212", transform: "rotate(-2deg)" }
+    : { background: bg, color: fg, boxShadow: "0.1875rem 0.1875rem 0 #121212", transform: `rotate(${rot}deg)` };
+const fileStyle = (on: boolean): CSSProperties | undefined => (on ? { background: "#FFD23F", borderColor: "#121212", boxShadow: "0.1875rem 0.1875rem 0 #121212" } : undefined);
+const label: CSSProperties = { fontSize: "0.8125rem", fontWeight: 700 };
 
 function FeaturedCard({ f }: { f: HomeProject }) {
   return (
@@ -23,37 +23,37 @@ function FeaturedCard({ f }: { f: HomeProject }) {
       title={f.url}
       bar={f.bar}
       dots={["#FF7AB6", "#fff", "#7CE0B3"]}
-      barRight={<span style={{ background: "#121212", color: "#FFD23F", borderRadius: 999, padding: "3px 10px", fontSize: 11 }}>pinned</span>}
+      barRight={<span style={{ background: "#121212", color: "#FFD23F", borderRadius: "62.4375rem", padding: "0.1875rem 0.625rem", fontSize: "0.6875rem" }}>pinned</span>}
       style={tilt(f.tilt, { display: "flex", flexDirection: "column", minWidth: 0, position: "relative", cursor: "pointer" })}
     >
-      <div style={{ height: 380, position: "relative", overflow: "hidden", borderBottom: "3px solid #121212" }}>{f.id === "ledgerly" ? <LedgerlyCard /> : <PatchworkCard />}</div>
-      <div style={{ padding: "34px 38px 40px", display: "flex", flexDirection: "column", gap: 16 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <span className="mono" style={{ fontSize: 14, fontWeight: 700 }}>
+      <div style={{ height: "23.75rem", position: "relative", overflow: "hidden", borderBottom: "0.1875rem solid #121212" }}>{f.id === "ledgerly" ? <LedgerlyCard /> : <PatchworkCard />}</div>
+      <div style={{ padding: "2.125rem 2.375rem 2.5rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+          <span className="mono" style={{ fontSize: "0.875rem", fontWeight: 700 }}>
             {f.num}
           </span>
-          <h3 style={{ margin: 0, fontSize: "clamp(36px,3vw,48px)", letterSpacing: "-.035em", lineHeight: 1 }}>{f.name}</h3>
+          <h3 style={{ margin: 0, fontSize: "clamp(2.25rem,3vw,3rem)", letterSpacing: "-.035em", lineHeight: 1 }}>{f.name}</h3>
           <span className="pill" style={{ marginLeft: "auto" }}>
             {f.typeLabel}
           </span>
           <span className="pill">{f.year}</span>
         </div>
-        <p style={{ margin: 0, fontSize: 19, lineHeight: 1.45 }}>{f.desc}</p>
-        <p style={{ margin: "2px 0 0", alignSelf: "flex-start", background: "#FFD23F", border: "3px solid #121212", borderRadius: 12, padding: "10px 14px", fontWeight: 700, fontSize: 16, lineHeight: 1.3, boxShadow: "3px 3px 0 #121212", transform: "rotate(-.8deg)" }}>
+        <p style={{ margin: 0, fontSize: "1.1875rem", lineHeight: 1.45 }}>{f.desc}</p>
+        <p style={{ margin: "0.125rem 0 0", alignSelf: "flex-start", background: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "0.75rem", padding: "0.625rem 0.875rem", fontWeight: 700, fontSize: "1rem", lineHeight: 1.3, boxShadow: "0.1875rem 0.1875rem 0 #121212", transform: "rotate(-.8deg)" }}>
           &gt; {f.result}
         </p>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.375rem" }}>
           {f.stack.map((s) => (
             <span key={s} className="pill">
               {s}
             </span>
           ))}
         </div>
-        <span aria-hidden="true" style={{ marginTop: 14, alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 700, fontSize: 17, background: "#2F47D9", color: "#fff", border: "3px solid #121212", borderRadius: 14, padding: "12px 20px", boxShadow: "4px 4px 0 #121212", transform: "rotate(1deg)" }}>
+        <span aria-hidden="true" style={{ marginTop: "0.875rem", alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: "0.625rem", fontWeight: 700, fontSize: "1.0625rem", background: "#2F47D9", color: "#fff", border: "0.1875rem solid #121212", borderRadius: "0.875rem", padding: "0.75rem 1.25rem", boxShadow: "0.25rem 0.25rem 0 #121212", transform: "rotate(1deg)" }}>
           Open case study →
         </span>
       </div>
-      <Link href={`/work/${f.id}`} aria-label={`Open case study: ${f.name}`} style={{ position: "absolute", inset: 0, zIndex: 6, borderRadius: 17 }} />
+      <Link href={`/work/${f.id}`} aria-label={`Open case study: ${f.name}`} style={{ position: "absolute", inset: 0, zIndex: 6, borderRadius: "1.0625rem" }} />
     </Win>
   );
 }
@@ -69,21 +69,21 @@ export function Work() {
   return (
     <div id="work">
       {/* ───────── desktop ───────── */}
-      <section aria-labelledby="work-h" className="sec hidden lg:block" style={{ paddingTop: 190 }}>
+      <section aria-labelledby="work-h" className="sec hidden lg:block" style={{ paddingTop: "11.875rem" }}>
         <Reveal>
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 32, flexWrap: "wrap", marginBottom: 72 }}>
+          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "2rem", flexWrap: "wrap", marginBottom: "4.5rem" }}>
             <div>
               <SecHead tag="// 01 — selected work" id="work-h">
                 ~/work
               </SecHead>
             </div>
-            <p style={{ margin: 0, maxWidth: 440, fontSize: 19, lineHeight: 1.5 }}>
+            <p style={{ margin: 0, maxWidth: "27.5rem", fontSize: "1.1875rem", lineHeight: 1.5 }}>
               Six projects, from a CLI that greps 10 GB in two seconds to a whiteboard 200 people can edit at once. Two pinned. The rest live in the file explorer.
             </p>
           </div>
         </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(560px,100%),1fr))", gap: 56 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(35rem,100%),1fr))", gap: "3.5rem" }}>
           {featured.map((f) => (
             <FeaturedCard key={f.id} f={f} />
           ))}
@@ -94,52 +94,52 @@ export function Work() {
           bar="#7CE0B3"
           dots={["#FF7AB6", "#FFD23F", "#fff"]}
           barRight={<span>{vis.length + " item" + (vis.length === 1 ? "" : "s")}</span>}
-          style={{ marginTop: 80 }}
+          style={{ marginTop: "5rem" }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", padding: "24px 28px", borderBottom: "3px solid #121212", background: "#FFFCF2" }}>
-            <span className="mono" style={{ fontSize: 14, fontWeight: 700, marginRight: 6 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.875rem", flexWrap: "wrap", padding: "1.5rem 1.75rem", borderBottom: "0.1875rem solid #121212", background: "#FFFCF2" }}>
+            <span className="mono" style={{ fontSize: "0.875rem", fontWeight: 700, marginRight: "0.375rem" }}>
               <span style={{ color: "#2F47D9" }}>$</span> ls projects/
             </span>
             {flags.map((g) => (
               <button key={g.id} className="flag" type="button" aria-pressed={filter === g.id} style={flagStyle(filter === g.id, g.bg, g.fg, g.rot)} onClick={() => setFilter(g.id)}>
-                {g.label} <span style={{ fontSize: 11, border: "2px solid currentColor", borderRadius: 999, padding: "0 7px" }}>{count(g.id)}</span>
+                {g.label} <span style={{ fontSize: "0.6875rem", border: "0.125rem solid currentColor", borderRadius: "62.4375rem", padding: "0 0.4375rem" }}>{count(g.id)}</span>
               </button>
             ))}
           </div>
           <div style={{ display: "flex", flexWrap: "wrap" }}>
-            <div style={{ flex: "1 1 300px", maxWidth: "100%", borderRight: "3px solid #121212", padding: "22px 18px", display: "flex", flexDirection: "column", gap: 6 }}>
-              <div className="mono" style={{ fontSize: 12, fontWeight: 700, padding: "0 16px 10px" }}>
+            <div style={{ flex: "1 1 18.75rem", maxWidth: "100%", borderRight: "0.1875rem solid #121212", padding: "1.375rem 1.125rem", display: "flex", flexDirection: "column", gap: "0.375rem" }}>
+              <div className="mono" style={{ fontSize: "0.75rem", fontWeight: 700, padding: "0 1rem 0.625rem" }}>
                 NAME · YEAR
               </div>
               {vis.map((p) => (
                 <button key={p.id} className="file" type="button" aria-pressed={p.id === cur.id} style={fileStyle(p.id === cur.id)} onClick={() => setSel(p.id)}>
                   <FileIcon />
                   <span style={{ flex: 1, fontWeight: 700 }}>{p.file}</span>
-                  <span style={{ fontSize: 12 }}>{p.year}</span>
+                  <span style={{ fontSize: "0.75rem" }}>{p.year}</span>
                 </button>
               ))}
-              <div className="mono" style={{ marginTop: "auto", padding: "18px 16px 4px", fontSize: 12, lineHeight: 1.6, borderTop: "3px dashed #121212" }}>
+              <div className="mono" style={{ marginTop: "auto", padding: "1.125rem 1rem 0.25rem", fontSize: "0.75rem", lineHeight: 1.6, borderTop: "0.1875rem dashed #121212" }}>
                 tip: flags filter the list · click a file to open its README
               </div>
             </div>
-            <div style={{ flex: "3 1 640px", minWidth: 0, padding: "34px 40px 40px" }}>
-              <div className="mono" style={{ display: "flex", justifyContent: "space-between", gap: 16, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
+            <div style={{ flex: "3 1 40rem", minWidth: 0, padding: "2.125rem 2.5rem 2.5rem" }}>
+              <div className="mono" style={{ display: "flex", justifyContent: "space-between", gap: "1rem", fontSize: "0.75rem", fontWeight: 700, marginBottom: "1rem" }}>
                 <span>README.md — {cur.id}</span>
                 <span>{cur.size} · utf-8 · markdown</span>
               </div>
-              <h3 style={{ margin: 0, fontSize: "clamp(44px,4vw,64px)", letterSpacing: "-.045em", lineHeight: 1 }}>
+              <h3 style={{ margin: 0, fontSize: "clamp(2.75rem,4vw,4rem)", letterSpacing: "-.045em", lineHeight: 1 }}>
                 <span className="mono" style={{ color: "#2F47D9" }}>
                   #{" "}
                 </span>
                 {cur.name}
               </h3>
-              <p style={{ margin: "14px 0 26px", fontSize: 19 }}>{cur.desc}</p>
-              <div style={{ height: 340, border: "3px solid #121212", borderRadius: 16, boxShadow: "5px 5px 0 #121212", background: "#fff", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                <div style={{ height: 38, flex: "none", display: "flex", alignItems: "center", gap: 7, padding: "0 14px", borderBottom: "3px solid #121212", background: "#fff" }}>
+              <p style={{ margin: "0.875rem 0 1.625rem", fontSize: "1.1875rem" }}>{cur.desc}</p>
+              <div style={{ height: "21.25rem", border: "0.1875rem solid #121212", borderRadius: "1rem", boxShadow: "0.3125rem 0.3125rem 0 #121212", background: "#fff", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+                <div style={{ height: "2.375rem", flex: "none", display: "flex", alignItems: "center", gap: "0.4375rem", padding: "0 0.875rem", borderBottom: "0.1875rem solid #121212", background: "#fff" }}>
                   {["#FF7AB6", "#FFD23F", "#7CE0B3"].map((c) => (
-                    <span key={c} className="dot" style={{ width: 12, height: 12, borderWidth: 2, background: c }} />
+                    <span key={c} className="dot" style={{ width: "0.75rem", height: "0.75rem", borderWidth: "0.125rem", background: c }} />
                   ))}
-                  <span className="mono" style={{ marginLeft: 10, fontSize: 11, fontWeight: 700, background: "#FFFCF2", border: "2px solid #121212", borderRadius: 999, padding: "1px 10px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
+                  <span className="mono" style={{ marginLeft: "0.625rem", fontSize: "0.6875rem", fontWeight: 700, background: "#FFFCF2", border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.0625rem 0.625rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
                     {cur.url}
                   </span>
                 </div>
@@ -147,11 +147,11 @@ export function Work() {
                   <ReadmePreview id={cur.id} />
                 </div>
               </div>
-              <div style={{ marginTop: 28, display: "grid", gridTemplateColumns: "110px 1fr", gap: "14px 18px", fontSize: 16, alignItems: "center" }}>
+              <div style={{ marginTop: "1.75rem", display: "grid", gridTemplateColumns: "6.875rem 1fr", gap: "0.875rem 1.125rem", fontSize: "1rem", alignItems: "center" }}>
                 <span className="mono" style={label}>
                   stack
                 </span>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                   {cur.stack.map((s) => (
                     <span key={s} className="pill">
                       {s}
@@ -168,18 +168,18 @@ export function Work() {
                   result
                 </span>
                 <span>
-                  <b style={{ background: "#FFD23F", padding: "2px 8px", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>{cur.result}</b>
+                  <b style={{ background: "#FFD23F", padding: "0.125rem 0.5rem", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>{cur.result}</b>
                 </span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "16px 20px", flexWrap: "wrap", marginTop: 36, paddingTop: 28, borderTop: "3px dashed #121212" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "1rem 1.25rem", flexWrap: "wrap", marginTop: "2.25rem", paddingTop: "1.75rem", borderTop: "0.1875rem dashed #121212" }}>
                 <Link
                   className="btn"
                   href={`/work/${cur.id}`}
-                  style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 700, fontSize: 18, background: "#FF7AB6", color: "#121212", border: "3px solid #121212", borderRadius: 14, padding: "14px 22px", boxShadow: "5px 5px 0 #121212", transform: "rotate(-1.5deg)" }}
+                  style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.625rem", fontWeight: 700, fontSize: "1.125rem", background: "#FF7AB6", color: "#121212", border: "0.1875rem solid #121212", borderRadius: "0.875rem", padding: "0.875rem 1.375rem", boxShadow: "0.3125rem 0.3125rem 0 #121212", transform: "rotate(-1.5deg)" }}
                 >
                   Open case study →
                 </Link>
-                <span className="mono" style={{ fontSize: 13 }}>
+                <span className="mono" style={{ fontSize: "0.8125rem" }}>
                   problem · architecture · results — the long read on {cur.name}
                 </span>
               </div>
@@ -189,44 +189,44 @@ export function Work() {
       </section>
 
       {/* ───────── mobile ───────── */}
-      <section aria-labelledby="m-work-h" className="m mx-auto w-full max-w-[720px] lg:hidden" style={{ padding: "96px 16px 0" }}>
+      <section aria-labelledby="m-work-h" className="m mx-auto w-full max-w-[45rem] lg:hidden" style={{ padding: "6rem 1rem 0" }}>
         <SecHead tag="// 01 — selected work" id="m-work-h">
           ~/work
         </SecHead>
         <Win title="finder — projects/" bar="#7CE0B3" dots={["#FF7AB6", "#FFD23F", "#fff"]} barRight={<span>{vis.length} items</span>}>
-          <div style={{ padding: "16px 14px", display: "flex", flexWrap: "wrap", gap: 10, borderBottom: "3px solid #121212", background: "#FFFCF2" }}>
+          <div style={{ padding: "1rem 0.875rem", display: "flex", flexWrap: "wrap", gap: "0.625rem", borderBottom: "0.1875rem solid #121212", background: "#FFFCF2" }}>
             {flags.map((g) => (
               <button key={g.id} className="flag" type="button" aria-pressed={filter === g.id} style={flagStyle(filter === g.id, g.bg, g.fg, g.rot)} onClick={() => setFilter(g.id)}>
                 {g.mLabel}
               </button>
             ))}
           </div>
-          <div style={{ padding: "10px 8px", display: "flex", flexDirection: "column", gap: 4, borderBottom: "3px solid #121212" }}>
+          <div style={{ padding: "0.625rem 0.5rem", display: "flex", flexDirection: "column", gap: "0.25rem", borderBottom: "0.1875rem solid #121212" }}>
             {vis.map((p) => (
               <button key={p.id} className="file" type="button" aria-pressed={p.id === cur.id} style={fileStyle(p.id === cur.id)} onClick={() => setSel(p.id)}>
                 <FileIcon size={16} />
                 <span style={{ flex: 1, fontWeight: 700 }}>{p.file}</span>
-                <span style={{ fontSize: 11 }}>{p.year}</span>
+                <span style={{ fontSize: "0.6875rem" }}>{p.year}</span>
               </button>
             ))}
           </div>
-          <div style={{ padding: "22px 16px 24px" }}>
-            <div className="mono" style={{ fontSize: 11, fontWeight: 700 }}>
+          <div style={{ padding: "1.375rem 1rem 1.5rem" }}>
+            <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>
               README.md — {cur.id}
             </div>
-            <h3 style={{ margin: "8px 0 6px", fontSize: 38, letterSpacing: "-.045em", lineHeight: 1.05 }}>
+            <h3 style={{ margin: "0.5rem 0 0.375rem", fontSize: "2.375rem", letterSpacing: "-.045em", lineHeight: 1.05 }}>
               <span className="mono" style={{ color: "#2F47D9" }}>
                 #{" "}
               </span>
               {cur.name}
             </h3>
-            <p style={{ margin: "0 0 18px", fontSize: 16, lineHeight: 1.4 }}>{cur.desc}</p>
-            <div style={{ height: 226, border: "3px solid #121212", borderRadius: 14, boxShadow: "4px 4px 0 #121212", background: "#fff", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-              <div style={{ height: 30, flex: "none", display: "flex", alignItems: "center", gap: 5, padding: "0 10px", borderBottom: "3px solid #121212" }}>
+            <p style={{ margin: "0 0 1.125rem", fontSize: "1rem", lineHeight: 1.4 }}>{cur.desc}</p>
+            <div style={{ height: "14.125rem", border: "0.1875rem solid #121212", borderRadius: "0.875rem", boxShadow: "0.25rem 0.25rem 0 #121212", background: "#fff", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+              <div style={{ height: "1.875rem", flex: "none", display: "flex", alignItems: "center", gap: "0.3125rem", padding: "0 0.625rem", borderBottom: "0.1875rem solid #121212" }}>
                 {["#FF7AB6", "#FFD23F", "#7CE0B3"].map((c) => (
-                  <span key={c} className="dot" style={{ width: 10, height: 10, background: c }} />
+                  <span key={c} className="dot" style={{ width: "0.625rem", height: "0.625rem", background: c }} />
                 ))}
-                <span className="mono" style={{ marginLeft: 8, fontSize: 9.5, fontWeight: 700, background: "#FFFCF2", border: "2px solid #121212", borderRadius: 999, padding: "0 8px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
+                <span className="mono" style={{ marginLeft: "0.5rem", fontSize: "0.5938rem", fontWeight: 700, background: "#FFFCF2", border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0 0.5rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
                   {cur.urlMobile}
                 </span>
               </div>
@@ -234,28 +234,28 @@ export function Work() {
                 <ReadmePreviewM id={cur.id} />
               </div>
             </div>
-            <div style={{ marginTop: 20, display: "grid", gridTemplateColumns: "62px 1fr", gap: "10px 12px", fontSize: 14, alignItems: "start" }}>
-              <span className="mono" style={{ fontSize: 12, fontWeight: 700 }}>
+            <div style={{ marginTop: "1.25rem", display: "grid", gridTemplateColumns: "3.875rem 1fr", gap: "0.625rem 0.75rem", fontSize: "0.875rem", alignItems: "start" }}>
+              <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700 }}>
                 stack
               </span>
               <span>{cur.stack.join(" · ")}</span>
-              <span className="mono" style={{ fontSize: 12, fontWeight: 700 }}>
+              <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700 }}>
                 year
               </span>
               <span>
                 {cur.year} · {cur.typeLabel}
               </span>
-              <span className="mono" style={{ fontSize: 12, fontWeight: 700 }}>
+              <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700 }}>
                 result
               </span>
               <span>
-                <b style={{ background: "#FFD23F", padding: "1px 5px", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>{cur.result}</b>
+                <b style={{ background: "#FFD23F", padding: "0.0625rem 0.3125rem", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>{cur.result}</b>
               </span>
             </div>
             <Link
               className="btn"
               href={`/work/${cur.id}`}
-              style={{ marginTop: 24, textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, minHeight: 52, fontWeight: 700, fontSize: 17, background: "#FF7AB6", color: "#121212", border: "3px solid #121212", borderRadius: 14, padding: "12px 16px", boxShadow: "4px 4px 0 #121212", transform: "rotate(-1deg)" }}
+              style={{ marginTop: "1.5rem", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.625rem", minHeight: "3.25rem", fontWeight: 700, fontSize: "1.0625rem", background: "#FF7AB6", color: "#121212", border: "0.1875rem solid #121212", borderRadius: "0.875rem", padding: "0.75rem 1rem", boxShadow: "0.25rem 0.25rem 0 #121212", transform: "rotate(-1deg)" }}
             >
               Open case study →
             </Link>

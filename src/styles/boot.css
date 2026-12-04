@@ -15,7 +15,7 @@ html.is-booting {
 .boot-panel {
   position: absolute;
   inset: 0;
-  border-bottom: 4px solid #121212;
+  border-bottom: 0.25rem solid #121212;
   transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .boot-panel--paper {
@@ -38,7 +38,7 @@ html.is-booting {
   background: #2f47d9;
 }
 .boot--out .boot-panel {
-  transform: translateY(calc(-100% - 8px));
+  transform: translateY(calc(-100% - 0.5rem));
 }
 .boot--out .boot-panel--paper {
   transition-delay: 0s;
@@ -58,50 +58,50 @@ html.is-booting {
 }
 
 .boot-center {
-  width: min(560px, calc(100vw - 32px));
+  width: min(35rem, calc(100vw - 2rem));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 1.75rem;
 }
 
 .boot-logo {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
   font-weight: 700;
-  font-size: clamp(30px, 6vw, 44px);
+  font-size: clamp(1.875rem, 6vw, 2.75rem);
   background: #ffd23f;
-  border: 3px solid #121212;
-  border-radius: 16px;
-  padding: 8px 22px;
-  box-shadow: 5px 5px 0 #121212;
+  border: 0.1875rem solid #121212;
+  border-radius: 1rem;
+  padding: 0.5rem 1.375rem;
+  box-shadow: 0.3125rem 0.3125rem 0 #121212;
   rotate: -3deg;
   animation: boot-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both;
 }
 .boot-logo i {
   width: 0.4em;
   height: 0.4em;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   background: #121212;
   animation: boot-blink 0.9s steps(1) infinite;
 }
 
 .boot-win {
   width: 100%;
-  box-shadow: 8px 8px 0 #121212;
+  box-shadow: 0.5rem 0.5rem 0 #121212;
   animation: boot-rise 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both;
 }
 .boot-title {
   margin-left: auto;
   margin-right: auto;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
-  padding-right: 54px;
+  padding-right: 3.375rem;
 }
 .boot-body {
-  padding: 22px 24px 24px;
-  font-size: 13.5px;
+  padding: 1.375rem 1.5rem 1.5rem;
+  font-size: 0.8438rem;
   line-height: 2;
 }
 .boot-line {
@@ -112,29 +112,29 @@ html.is-booting {
 }
 .boot-ok {
   background: #7ce0b3;
-  border-radius: 4px;
-  padding: 1px 5px;
+  border-radius: 0.25rem;
+  padding: 0.0625rem 0.3125rem;
   font-weight: 700;
 }
 
 .boot-progress {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 18px;
+  gap: 0.875rem;
+  margin-top: 1.125rem;
 }
 .boot-track {
   flex: 1;
-  height: 22px;
-  border: 3px solid #121212;
-  border-radius: 999px;
+  height: 1.375rem;
+  border: 0.1875rem solid #121212;
+  border-radius: 62.4375rem;
   background: #fff;
   overflow: hidden;
 }
 .boot-fill {
   height: 100%;
-  background: repeating-linear-gradient(-45deg, #ff7ab6 0 12px, #ff9cc8 12px 24px);
-  border-right: 3px solid #121212;
+  background: repeating-linear-gradient(-45deg, #ff7ab6 0 0.75rem, #ff9cc8 0.75rem 1.5rem);
+  border-right: 0.1875rem solid #121212;
   transform-origin: left;
   animation: boot-fill 1.75s cubic-bezier(0.65, 0.05, 0.36, 1) 0.2s both;
 }
@@ -148,7 +148,7 @@ html.is-booting {
   min-width: 4ch;
   text-align: right;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   counter-reset: boot-pct var(--boot-pct);
   animation: boot-pct 1.75s cubic-bezier(0.65, 0.05, 0.36, 1) 0.2s both;
 }
@@ -160,8 +160,8 @@ html.is-booting {
 .boot-stk {
   position: absolute;
   font-weight: 700;
-  border: 3px solid #121212;
-  box-shadow: 4px 4px 0 #121212;
+  border: 0.1875rem solid #121212;
+  box-shadow: 0.25rem 0.25rem 0 #121212;
   white-space: nowrap;
   animation:
     boot-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both,
@@ -172,9 +172,9 @@ html.is-booting {
   left: 10%;
   background: #2f47d9;
   color: #fff;
-  border-radius: 14px;
-  padding: 9px 16px;
-  font-size: 18px;
+  border-radius: 0.875rem;
+  padding: 0.5625rem 1rem;
+  font-size: 1.125rem;
   rotate: -8deg;
   animation-delay: 0.35s, 0.9s;
 }
@@ -182,17 +182,17 @@ html.is-booting {
   top: 18%;
   right: 10%;
   background: #7ce0b3;
-  border-radius: 999px;
-  padding: 9px 16px;
-  font-size: 17px;
+  border-radius: 62.4375rem;
+  padding: 0.5625rem 1rem;
+  font-size: 1.0625rem;
   rotate: 6deg;
   animation-delay: 0.55s, 1.1s;
 }
 .boot-stk--3 {
   bottom: 14%;
   left: 14%;
-  width: 104px;
-  height: 104px;
+  width: 6.5rem;
+  height: 6.5rem;
   border-radius: 50%;
   background: #ffd23f;
   display: flex;
@@ -204,31 +204,31 @@ html.is-booting {
   animation-delay: 0.75s, 1.3s;
 }
 .boot-stk--3 b {
-  font-size: 42px;
+  font-size: 2.625rem;
 }
 .boot-stk--3 small {
   font-family: var(--font-mono);
-  font-size: 9px;
-  margin-top: 4px;
+  font-size: 0.5625rem;
+  margin-top: 0.25rem;
 }
 .boot-stk--4 {
   bottom: 16%;
   right: 13%;
-  width: 92px;
-  height: 92px;
+  width: 5.75rem;
+  height: 5.75rem;
   border-radius: 50%;
   background: #ff7ab6;
   display: grid;
   place-items: center;
-  font-size: 34px;
+  font-size: 2.125rem;
   rotate: 90deg;
   animation-delay: 0.95s, 1.5s;
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .boot-stk--1,
   .boot-stk--2 {
     top: 7%;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .boot-stk--3,
   .boot-stk--4 {
@@ -236,8 +236,8 @@ html.is-booting {
     scale: 0.75;
   }
   .boot-body {
-    font-size: 12px;
-    padding: 18px 16px 20px;
+    font-size: 0.75rem;
+    padding: 1.125rem 1rem 1.25rem;
   }
 }
 
@@ -249,13 +249,13 @@ html.is-booting {
 @keyframes boot-rise {
   from {
     opacity: 0;
-    translate: 0 40px;
+    translate: 0 2.5rem;
   }
 }
 @keyframes boot-line {
   from {
     opacity: 0;
-    translate: -10px 0;
+    translate: -0.625rem 0;
   }
 }
 @keyframes boot-fill {
@@ -275,7 +275,7 @@ html.is-booting {
 }
 @keyframes boot-bob {
   50% {
-    translate: 0 -8px;
+    translate: 0 -0.5rem;
   }
 }
 
@@ -317,7 +317,7 @@ html.is-entering main:not(:has(.stage)) > * {
 @keyframes enter-up {
   from {
     opacity: 0;
-    translate: 0 64px;
+    translate: 0 4rem;
     scale: 0.97;
   }
 }

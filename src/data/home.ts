@@ -53,8 +53,8 @@ export function desktopStickers(seed: number): CSSProperties[] {
     const off = Math.round(r() * 50 - 25);
     const rot = Math.round(r() * 30 - 15);
     const s: CSSProperties = { left: l.toFixed(1) + "%", transform: `rotate(${rot}deg)` };
-    if (b.b !== undefined) s.bottom = Math.max(0, b.b + off) + "px";
-    else s.top = Math.max(0, (b.t ?? 0) + off) + "px";
+    if (b.b !== undefined) s.bottom = (Math.max(0, b.b + off)) / 16 + "rem";
+    else s.top = (Math.max(0, (b.t ?? 0) + off)) / 16 + "rem";
     return s;
   });
 }
@@ -72,7 +72,7 @@ export function mobileStickers(seed: number): CSSProperties[] {
   return base.map((b) => {
     const l = Math.max(0, Math.min(240, b.l + Math.round(r() * 30 - 15)));
     const t = Math.max(0, Math.min(170, b.t + Math.round(r() * 40 - 20)));
-    return { left: l + "px", top: t + "px", transform: `rotate(${Math.round(r() * 30 - 15)}deg)` };
+    return { left: (l) / 16 + "rem", top: (t) / 16 + "rem", transform: `rotate(${Math.round(r() * 30 - 15)}deg)` };
   });
 }
 
@@ -100,7 +100,7 @@ export const termOut: Out = {
     ["out", "  clear      wipe the screen"],
   ],
   whoami: [
-    ["ok", "Abhay — Full-stack Software Engineer"],
+    ["ok", "Abhay Agarwal — Full-stack Software Engineer"],
     ["out", "Bengaluru, India · IST (UTC+5:30) · 6 yrs writing code"],
     ["out", "I design and build fast, reliable web products."],
     ["warn", "status: available for full-time roles from Jan 2027"],
@@ -139,7 +139,7 @@ export const termOutMobile: Out = {
     ["out", "  clear     wipe the screen"],
   ],
   whoami: [
-    ["ok", "Abhay — Full-stack Engineer"],
+    ["ok", "Abhay Agarwal — Full-stack Engineer"],
     ["out", "Bengaluru · IST · 6 yrs of code"],
     ["out", "Fast, reliable web products."],
     ["warn", "open to work from Jan 2027"],
@@ -172,14 +172,14 @@ export const termOutMobile: Out = {
 export const lineStyle: Record<LineKind, CSSProperties> = {
   out: { whiteSpace: "pre", color: "#121212" },
   dim: { whiteSpace: "pre", color: "#4A4A4A" },
-  ok: { whiteSpace: "pre", width: "fit-content", background: "#7CE0B3", color: "#121212", padding: "0 8px", borderRadius: 5, fontWeight: 700 },
-  warn: { whiteSpace: "pre", width: "fit-content", background: "#FFD23F", color: "#121212", padding: "0 8px", borderRadius: 5, fontWeight: 700 },
+  ok: { whiteSpace: "pre", width: "fit-content", background: "#7CE0B3", color: "#121212", padding: "0 0.5rem", borderRadius: "0.3125rem", fontWeight: 700 },
+  warn: { whiteSpace: "pre", width: "fit-content", background: "#FFD23F", color: "#121212", padding: "0 0.5rem", borderRadius: "0.3125rem", fontWeight: 700 },
 };
 export const lineStyleMobile: Record<LineKind, CSSProperties> = {
   out: { whiteSpace: "pre", overflow: "hidden", textOverflow: "ellipsis", color: "#121212" },
   dim: { whiteSpace: "pre", color: "#4A4A4A" },
-  ok: { whiteSpace: "pre", width: "fit-content", maxWidth: "100%", overflow: "hidden", background: "#7CE0B3", padding: "0 6px", borderRadius: 4, fontWeight: 700 },
-  warn: { whiteSpace: "pre", width: "fit-content", maxWidth: "100%", overflow: "hidden", background: "#FFD23F", padding: "0 6px", borderRadius: 4, fontWeight: 700 },
+  ok: { whiteSpace: "pre", width: "fit-content", maxWidth: "100%", overflow: "hidden", background: "#7CE0B3", padding: "0 0.375rem", borderRadius: "0.25rem", fontWeight: 700 },
+  warn: { whiteSpace: "pre", width: "fit-content", maxWidth: "100%", overflow: "hidden", background: "#FFD23F", padding: "0 0.375rem", borderRadius: "0.25rem", fontWeight: 700 },
 };
 
 export const chips: { cmd: Command; bg: string; fg: string; rot: number }[] = [
@@ -239,14 +239,14 @@ export const flags: { id: Filter; label: string; mLabel: string; bg: string; fg:
 
 const lh = [38, 55, 47, 72, 60, 88, 66, 94, 80];
 export const ledgerBars = (border: number): CSSProperties[] =>
-  lh.map((h, i) => ({ flex: 1, height: h + "%", background: i === 7 ? "#FF7AB6" : i % 2 ? "#2F47D9" : "#FFD23F", border: `${border}px solid #121212`, borderRadius: 3 }));
+  lh.map((h, i) => ({ flex: 1, height: h + "%", background: i === 7 ? "#FF7AB6" : i % 2 ? "#2F47D9" : "#FFD23F", border: `${(border) / 16}rem solid #121212`, borderRadius: "0.1875rem" }));
 
 function makeAtlasBars(n: number, shift: number, hi: number): CSSProperties[] {
   const ar = rng(42);
   const out: CSSProperties[] = [];
   for (let i = 0; i < n; i++) {
     const h = Math.round(30 + 55 * (0.5 + 0.5 * Math.sin(((i - shift) / n) * Math.PI * 2)) * (0.75 + ar() * 0.25));
-    out.push({ flex: 1, height: h + "%", background: i === hi ? "#FF7AB6" : "#2F47D9", border: "1.5px solid #121212", borderRadius: 2 });
+    out.push({ flex: 1, height: h + "%", background: i === hi ? "#FF7AB6" : "#2F47D9", border: "0.0938rem solid #121212", borderRadius: "0.125rem" });
   }
   return out;
 }
@@ -349,8 +349,8 @@ function buildHeat() {
     const style: CSSProperties = !x.in26
       ? { visibility: "hidden" }
       : x.fut
-        ? { background: "transparent", border: "1.5px dashed #CFC5A8" }
-        : { background: cols[lv], border: "1.5px solid " + (lv ? "#121212" : "#CFC5A8") };
+        ? { background: "transparent", border: "0.0938rem dashed #CFC5A8" }
+        : { background: cols[lv], border: "0.0938rem solid " + (lv ? "#121212" : "#CFC5A8") };
     const when = W[x.d.getUTCDay()] + ", " + M[x.d.getUTCMonth()] + " " + x.d.getUTCDate();
     const count = x.c + " contribution" + (x.c === 1 ? "" : "s");
     return {
