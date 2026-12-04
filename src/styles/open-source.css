@@ -1,0 +1,114 @@
+/* /open-source — classes from OpenSource.dc.html <helmet> not in globals.css, plus phone layout. */
+.prrow {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px;
+  border: 3px solid #121212;
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+.prrow:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #121212 !important;
+}
+.dl {
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 27px;
+  color: #121212;
+}
+.dl i {
+  font-style: normal;
+  width: 52px;
+  flex: none;
+  text-align: right;
+  padding-right: 10px;
+  border-right: 2px solid #121212;
+  font-weight: 700;
+}
+.dl s {
+  text-decoration: none;
+  width: 26px;
+  flex: none;
+  text-align: center;
+  font-weight: 700;
+}
+.dl span {
+  white-space: pre;
+  padding-right: 18px;
+}
+.cloud {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  border: 3px solid #121212;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 #121212;
+  padding: 12px 18px;
+  transform: rotate(var(--r, 0deg));
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.cloud:hover {
+  transform: translate(-3px, -3px) rotate(0deg);
+  box-shadow: 8px 8px 0 #121212;
+}
+
+/* Responsive paddings (desktop values = the design's inline values). */
+.os-h1 { font-size: clamp(64px, 7.2vw, 112px); }
+.os-hero-body { padding: 52px 56px 60px; }
+.os-filters { padding: 28px 32px; }
+.os-list { padding: 32px 28px 36px; }
+.os-detail-col { padding: 32px 36px 44px 8px; }
+.os-detail-body { padding: 40px 44px 44px; }
+.os-maint-body { padding: 40px 44px 44px; }
+.os-duties { padding: 48px 48px 52px; }
+.os-rfc-body { padding: 34px 36px 38px; }
+.os-talk-body { padding: 32px 32px 36px; }
+.os-heat-body { padding: 44px 48px 40px; }
+.os-cta-body { padding: 72px 64px 68px; }
+.os-stat-v { font-size: 40px; }
+.os-stickers-wrap { flex: 1 1 480px; min-width: 0; }
+.os-heat-grid { min-width: 0; }
+
+@media (max-width: 640px) {
+  .os .h2 { font-size: clamp(44px, 12.5vw, 56px); }
+  .os-h1 { font-size: clamp(40px, 11vw, 64px); }
+  .os-hero-body { padding: 28px 20px 32px; }
+  .os-filters { padding: 20px 16px; }
+  .os-list { padding: 24px 16px 20px; }
+  .os-detail-col { padding: 0 16px 28px; }
+  .os-detail-body { padding: 24px 18px 28px; }
+  .os-maint-body { padding: 26px 20px 28px; }
+  .os-duties { padding: 28px 18px 32px; gap: 28px !important; }
+  .os-rfc-body { padding: 26px 20px 28px; }
+  .os-talk-body { padding: 26px 20px 28px; }
+  .os-heat-body { padding: 26px 18px 24px; }
+  .os-cta-body { padding: 40px 22px 40px; gap: 32px !important; }
+  .os-stat-v { font-size: 28px; }
+  .os-stickers { gap: 24px 18px !important; }
+  .os-gap-sm { gap: 32px !important; }
+  .os-head { margin-bottom: 40px !important; }
+  .os-sec { padding-top: 100px !important; }
+  .os-hero-sec { padding-top: 40px !important; padding-bottom: 100px !important; }
+  .os-rel { flex-wrap: wrap; row-gap: 6px !important; }
+  .os-rel > .os-rel-note { order: 3; flex: 1 1 100% !important; }
+  .os-rel > .os-rel-date { margin-left: auto; }
+  .os-heat-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .os-heat-grid { min-width: 720px; }
+  .os-heat-label { min-width: 0 !important; width: 100%; }
+}

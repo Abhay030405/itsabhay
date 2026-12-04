@@ -1,0 +1,119 @@
+/*
+ * Home page — Mobile.dc.html helmet overrides.
+ * Everything below the `lg` breakpoint renders inside `.m`, which re-scopes the shared
+ * classes from globals.css to the mobile design's values.
+ */
+.m .win {
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 #121212;
+}
+.m .bar {
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.m .dot {
+  width: 13px;
+  height: 13px;
+  border-width: 2px;
+}
+.m .chip {
+  gap: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.m .chip:hover {
+  box-shadow: 3px 3px 0 #121212;
+}
+.m .flag {
+  gap: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  font-size: 12.5px;
+}
+.m .file {
+  gap: 10px;
+  padding: 0 14px;
+  min-height: 50px;
+  font-size: 14px;
+}
+.m .h2 {
+  margin: 14px 0 26px;
+  font-size: 58px;
+  line-height: 0.92;
+}
+.m .us {
+  border-width: 3px;
+  border-radius: 12px;
+  padding: 0 6px 4px;
+  box-shadow: 4px 4px 0 #121212;
+  margin-left: 4px;
+}
+.m .tag {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+.m .marq {
+  animation-duration: 30s;
+}
+/* Mobile tickets: the stub sits on top, notches punch the left/right edges. */
+.m .ticket::before,
+.m .ticket::after {
+  top: calc(var(--stub) - 15px);
+  bottom: auto;
+}
+.m .ticket::before {
+  left: -16px;
+  right: auto;
+  clip-path: inset(0 0 0 50%);
+}
+.m .ticket::after {
+  left: auto;
+  right: -16px;
+  clip-path: inset(0 50% 0 0);
+}
+.m .toast {
+  padding: 7px 14px;
+  font-size: 17px;
+}
+.m .cl {
+  gap: 6px;
+  font-size: 9.5px;
+  line-height: 19px;
+  padding: 0 8px;
+}
+.m .cl i {
+  width: 14px;
+}
+.m .tl {
+  font-size: 10px;
+  line-height: 19px;
+}
+.m .node {
+  font-size: 10px;
+  padding: 8px 2px;
+}
+.m .pill {
+  font-size: 11px;
+  padding: 2px 9px;
+}
+.m .cell {
+  border-radius: 3px;
+}
+.m .cell:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Mobile sticker band (Mobile.dc.html keeps stickers visible in their own band below the hero window). */
+.mstk {
+  position: absolute;
+  z-index: 3;
+  transition:
+    left 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    top 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}

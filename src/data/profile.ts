@@ -1,0 +1,33 @@
+/** Shared dummy profile data. Replace with real details later. */
+export const profile = {
+  name: "Abhay",
+  handle: "abhay.os",
+  role: "Full-stack Software Engineer",
+  city: "Bengaluru",
+  cityCode: "BLR",
+  timezone: "IST (UTC+5:30)",
+  status: "open to work · Jan 2027",
+  statusLong: "Available for full-time roles from Jan 2027",
+  oneLiner: "I design and build fast, reliable web products — from database schema to the last pixel.",
+  email: "hello@abhay.dev",
+  resume: { href: "/resume.pdf", label: "Download résumé (PDF, 120 KB)" },
+  links: {
+    github: "https://github.com/abhay-dev",
+    linkedin: "https://linkedin.com/in/abhay-dev",
+    x: "https://x.com/abhaydev",
+  },
+} as const;
+
+/** Primary navigation — identical on every page. */
+export const navLinks = [
+  { label: "Work", href: "/#work", n: "01" },
+  { label: "About", href: "/#about", n: "02" },
+  { label: "Experience", href: "/experience", n: "03" },
+  { label: "Open source", href: "/open-source", n: "04" },
+  { label: "GitHub", href: "/#github", n: "05" },
+  { label: "Résumé", href: "/resume.pdf", n: "06" },
+] as const;
+
+/** Case-study slugs — /work/[slug]. Keep in this order. */
+export const projectSlugs = ["ledgerly", "patchwork", "fathom", "relay", "atlas", "tidepool"] as const;
+export type ProjectSlug = (typeof projectSlugs)[number];

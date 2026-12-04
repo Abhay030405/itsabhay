@@ -1,26 +1,508 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────────────────── Design tokens (Option F · Sticker Terminal) ───────────────────────── */
+@theme {
+  --color-paper: #fffcf2;
+  --color-ink: #121212;
+  --color-sun: #ffd23f;
+  --color-cobalt: #2f47d9;
+  --color-pink: #ff7ab6;
+  --color-mint: #7ce0b3;
+  --color-muted: #4a4a4a;
+
+  --font-sans: var(--font-space), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --shadow-hard: 6px 6px 0 #121212;
+  --shadow-hard-sm: 3px 3px 0 #121212;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  margin: 0;
+  background: #fffcf2;
+  color: #121212;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+a {
+  color: #121212;
+}
+a:hover {
+  color: #121212;
+}
+button {
+  font-family: inherit;
+  color: #121212;
+}
+::selection {
+  background: #ffd23f;
+  color: #121212;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ───────────────────────── Scrollbar (sticker style) ───────────────────────── */
+html {
+  scrollbar-color: #ffd23f #fffcf2; /* Firefox: thumb track */
+  scrollbar-width: auto;
+}
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+::-webkit-scrollbar-track {
+  background: #fffcf2;
+  border-left: 3px solid #121212;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffd23f;
+  border: 3px solid #121212;
+  border-radius: 999px;
+  box-shadow: inset -2px -2px 0 #e0b31f;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff7ab6;
+  box-shadow: inset -2px -2px 0 #d95f97;
+}
+::-webkit-scrollbar-thumb:active {
+  background: #2f47d9;
+  box-shadow: none;
+}
+::-webkit-scrollbar-corner {
+  background: #fffcf2;
+}
+/* Inner scroll boxes (diffs, tabs, tables): slimmer bar, no track rule */
+.win ::-webkit-scrollbar,
+[data-scroll-x]::-webkit-scrollbar {
+  height: 12px;
+  width: 12px;
+}
+.win ::-webkit-scrollbar-track {
+  border-left: 0;
+  background: transparent;
+}
+
+/* Scroll progress bar under the header */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 6px;
+  background: #ff7ab6;
+  border-block: 3px solid #121212;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* ───────────────────────── Shared design classes (ported verbatim from the design) ───────────────────────── */
+.mono {
+  font-family: var(--font-mono);
+}
+:focus-visible {
+  outline: 3px solid #2f47d9;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.sec {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: 40px;
+}
+.win {
+  background: #fff;
+  border: 3px solid #121212;
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 #121212;
+  overflow: hidden;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 18px;
+  border-bottom: 3px solid #121212;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #121212;
+}
+.dot {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2.5px solid #121212;
+  flex: none;
+}
+.lift {
+  transform: rotate(var(--r, 0deg));
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.lift:hover {
+  transform: translate(-4px, -4px) rotate(0deg);
+  box-shadow: 10px 10px 0 #121212 !important;
+}
+.btn {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #121212 !important;
+}
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #121212 !important;
+}
+.navlink {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.navlink:hover,
+.navlink[aria-current="page"] {
+  border-color: #121212;
+  background: #ffd23f;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  border: 3px solid #121212;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #121212;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.chip:hover {
+  transform: translate(-2px, -2px) rotate(-2deg);
+  box-shadow: 5px 5px 0 #121212;
+}
+.chip:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #121212;
+}
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  border: 3px solid #121212;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.flag:hover {
+  transform: translate(-2px, -2px);
+}
+.file {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  min-height: 56px;
+  border: 2.5px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  background: transparent;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.file:hover {
+  border-color: #121212;
+}
+.stk {
+  position: absolute;
+  z-index: 4;
+  transition:
+    left 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    top 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    bottom 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.stk:hover {
+  z-index: 8;
+}
+.h2 {
+  margin: 18px 0 0;
+  font-size: clamp(56px, 9vw, 140px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+.us {
+  display: inline-block;
+  background: #ffd23f;
+  border: 4px solid #121212;
+  border-radius: 16px;
+  padding: 0 0.1em 0.08em;
+  box-shadow: 6px 6px 0 #121212;
+  transform: rotate(-5deg);
+  margin-left: 0.08em;
+  line-height: 0.85;
+}
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  background: #121212;
+  color: #fffcf2;
+  border-radius: 8px;
+  padding: 5px 12px;
+}
+.marq {
+  display: flex;
+  width: max-content;
+  animation: marq 40s linear infinite;
+}
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticket {
+  position: relative;
+}
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--stub) - 15px);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fffcf2;
+  border: 3px solid #121212;
+}
+.ticket::before {
+  top: -16px;
+  clip-path: inset(50% 0 0 0);
+}
+.ticket::after {
+  bottom: -16px;
+  clip-path: inset(0 0 50% 0);
+}
+.toast {
+  position: absolute;
+  z-index: 9;
+  white-space: nowrap;
+  background: #ff7ab6;
+  color: #121212;
+  border: 3px solid #121212;
+  border-radius: 14px;
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 4px 4px 0 #121212;
+  transform: rotate(-7deg);
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.3) rotate(-25deg);
+    opacity: 0;
+  }
+}
+.cl {
+  display: flex;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 22px;
+  padding: 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cl i {
+  font-style: normal;
+  color: #555;
+  width: 18px;
+  text-align: right;
+  flex: none;
+}
+.cl span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cl.add {
+  background: #7ce0b3;
+}
+.cl.del {
+  background: #ff7ab6;
+}
+.tl {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 23px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.node {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid #121212;
+  border-radius: 8px;
+  padding: 10px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 2px 2px 0 #121212;
+}
+.pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 11px;
+  white-space: nowrap;
+}
+.caret {
+  display: inline-block;
+  width: 0.62em;
+  height: 1.1em;
+  background: #2f47d9;
+  vertical-align: -0.2em;
+  animation: blink 1.05s steps(1) infinite;
+}
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.cell {
+  display: block;
+  aspect-ratio: 1/1;
+  border-radius: 4px;
+  transition: transform 0.1s;
+}
+.cell:hover {
+  transform: scale(1.35);
+  box-shadow: 2px 2px 0 #121212;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 980px) {
+  .stage {
+    padding: 24px 0 !important;
+  }
+  .stk {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .sec {
+    padding-inline: 16px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ───────────────────────── Scroll reveal (GSAP sets final state; this is the pre-state) ───────────────────────── */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* ───────────────────────── Route transitions (React <ViewTransition>) ───────────────────────── */
+::view-transition-old(.page) {
+  animation: page-out 260ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(.page) {
+  animation: page-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 80ms both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-24px) rotate(-0.6deg);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px) rotate(0.6deg);
+  }
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

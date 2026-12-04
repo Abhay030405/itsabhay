@@ -1,0 +1,255 @@
+/* Case study (/work/[slug]) — classes from Project.dc.html <helmet> that are not in globals.css,
+   or whose rules differ there. Everything is scoped to .work so other pages are unaffected. */
+
+.work .h2 {
+  margin: 18px 0 0;
+  font-size: clamp(56px, 6.2vw, 100px);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+.work .tl {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 28px;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ftab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 0 20px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 3px solid #121212;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+  margin-bottom: -3px;
+  position: relative;
+  flex: none;
+  transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg));
+}
+.ftab:hover {
+  transform: translateY(-10px) rotate(0deg);
+}
+.ftab[aria-current="page"] {
+  z-index: 2;
+  min-height: 66px;
+}
+
+.cl2 {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 27px;
+  padding: 0 14px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cl2 i {
+  font-style: normal;
+  color: #555;
+  width: 22px;
+  text-align: right;
+  flex: none;
+}
+.cl2 span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.cl2.add {
+  background: #7ce0b3;
+}
+.cl2.del {
+  background: #ff7ab6;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 30px;
+  white-space: pre;
+}
+
+.flow {
+  stroke-dasharray: 6 6;
+  animation: flow 1.2s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.swap {
+  animation: swap 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.node2 {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 3px solid #121212;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #121212;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.15;
+  padding: 4px;
+}
+.node2 small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-top: 3px;
+  opacity: 0.85;
+}
+
+.navbtn {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 34px 38px;
+  border: 3px solid #121212;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #121212;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+}
+.navbtn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 #121212;
+}
+.navbtn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #121212;
+}
+
+/* ── Layout helpers (desktop values = the design's inline styles) ── */
+.work-sec {
+  padding-top: 170px;
+}
+.case-h1 {
+  font-size: clamp(84px, 10.5vw, 168px);
+}
+.res-num {
+  font-size: clamp(68px, 7vw, 112px);
+}
+.arch-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+.arch-lane {
+  flex: 1 1 0;
+}
+.arch-arrow {
+  width: 88px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.tl-line {
+  display: block;
+}
+.ftabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-top: 56px;
+  padding-left: 12px;
+}
+
+/* Stacks into a single readable column on tablets / phones. */
+@media (max-width: 1100px) {
+  .arch-row {
+    flex-direction: column;
+  }
+  .arch-lane {
+    flex: none;
+  }
+  .arch-arrow {
+    width: auto;
+    flex-direction: row;
+    padding: 14px 0;
+  }
+  .arch-arrow svg {
+    transform: rotate(90deg);
+    width: 40px;
+  }
+  .tl-line {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .work-sec {
+    padding-top: 104px;
+  }
+  .case-h1 {
+    font-size: clamp(48px, 15vw, 84px);
+  }
+  .work .h2 {
+    font-size: clamp(42px, 12vw, 56px);
+  }
+  .res-num {
+    font-size: clamp(52px, 16vw, 68px);
+  }
+  .work .code {
+    font-size: 13px;
+    line-height: 26px;
+  }
+  .navbtn {
+    padding: 24px 22px;
+  }
+  /* file tabs: one scrollable row instead of wrapping into stacked rows */
+  .ftabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-top: 32px;
+    padding: 14px 12px 0;
+    scrollbar-width: none;
+  }
+  .ftabs::-webkit-scrollbar {
+    display: none;
+  }
+  .ftab {
+    min-height: 50px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .ftab[aria-current="page"] {
+    min-height: 58px;
+  }
+  .wp {
+    padding: 28px 20px 32px !important;
+  }
+}
