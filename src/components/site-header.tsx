@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Lenis from "lenis";
 import { navLinks, profile } from "@/data/profile";
 import { useIstClock } from "@/hooks/use-ist-clock";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -27,11 +28,14 @@ export function SiteHeader() {
     const opener = openRef.current;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const lenis = Lenis.get(document.documentElement);
+    lenis?.stop();
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
+      lenis?.start();
       window.removeEventListener("keydown", onKey);
       opener?.focus();
     };

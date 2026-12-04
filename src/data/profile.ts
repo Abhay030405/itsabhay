@@ -1,7 +1,7 @@
 /** Shared dummy profile data. Replace with real details later. */
 export const profile = {
   name: "Abhay",
-  handle: "abhay.os",
+  handle: "abhay.si",
   /** Production domain. Used for canonical URLs, the sitemap and robots.txt. */
   url: "https://abhay.si",
   /** Real public profiles that belong to Abhay. Google uses these (JSON-LD sameAs) to tie the site to the person. */

@@ -22,6 +22,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
 }
+/* Lenis drives the scrolling itself; CSS smoothing on top would make every frame re-animate. */
+html.lenis {
+  scroll-behavior: auto;
+}
 body {
   margin: 0;
   background: #fffcf2;

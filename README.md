@@ -1,4 +1,4 @@
-# abhay.os — portfolio
+# abhay.si — portfolio
 
 Live at **[abhay.si](https://abhay.si)**.
 
@@ -21,6 +21,7 @@ Personal developer portfolio in a "Sticker Terminal" style: a light paper backgr
 - [Next.js 16](https://nextjs.org) (App Router, static generation) with React 19 and TypeScript
 - Tailwind CSS v4 for design tokens and responsive utilities
 - [Motion](https://motion.dev) for the menu, stickers and reading-progress bar
+- [Lenis](https://lenis.darkroom.engineering) for smooth, inertial page scrolling
 - GSAP + ScrollTrigger for scroll reveals
 - Fonts: Space Grotesk and JetBrains Mono via `next/font`
 
