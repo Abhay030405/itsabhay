@@ -100,7 +100,7 @@ export function PrExplorer() {
         <span className="dot" style={{ background: "#fff" }} />
         <span className="dot" style={{ background: "#7CE0B3" }} />
         <span style={{ flex: 1, textAlign: "center", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-          gh pr list --author abhay-dev --state all
+          gh pr list --author Abhay030405 --state all
         </span>
         <span style={{ whiteSpace: "nowrap" }} aria-live="polite">
           {vis.length} of {prs.length} PRs
@@ -212,7 +212,7 @@ export function PrExplorer() {
             </div>
           )}
           <div className="mono" style={{ marginTop: 10, padding: "18px 4px 0", fontSize: 12, lineHeight: 1.6, borderTop: "3px dashed #121212", overflowWrap: "anywhere" }}>
-            showing 8 of 34 merged + 1 open · full list on github.com/pulls?q=author:abhay-dev
+            showing 8 of 34 merged + 1 open · full list on github.com/pulls?q=author:Abhay030405
           </div>
         </div>
 

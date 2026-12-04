@@ -5,7 +5,7 @@ export const profile = {
   /** Production domain. Used for canonical URLs, the sitemap and robots.txt. */
   url: "https://abhay.si",
   /** Real public profiles that belong to Abhay. Google uses these (JSON-LD sameAs) to tie the site to the person. */
-  sameAs: ["https://github.com/Abhay030405"],
+  sameAs: ["https://github.com/Abhay030405", "https://www.linkedin.com/in/abhay-agarwal-mnnit"],
   role: "Full-stack Software Engineer",
   city: "Bengaluru",
   cityCode: "BLR",
@@ -14,11 +14,10 @@ export const profile = {
   statusLong: "Available for full-time roles from Jan 2027",
   oneLiner: "I design and build fast, reliable web products — from database schema to the last pixel.",
   email: "hello@abhay.dev",
-  resume: { href: "/resume.pdf", label: "Download résumé (PDF, 120 KB)" },
+  resume: { href: "/resume.pdf", label: "Download résumé (PDF)" },
   links: {
-    github: "https://github.com/abhay-dev",
-    linkedin: "https://linkedin.com/in/abhay-dev",
-    x: "https://x.com/abhaydev",
+    github: "https://github.com/Abhay030405",
+    linkedin: "https://www.linkedin.com/in/abhay-agarwal-mnnit",
   },
 } as const;
 

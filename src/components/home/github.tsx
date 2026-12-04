@@ -40,11 +40,11 @@ export function GitHub() {
               style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 700, fontSize: 17, background: "#fff", border: "3px solid #121212", borderRadius: 14, padding: "12px 18px", boxShadow: "5px 5px 0 #121212" }}
             >
               <CodeIcon />
-              github.com/abhay-dev
+              github.com/Abhay030405
             </a>
           </div>
         </Reveal>
-        <Win title="gh contributions abhay-dev --year 2026" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} bodyStyle={{ padding: "40px 44px 36px" }}>
+        <Win title="gh contributions Abhay030405 --year 2026" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} bodyStyle={{ padding: "40px 44px 36px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, flexWrap: "wrap", marginBottom: 28 }}>
             <p style={{ margin: 0, fontSize: 26, fontWeight: 700, letterSpacing: "-.02em" }}>
               <span style={{ background: "#FFD23F", border: "3px solid #121212", borderRadius: 10, padding: "0 10px", fontSize: 44, letterSpacing: "-.04em" }}>1,284</span> contributions in 2026

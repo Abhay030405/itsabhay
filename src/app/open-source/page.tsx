@@ -144,7 +144,7 @@ export default function OpenSourcePage() {
             </div>
             <div className="os-hero-body">
               <div className="mono" style={{ fontSize: 15, overflowWrap: "anywhere" }}>
-                <span style={{ color: "#2F47D9", fontWeight: 700 }}>abhay@os</span> <b>~/open-source</b> % gh stats --author abhay-dev --since 2022
+                <span style={{ color: "#2F47D9", fontWeight: 700 }}>abhay@os</span> <b>~/open-source</b> % gh stats --author Abhay030405 --since 2022
               </div>
               <div className="os-gap-sm" style={{ display: "flex", gap: 64, flexWrap: "wrap", alignItems: "center", marginTop: 44 }}>
                 <div style={{ flex: "1 1 560px", minWidth: 0 }}>
@@ -175,8 +175,8 @@ export default function OpenSourcePage() {
                         <path d="M12 5v14M6 13l6 6 6-6" />
                       </svg>
                     </a>
-                    <a className="btn" href="https://github.com/abhay-dev" style={bigBtn("#fff")}>
-                      github.com/abhay-dev ↗
+                    <a className="btn" href="https://github.com/Abhay030405" style={bigBtn("#fff")}>
+                      github.com/Abhay030405 ↗
                     </a>
                   </div>
                 </div>
@@ -603,7 +603,7 @@ export default function OpenSourcePage() {
                 ))}
               </div>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <a className="btn" href="https://github.com/abhay-dev/talks" style={smallBtn("#FFD23F")}>
+                <a className="btn" href="https://github.com/Abhay030405/talks" style={smallBtn("#FFD23F")}>
                   Slides + code ↗
                 </a>
                 <a className="btn" href="https://youtube.com/@reactindia" style={smallBtn("#fff")}>
@@ -624,7 +624,7 @@ export default function OpenSourcePage() {
           <div className="bar" style={{ background: "#FF7AB6" }}>
             <Dots c={["#FFD23F", "#fff", "#7CE0B3"]} />
             <span style={{ flex: 1, textAlign: "center", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              gh contributions abhay-dev --upstream --year 2026
+              gh contributions Abhay030405 --upstream --year 2026
             </span>
           </div>
           <Heatmap />

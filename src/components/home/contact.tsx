@@ -84,19 +84,13 @@ export function Contact() {
                   <span className="mono" style={{ fontSize: 12 }}>
                     github
                   </span>
-                  github.com/abhay-dev
+                  github.com/Abhay030405
                 </a>
                 <a className="btn" href={links.linkedin} style={social("#FF7AB6")}>
                   <span className="mono" style={{ fontSize: 12 }}>
                     linkedin
                   </span>
-                  linkedin.com/in/abhay-dev
-                </a>
-                <a className="btn" href={links.x} style={social("#FFD23F")}>
-                  <span className="mono" style={{ fontSize: 12 }}>
-                    x
-                  </span>
-                  x.com/abhaydev
+                  linkedin.com/in/abhay-agarwal-mnnit
                 </a>
               </div>
             </div>
@@ -152,18 +146,13 @@ export function Contact() {
                 </a>
               </div>
               <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
-                <a className="btn" href={links.github} aria-label="GitHub: github.com/abhay-dev" style={round("#fff")}>
+                <a className="btn" href={links.github} aria-label="GitHub: github.com/Abhay030405" style={round("#fff")}>
                   <CodeIcon />
                 </a>
-                <a className="btn" href={links.linkedin} aria-label="LinkedIn: linkedin.com/in/abhay-dev" style={round("#FF7AB6")}>
+                <a className="btn" href={links.linkedin} aria-label="LinkedIn: linkedin.com/in/abhay-agarwal-mnnit" style={round("#FF7AB6")}>
                   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="3" />
                     <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
-                  </svg>
-                </a>
-                <a className="btn" href={links.x} aria-label="X: x.com/abhaydev" style={round("#FFD23F")}>
-                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 4l16 16M20 4L4 20" />
                   </svg>
                 </a>
               </div>

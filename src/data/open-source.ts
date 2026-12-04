@@ -236,8 +236,8 @@ export const releaseKindBg: Record<ReleaseKind, string> = { major: "#FF7AB6", mi
 
 export const maint: Maint[] = [
   {
-    name: "Patchwork", path: "~/abhay-dev/patchwork", lang: "TypeScript", license: "MIT",
-    href: "https://github.com/abhay-dev/patchwork", hrefLabel: "abhay-dev/patchwork",
+    name: "Patchwork", path: "~/Abhay030405/patchwork", lang: "TypeScript", license: "MIT",
+    href: "https://github.com/Abhay030405/patchwork", hrefLabel: "Abhay030405/patchwork",
     desc: "React diff viewer with syntax-aware merges. Used by 300+ repos, from code-review tools to CMS changelogs.",
     r: -0.6, barBg: "#FF7AB6",
     stats: [
@@ -257,8 +257,8 @@ export const maint: Maint[] = [
     ]),
   },
   {
-    name: "Fathom", path: "~/abhay-dev/fathom", lang: "Go", license: "Apache-2.0",
-    href: "https://github.com/abhay-dev/fathom", hrefLabel: "abhay-dev/fathom",
+    name: "Fathom", path: "~/Abhay030405/fathom", lang: "Go", license: "Apache-2.0",
+    href: "https://github.com/Abhay030405/fathom", hrefLabel: "Abhay030405/fathom",
     desc: "Structured log search for the terminal — 10 GB in under two seconds. Smaller, sharper, and mostly maintained on weekends.",
     r: 0.6, barBg: "#7CE0B3",
     stats: [

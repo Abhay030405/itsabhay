@@ -49,7 +49,7 @@ export function RepoCloud() {
           <a
             key={c.name}
             className="cloud"
-            href={`https://github.com/${c.name}/pulls?q=author%3Aabhay-dev`}
+            href={`https://github.com/${c.name}/pulls?q=author%3AAbhay030405`}
             style={style}
           >
             {c.name}

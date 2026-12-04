@@ -55,7 +55,7 @@ export const projects: Project[] = [
         url:'app.ledgerly.dev/close/oct-2026',
         role:'Founding full-stack engineer', when:'Feb — Nov 2025 · 9 months', team:'4 people · 2 eng, 1 design, 1 PM',
         stack:['Next.js','tRPC','Postgres','Drizzle','BullMQ','Vercel'],
-        liveLabel:'app.ledgerly.dev', liveHref:'https://app.ledgerly.dev', srcLabel:'ledgerly-core', srcHref:'https://github.com/abhay-dev/ledgerly-core',
+        liveLabel:'app.ledgerly.dev', liveHref:'https://app.ledgerly.dev', srcLabel:'ledgerly-core', srcHref:'https://github.com/Abhay030405/ledgerly-core',
         problem:[
           'Remote teams pay for offsites, SaaS seats and travel on a dozen personal cards in three currencies. At month-end someone in finance downloads every bank statement, opens a spreadsheet and spends three days matching receipts to bank lines by hand.',
           'Splitwise-style apps track who owes whom, but they stop at the IOU. Nothing connected the split to the actual bank movement, so books never closed cleanly and auditors got a ZIP of screenshots.'
@@ -106,10 +106,10 @@ export const projects: Project[] = [
         accent:'#FF7AB6', fg:'#121212',
         oneliner:'Open-source React diff viewer with syntax-aware merges.',
         result:'4.8k stars, used by 300+ repos.',
-        url:'github.com/abhay-dev/patchwork · demo',
+        url:'github.com/Abhay030405/patchwork · demo',
         role:'Creator & maintainer', when:'Jan 2025 — now · 23 months', team:'Me + 46 contributors',
         stack:['TypeScript','React','Tree-sitter (WASM)','Web Workers','Vitest'],
-        liveLabel:'patchwork.dev', liveHref:'https://patchwork.dev', srcLabel:'abhay-dev/patchwork', srcHref:'https://github.com/abhay-dev/patchwork',
+        liveLabel:'patchwork.dev', liveHref:'https://patchwork.dev', srcLabel:'Abhay030405/patchwork', srcHref:'https://github.com/Abhay030405/patchwork',
         problem:[
           'Every React diff viewer I tried was line-based. Rename a function or run Prettier and you get a wall of red and green that hides the one line that actually changed.',
           'Three-way merges in browser tools — CMS editors, code review bots, notebook apps — were worse: any overlapping edit became a conflict, even when the two changes touched different syntax nodes.'
@@ -162,7 +162,7 @@ export const projects: Project[] = [
         url:'~/fathom — zsh — 140×40',
         role:'Creator, sole engineer → maintainer', when:'Mar — Aug 2024 · 6 months of evenings', team:'Solo · now 12 contributors',
         stack:['Go','mmap','goroutines','pgzip','GoReleaser'],
-        liveLabel:'brew install fathom', liveHref:'https://fathom.sh', srcLabel:'abhay-dev/fathom', srcHref:'https://github.com/abhay-dev/fathom',
+        liveLabel:'brew install fathom', liveHref:'https://fathom.sh', srcLabel:'Abhay030405/fathom', srcHref:'https://github.com/Abhay030405/fathom',
         problem:[
           'At Brightline, on-call engineers searched multi-gigabyte, gzipped JSON logs over SSH. A typical jq pipeline took four to six minutes per question — during an incident.',
           'Hosted log platforms priced at our volume would have cost more than the service being debugged. We needed grep speed with structured queries, on the box, with nothing to install but a binary.'
@@ -216,7 +216,7 @@ export const projects: Project[] = [
         url:'relay.board/q3-planning · 200 editing',
         role:'Tech lead, realtime & rendering', when:'Jan — Jul 2024 · 7 months', team:'5 people · 3 eng, 1 design, 1 PM',
         stack:['TypeScript','Yjs','WebSockets','Redis','Canvas2D','Node.js'],
-        liveLabel:'relay.board', liveHref:'https://relay.board', srcLabel:'relay-crdt', srcHref:'https://github.com/abhay-dev/relay-crdt',
+        liveLabel:'relay.board', liveHref:'https://relay.board', srcLabel:'relay-crdt', srcHref:'https://github.com/Abhay030405/relay-crdt',
         problem:[
           'Our whiteboard fell apart past about 30 editors. Last-write-wins sync silently dropped edits, cursors lagged 400 ms behind, and anything drawn on a train was gone when the laptop reconnected.',
           'All-hands planning sessions — the exact moment the product needed to shine — were when it broke the hardest.'
@@ -270,7 +270,7 @@ export const projects: Project[] = [
         url:'atlas · us-east-1 · prod · pipeline graph',
         role:'Backend engineer & owner', when:'Jun — Dec 2023 · 6 months', team:'3 engineers · no dedicated ops',
         stack:['Python','Kafka (MSK)','AWS Lambda','S3 + Parquet','Athena','Terraform'],
-        liveLabel:'status dashboard', liveHref:'https://atlas.status.page', srcLabel:'atlas-pipeline', srcHref:'https://github.com/abhay-dev/atlas-pipeline',
+        liveLabel:'status dashboard', liveHref:'https://atlas.status.page', srcLabel:'atlas-pipeline', srcHref:'https://github.com/Abhay030405/atlas-pipeline',
         problem:[
           'Product analytics events were written straight into the primary Postgres from the app. At 600k events a day the database spent 30% of its CPU on inserts, and the analytics team waited 24 hours for a nightly dump.',
           'Growth projections said 2M a day within a year. We needed fresh data for analysts and a quiet database for customers — without hiring an ops team.'
@@ -325,7 +325,7 @@ export const projects: Project[] = [
         url:'tidepool · iOS & Android · v1.4',
         role:'Mobile engineer & co-designer', when:'Feb — Jun 2023 · 36 h + 4 months', team:'3 people · hackathon team',
         stack:['React Native','Expo','SQLite','Reanimated','EAS'],
-        liveLabel:'App Store · Play', liveHref:'https://tidepool.app', srcLabel:'abhay-dev/tidepool', srcHref:'https://github.com/abhay-dev/tidepool',
+        liveLabel:'App Store · Play', liveHref:'https://tidepool.app', srcLabel:'Abhay030405/tidepool', srcHref:'https://github.com/Abhay030405/tidepool',
         problem:[
           'Habit apps punish a single miss by resetting your streak to zero — which is exactly the moment most people quit. We wanted to reward momentum instead of perfection.',
           'And it had to exist in 36 hours at HackBLR, then survive real users: offline, on cheap Android phones, with no budget for a backend.'

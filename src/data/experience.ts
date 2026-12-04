@@ -105,7 +105,7 @@ export const roles: Role[] = [
     slug: "open-source", hash: "c21a8f4", org: "Open Source", short: "Open Source", role: "Contributor, Vite & tRPC", when: "2022 — 2023", kind: "OPEN SOURCE", branch: "feature/oss", initials: "OS", c: "#7CE0B3", tc: "#121212",
     meta: [
       { k: "DATES", v: "2022 — 2023 · still merging" },
-      { k: "LOCATION", v: "Remote · github.com/abhay-dev" },
+      { k: "LOCATION", v: "Remote · github.com/Abhay030405" },
       { k: "TEAM", v: "Vite & tRPC upstream · 46 Patchwork contributors" },
       { k: "ROLE", v: "Contributor · maintainer of Patchwork" },
     ],

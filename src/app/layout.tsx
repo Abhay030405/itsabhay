@@ -4,6 +4,7 @@ import { ViewTransition } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { BootLoader } from "@/components/boot-loader";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
@@ -27,12 +28,16 @@ export const viewport: Viewport = { themeColor: "#FFFCF2" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${space.variable} ${jetbrains.variable} antialiased`}>
+    <html lang="en" className={`${space.variable} ${jetbrains.variable} antialiased is-booting`}>
       <body id="top">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:m-2 focus:rounded-lg focus:bg-sun focus:px-4 focus:py-2">
           Skip to content
         </a>
+        <noscript>
+          <style>{".boot{display:none!important}html.is-booting{overflow:auto}"}</style>
+        </noscript>
         <SmoothScroll />
+        <BootLoader />
         <SiteHeader />
         <ViewTransition default="page">
           <main id="main">{children}</main>

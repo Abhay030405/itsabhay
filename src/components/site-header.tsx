@@ -42,7 +42,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header style={{ position: "sticky", top: 0, zIndex: 30, background: "#FFFCF2", borderBottom: "3px solid #121212" }}>
+    <header className="site-header" style={{ position: "sticky", top: 0, zIndex: 30, background: "#FFFCF2", borderBottom: "3px solid #121212" }}>
       <div className="sec flex items-center gap-[22px] h-[76px] lg:h-[74px]">
         <Link
           href="/"
@@ -191,7 +191,7 @@ export function SiteHeader() {
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
                 </svg>
-                Résumé (PDF, 120 KB)
+                Résumé (PDF)
               </a>
               <span
                 className="mono"

@@ -123,10 +123,9 @@ export const termOut: Out = {
   ],
   contact: [
     ["out", "mail      hello@abhay.dev"],
-    ["out", "github    github.com/abhay-dev"],
-    ["out", "linkedin  linkedin.com/in/abhay-dev"],
-    ["out", "x         x.com/abhaydev"],
-    ["warn", "resume    Download résumé (PDF, 120 KB)"],
+    ["out", "github    github.com/Abhay030405"],
+    ["out", "linkedin  linkedin.com/in/abhay-agarwal-mnnit"],
+    ["warn", "resume    Download résumé (PDF)"],
   ],
 };
 
@@ -164,10 +163,9 @@ export const termOutMobile: Out = {
   ],
   contact: [
     ["out", "mail     hello@abhay.dev"],
-    ["out", "github   github.com/abhay-dev"],
-    ["out", "linkedin in/abhay-dev"],
-    ["out", "x        x.com/abhaydev"],
-    ["warn", "resume   PDF, 120 KB"],
+    ["out", "github   github.com/Abhay030405"],
+    ["out", "linkedin in/abhay-agarwal-mnnit"],
+    ["warn", "resume   PDF"],
   ],
 };
 
@@ -222,7 +220,7 @@ export type HomeProject = {
 
 export const projects: HomeProject[] = [
   { id: "ledgerly", file: "ledgerly.md", name: "Ledgerly", type: "product", typeLabel: "Product", year: "2025", size: "4.2K", num: "01", desc: "Expense-splitting & reconciliation for remote teams.", result: "Cut month-end reconciliation from 3 days to 40 minutes for 1,200 teams.", stack: ["Next.js", "tRPC", "Postgres"], url: "app.ledgerly.dev/close/oct-2026", urlMobile: "app.ledgerly.dev/close", bar: "#FFD23F", tilt: -1 },
-  { id: "patchwork", file: "patchwork.md", name: "Patchwork", type: "oss", typeLabel: "Open source", year: "2025", size: "3.1K", num: "02", desc: "Open-source React diff viewer with syntax-aware merges.", result: "4.8k stars, used by 300+ repos.", stack: ["TypeScript", "React"], url: "github.com/abhay-dev/patchwork", urlMobile: "github.com/abhay-dev/patchwork", bar: "#FF7AB6", tilt: 1.2 },
+  { id: "patchwork", file: "patchwork.md", name: "Patchwork", type: "oss", typeLabel: "Open source", year: "2025", size: "3.1K", num: "02", desc: "Open-source React diff viewer with syntax-aware merges.", result: "4.8k stars, used by 300+ repos.", stack: ["TypeScript", "React"], url: "github.com/Abhay030405/patchwork", urlMobile: "github.com/Abhay030405/patchwork", bar: "#FF7AB6", tilt: 1.2 },
   { id: "fathom", file: "fathom-cli.md", name: "Fathom CLI", type: "tools", typeLabel: "Tools", year: "2024", size: "2.7K", num: "03", desc: "Blazing-fast structured log search for the terminal.", result: "Searches 10 GB of logs in under 2 seconds.", stack: ["Go"], url: "~/fathom — zsh", urlMobile: "~/fathom — zsh", bar: "#fff", tilt: 0 },
   { id: "relay", file: "relay.md", name: "Relay", type: "product", typeLabel: "Product", year: "2024", size: "3.6K", num: "04", desc: "Realtime collaborative whiteboard with CRDT sync.", result: "200 concurrent editors per board, 60fps.", stack: ["WebSockets", "Redis", "Yjs"], url: "relay.board/q3-planning · 200 editing", urlMobile: "relay.board/q3-planning", bar: "#7CE0B3", tilt: 0 },
   { id: "atlas", file: "atlas-pipeline.md", name: "Atlas Pipeline", type: "tools", typeLabel: "Tools", year: "2023", size: "2.9K", num: "05", desc: "Event ingestion pipeline on AWS.", result: "2M events/day at $0.40 per million.", stack: ["Python", "Kafka", "Lambda"], url: "atlas · us-east-1 · prod", urlMobile: "atlas · us-east-1 · prod", bar: "#fff", tilt: 0 },
@@ -301,7 +299,7 @@ export const repos = [
   { name: "fathom", desc: "Log search at the speed of grep", mDesc: "Log search at the speed of grep", lang: "Go", lc: "#7CE0B3", stars: "1.1k", bg: "#fff", t: 1, mt: 0.8 },
   { name: "relay-crdt", desc: "Tiny CRDT sync layer for canvases", mDesc: "Tiny CRDT sync layer for canvases", lang: "TypeScript", lc: "#2F47D9", stars: "640", bg: "#7CE0B3", t: -0.6, mt: -0.6 },
   { name: "dotfiles", desc: "zsh, tmux and Neovim — the whole desk, in one command.", mDesc: "zsh, tmux and Neovim — the whole desk.", lang: "Shell", lc: "#FFD23F", stars: "210", bg: "#FF7AB6", t: 1.2, mt: 1 },
-].map((r) => ({ ...r, href: "https://github.com/abhay-dev/" + r.name }));
+].map((r) => ({ ...r, href: "https://github.com/Abhay030405/" + r.name }));
 
 export type HeatDay = { style: CSSProperties; label: string; mLabel: string };
 

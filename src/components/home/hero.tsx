@@ -58,7 +58,7 @@ export function Hero() {
     <>
       {/* ───────── desktop (Main.dc.html) ───────── */}
       <section aria-label="Intro" className="sec hidden lg:block" style={{ paddingTop: 96, paddingBottom: 160 }}>
-        <div className="mono" style={{ display: "flex", justifyContent: "space-between", gap: 24, flexWrap: "wrap", fontSize: 13, color: "#4A4A4A" }}>
+        <div className="mono enter enter-0" style={{ display: "flex", justifyContent: "space-between", gap: 24, flexWrap: "wrap", fontSize: 13, color: "#4A4A4A" }}>
           <span>Last login: Fri Dec 4 10:00:00 on ttys001 — Bengaluru, IN</span>
           <span>session 06y · pid 2019 · utf-8</span>
         </div>
@@ -66,6 +66,7 @@ export function Hero() {
         <div className="stage" style={{ position: "relative", padding: "150px 96px 170px" }}>
           <div style={{ display: "flex", gap: 48, flexWrap: "wrap", alignItems: "flex-start", position: "relative", zIndex: 2 }}>
             <Win
+              className="enter enter-1"
               title="~/abhay — zsh — 120×40"
               bar="#2F47D9"
               barText="#fff"
@@ -126,7 +127,7 @@ export function Hero() {
             </Win>
 
             <div style={{ flex: "1 1 320px", minWidth: 0, display: "flex", flexDirection: "column", gap: 48 }}>
-              <Win title="sysinfo" bar="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} className="lift" style={tilt(1.4)} bodyStyle={{ padding: 24 }}>
+              <Win title="sysinfo" bar="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} className="lift enter enter-2" style={tilt(1.4)} bodyStyle={{ padding: 24 }}>
                 <div className="mono" style={{ fontSize: 13, marginBottom: 16 }}>
                   <b style={{ color: "#2F47D9" }}>abhay</b>@<b style={{ color: "#2F47D9" }}>bengaluru</b>
                 </div>
@@ -160,7 +161,7 @@ export function Hero() {
                 </div>
               </Win>
 
-              <div className="win lift" style={tilt(-1.2, { overflow: "visible" })}>
+              <div className="win lift enter enter-3" style={tilt(-1.2, { overflow: "visible" })}>
                 <Bar bg="#FF7AB6" dots={["#FFD23F", "#fff", "#7CE0B3"]} title="tail -f status.log" style={{ borderRadius: "17px 17px 0 0" }} />
                 <div className="mono" style={{ padding: "22px 24px 26px", fontSize: 13.5, lineHeight: 2.1 }}>
                   <div>
@@ -218,19 +219,19 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="stk" style={st[0]}>
+          <div className="stk" style={{ ...st[0], "--i": 0 } as CSSProperties}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#7CE0B3", border: "3px solid #121212", borderRadius: 999, padding: "12px 20px", fontWeight: 700, fontSize: 22, boxShadow: "5px 5px 0 #121212", whiteSpace: "nowrap" }}>
               <span style={{ width: 14, height: 14, borderRadius: "50%", background: "#121212" }} />
               Open to work
             </span>
           </div>
-          <div className="stk" style={st[1]}>
+          <div className="stk" style={{ ...st[1], "--i": 1 } as CSSProperties}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#2F47D9", color: "#fff", border: "3px solid #121212", borderRadius: 16, padding: "12px 18px", fontWeight: 700, fontSize: 22, boxShadow: "5px 5px 0 #121212" }}>
               TypeScript
               <HeartIcon />
             </span>
           </div>
-          <div className="stk" style={st[2]}>
+          <div className="stk" style={{ ...st[2], "--i": 2 } as CSSProperties}>
             <span style={{ width: 140, height: 140, borderRadius: "50%", background: "#FFD23F", border: "3px solid #121212", boxShadow: "5px 5px 0 #121212", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
               <b style={{ fontSize: 56, letterSpacing: "-.04em" }}>6</b>
               <span className="mono" style={{ fontSize: 12, fontWeight: 700, marginTop: 4 }}>
@@ -238,10 +239,10 @@ export function Hero() {
               </span>
             </span>
           </div>
-          <div className="stk" style={st[3]}>
+          <div className="stk" style={{ ...st[3], "--i": 3 } as CSSProperties}>
             <Smiley size={130} />
           </div>
-          <div className="stk" style={st[4]}>
+          <div className="stk" style={{ ...st[4], "--i": 4 } as CSSProperties}>
             <div style={{ position: "relative", width: 170, height: 170 }}>
               <svg aria-hidden="true" width="170" height="170" viewBox="0 0 170 170" style={{ position: "absolute", inset: 0 }}>
                 <polygon points={burstShadow} fill="#121212" />
@@ -258,7 +259,7 @@ export function Hero() {
               </div>
             </div>
           </div>
-          <div className="stk" style={st[5]}>
+          <div className="stk" style={{ ...st[5], "--i": 5 } as CSSProperties}>
             <span className="mono" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", border: "3px solid #121212", borderRadius: 12, padding: "10px 14px", fontSize: 14, fontWeight: 700, boxShadow: "4px 4px 0 #121212", whiteSpace: "nowrap" }}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
@@ -267,7 +268,7 @@ export function Hero() {
               BENGALURU · UTC+5:30
             </span>
           </div>
-          <div className="stk" style={st[6]}>
+          <div className="stk" style={{ ...st[6], "--i": 6 } as CSSProperties}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#121212", color: "#FFD23F", border: "3px solid #121212", borderRadius: 14, padding: "10px 16px", fontWeight: 700, fontSize: 20, boxShadow: "5px 5px 0 #FF7AB6", whiteSpace: "nowrap" }}>
               40+ shipped
             </span>
@@ -277,11 +278,11 @@ export function Hero() {
 
       {/* ───────── mobile (Mobile.dc.html) ───────── */}
       <section aria-label="Intro" className="m mx-auto w-full max-w-[720px] lg:hidden" style={{ padding: "36px 16px 88px" }}>
-        <div className="mono" style={{ fontSize: 11, color: "#4A4A4A", marginBottom: 16, padding: "0 4px" }}>
+        <div className="mono enter enter-0" style={{ fontSize: 11, color: "#4A4A4A", marginBottom: 16, padding: "0 4px" }}>
           Last login: Fri Dec 4 10:00 on ttys001
         </div>
 
-        <Win title="~/abhay — zsh" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} style={{ boxShadow: "7px 7px 0 #121212" }} bodyStyle={{ padding: "22px 16px 22px" }}>
+        <Win className="enter enter-1" title="~/abhay — zsh" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} style={{ boxShadow: "7px 7px 0 #121212" }} bodyStyle={{ padding: "22px 16px 22px" }}>
           <div className="mono" style={{ fontSize: 12 }}>
             <b style={{ color: "#2F47D9" }}>abhay@os</b> <b>~</b> % figlet abhay
           </div>
@@ -326,19 +327,19 @@ export function Hero() {
         </Win>
 
         <div style={{ position: "relative", height: 290, marginTop: 28 }}>
-          <div className="mstk" style={stM[0]}>
+          <div className="mstk" style={{ ...stM[0], "--i": 0 } as CSSProperties}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#7CE0B3", border: "3px solid #121212", borderRadius: 999, padding: "9px 15px", fontWeight: 700, fontSize: 17, boxShadow: "4px 4px 0 #121212", whiteSpace: "nowrap" }}>
               <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#121212" }} />
               Open to work
             </span>
           </div>
-          <div className="mstk" style={stM[1]}>
+          <div className="mstk" style={{ ...stM[1], "--i": 1 } as CSSProperties}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#2F47D9", color: "#fff", border: "3px solid #121212", borderRadius: 14, padding: "9px 14px", fontWeight: 700, fontSize: 17, boxShadow: "4px 4px 0 #121212" }}>
               TypeScript
               <HeartIcon size={20} />
             </span>
           </div>
-          <div className="mstk" style={stM[2]}>
+          <div className="mstk" style={{ ...stM[2], "--i": 2 } as CSSProperties}>
             <span style={{ width: 110, height: 110, borderRadius: "50%", background: "#FFD23F", border: "3px solid #121212", boxShadow: "4px 4px 0 #121212", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
               <b style={{ fontSize: 44, letterSpacing: "-.04em" }}>6</b>
               <span className="mono" style={{ fontSize: 9, fontWeight: 700, marginTop: 3 }}>
@@ -346,10 +347,10 @@ export function Hero() {
               </span>
             </span>
           </div>
-          <div className="mstk" style={stM[3]}>
+          <div className="mstk" style={{ ...stM[3], "--i": 3 } as CSSProperties}>
             <Smiley size={100} />
           </div>
-          <div className="mstk" style={stM[4]}>
+          <div className="mstk" style={{ ...stM[4], "--i": 4 } as CSSProperties}>
             <div style={{ position: "relative", width: 130, height: 130 }}>
               <svg aria-hidden="true" width="130" height="130" viewBox="0 0 170 170" style={{ position: "absolute", inset: 0 }}>
                 <polygon points={burstShadow} fill="#121212" />
@@ -365,7 +366,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="win" style={{ marginTop: 20, overflow: "visible" }}>
+        <div className="win enter enter-2" style={{ marginTop: 20, overflow: "visible" }}>
           <Bar bg="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} title="sysinfo · status.log" style={{ borderRadius: "15px 15px 0 0" }} />
           <div style={{ padding: "18px 16px 20px" }}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
