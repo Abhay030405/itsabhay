@@ -12,7 +12,14 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: { default: `${profile.name} — ${profile.role}`, template: `%s — ${profile.name}` },
-  description: profile.oneLiner,
+  description: `${profile.name} is a ${profile.role.toLowerCase()} in ${profile.city}. ${profile.oneLiner}`,
+  applicationName: "abhay.si",
+  authors: [{ name: profile.name, url: profile.url }],
+  creator: profile.name,
+  keywords: [profile.name, `${profile.name} portfolio`, `${profile.name} software engineer`, `${profile.name} developer`, "abhay.si", "full-stack developer", profile.city],
+  openGraph: { type: "website", siteName: "abhay.si", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 
 export const viewport: Viewport = { themeColor: "#FFFCF2" };

@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return { title: "Case study not found" };
-  return { title: `${p.name} — case study`, description: `${p.oneliner} ${p.result}` };
+  return { title: `${p.name} — case study`, description: `${p.oneliner} ${p.result}`, alternates: { canonical: `/work/${slug}` } };
 }
 
 export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {

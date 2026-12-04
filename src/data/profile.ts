@@ -4,6 +4,8 @@ export const profile = {
   handle: "abhay.os",
   /** Production domain. Used for canonical URLs, the sitemap and robots.txt. */
   url: "https://abhay.si",
+  /** Real public profiles that belong to Abhay. Google uses these (JSON-LD sameAs) to tie the site to the person. */
+  sameAs: ["https://github.com/Abhay030405"],
   role: "Full-stack Software Engineer",
   city: "Bengaluru",
   cityCode: "BLR",

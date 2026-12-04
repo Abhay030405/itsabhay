@@ -9,7 +9,11 @@ import { Heatmap } from "@/components/open-source/heatmap";
 import { burstPts, burstShadow, duties, maint, releaseKindBg, rfcs } from "@/data/open-source";
 import "@/styles/open-source.css";
 
-export const metadata: Metadata = { title: "Open source" };
+export const metadata: Metadata = {
+  title: "Open source",
+  description: "Abhay's open-source work: merged pull requests to Vite, tRPC and Next.js, the projects he maintains, RFCs and talks.",
+  alternates: { canonical: "/open-source" },
+};
 
 const v = (r: number, rest: CSSProperties = {}) => ({ "--r": `${r}deg`, ...rest }) as CSSProperties;
 

@@ -9,6 +9,7 @@ import "@/styles/experience.css";
 
 export const metadata: Metadata = {
   title: "Experience",
+  alternates: { canonical: "/experience" },
   description:
     "What Abhay actually did at each stop: the systems owned, the numbers that moved, what shipped and what it taught him.",
 };
