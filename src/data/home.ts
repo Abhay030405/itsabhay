@@ -122,7 +122,7 @@ export const termOut: Out = {
     ["out", "└── infra   Docker  AWS"],
   ],
   contact: [
-    ["out", "mail      hello@abhay.dev"],
+    ["out", "mail      itsabhay@abhay.si"],
     ["out", "github    github.com/Abhay030405"],
     ["out", "linkedin  linkedin.com/in/abhay-agarwal-mnnit"],
     ["warn", "resume    Download résumé (PDF)"],
@@ -162,7 +162,7 @@ export const termOutMobile: Out = {
     ["out", "└── infra  Docker AWS"],
   ],
   contact: [
-    ["out", "mail     hello@abhay.dev"],
+    ["out", "mail     itsabhay@abhay.si"],
     ["out", "github   github.com/Abhay030405"],
     ["out", "linkedin in/abhay-agarwal-mnnit"],
     ["warn", "resume   PDF"],

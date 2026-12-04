@@ -13,7 +13,7 @@ export const profile = {
   status: "open to work · Jan 2027",
   statusLong: "Available for full-time roles from Jan 2027",
   oneLiner: "I design and build fast, reliable web products — from database schema to the last pixel.",
-  email: "hello@abhay.dev",
+  email: "itsabhay@abhay.si",
   resume: { href: "/resume.pdf", label: "Download résumé (PDF)" },
   links: {
     github: "https://github.com/Abhay030405",
