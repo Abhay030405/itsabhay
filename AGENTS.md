@@ -15,3 +15,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Always push changes to GitHub
+
+Remote: https://github.com/Abhay030405/itsabhay (branch `main`).
+
+Whenever you change anything in this project, commit it and push it to GitHub before you finish the task. This is a standing instruction from the owner; you do not need to ask each time.
+
+1. Before committing, make sure `npx tsc --noEmit`, `npm run lint` and `npm run build` pass. If one fails, fix it first; if you can't, say so and don't push broken code.
+2. Commit only the files you changed, with a clear message describing what changed and why. Never commit secrets (`.env*`, keys, tokens).
+3. Push to `main` with `git push`.
+4. Tell the owner what was pushed (the commit message or a summary).
+
+Do not force-push or rewrite history that is already on GitHub.

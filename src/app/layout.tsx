@@ -10,6 +10,7 @@ const space = Space_Grotesk({ variable: "--font-space", subsets: ["latin"], weig
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.url),
   title: { default: `${profile.name} — ${profile.role}`, template: `%s — ${profile.name}` },
   description: profile.oneLiner,
 };

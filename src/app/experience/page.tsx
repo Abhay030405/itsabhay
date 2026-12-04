@@ -108,7 +108,7 @@ export default function ExperiencePage() {
           style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginTop: 56, padding: "26px 30px", background: "#fff", border: "3px solid #121212", borderRadius: 18, boxShadow: "6px 6px 0 #121212" }}
         >
           <span className="mono" style={{ fontSize: 14, fontWeight: 700 }}>
-            <span style={{ color: "#2F47D9" }}>$</span> curl -O abhay.dev/resume.pdf
+            <span style={{ color: "#2F47D9" }}>$</span> curl -O abhay.si/resume.pdf
           </span>
           <span style={{ fontSize: 17, color: "#2E2E2E" }}>Same story, one page, recruiter-friendly. Updated Dec 2026.</span>
           <a

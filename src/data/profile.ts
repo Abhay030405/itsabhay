@@ -2,6 +2,8 @@
 export const profile = {
   name: "Abhay",
   handle: "abhay.os",
+  /** Production domain. Used for canonical URLs, the sitemap and robots.txt. */
+  url: "https://abhay.si",
   role: "Full-stack Software Engineer",
   city: "Bengaluru",
   cityCode: "BLR",
