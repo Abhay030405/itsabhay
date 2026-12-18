@@ -4,16 +4,15 @@ Live at **[abhay.si](https://abhay.si)**.
 
 Personal developer portfolio in a "Sticker Terminal" style: a light paper background, chunky ink borders, hard shadows, sticker-like windows and a terminal you can actually type commands into.
 
-> **Status:** the layout and interactions are finished. Most of the content (projects, roles, pull requests, stats) is **placeholder data** until the real details are filled in.
+> **Status:** the projects, stack and contact details are real. The roles in `src/data/experience.ts` (and their summary in `src/data/home.ts`) and `public/resume.pdf` are still **placeholders**.
 
 ## Pages
 
 | Route | What's on it |
 | --- | --- |
-| `/` | Home: clickable terminal hero, shuffle-able stickers, project explorer, about and stack, career and open-source log, GitHub heatmap, contact |
-| `/work/[slug]` | One case study per project (`ledgerly`, `patchwork`, `fathom`, `relay`, `atlas`, `tidepool`): problem, my role, results, architecture, decisions |
+| `/` | Home: clickable terminal hero, shuffle-able stickers, project explorer, about and stack, career log, pinned GitHub repos, contact |
+| `/work/[slug]` | One case study per project (`orbi`, `moon`, `talnex`, `vaani`, `talkative`, `autonomail`, `wayfarer`, `leyline`, `deskaway`): problem, my role, results, architecture, decisions |
 | `/experience` | Career as a git graph; select a commit to read what I did in that role |
-| `/open-source` | Filterable list of upstream pull requests with diffs, projects I maintain, RFCs and talks |
 | `/resume.pdf` | Résumé download |
 
 ## Tech stack
@@ -51,10 +50,10 @@ Most content lives in typed data files under `src/data/`:
 | File | Content |
 | --- | --- |
 | `profile.ts` | Name, handle, email, social links, résumé path, navigation |
-| `home.ts` | Home page sections: terminal, stickers, projects, about, career, GitHub stats |
+| `home.ts` | Home page sections: terminal, stickers, projects, about, career, pinned repos |
 | `projects.ts` | Case studies for `/work/[slug]` |
+| `screens.ts` | Sample run logs and stats shown in the project previews |
 | `experience.ts` | Roles for `/experience` |
-| `open-source.ts` | Pull requests, maintained repos and RFCs for `/open-source` |
 
 Some copy is still written directly in the page components. Replace `public/resume.pdf` with the real résumé.
 
@@ -62,7 +61,7 @@ Some copy is still written directly in the page components. Replace `public/resu
 
 ```
 src/
-  app/            routes (home, work/[slug], experience, open-source) and the root layout
+  app/            routes (home, work/[slug], experience) and the root layout
   components/     shared header, footer, window and reveal components, plus one folder per page
   data/           all page content
   hooks/          IST clock and copy-to-clipboard

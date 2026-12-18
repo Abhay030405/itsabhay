@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { profile } from "@/data/profile";
-import { stats } from "@/data/experience";
 import { Reveal } from "@/components/reveal";
 import { CareerExplorer } from "@/components/experience/career-explorer";
 import "@/styles/experience.css";
@@ -53,7 +52,7 @@ export default function ExperiencePage() {
             cd ..
           </Link>
           <span className="mono" style={{ fontSize: "0.8125rem", color: "#4A4A4A" }}>
-            ~/abhay/career · 4 commits · branch main
+            ~/abhay/career · 3 commits · branch main
           </span>
         </div>
 
@@ -72,36 +71,6 @@ export default function ExperiencePage() {
               What I actually did at each stop: the systems I owned, the numbers that moved, what shipped and what it taught me. Check out any
               commit on the graph to read its full diff.
             </p>
-          </div>
-        </Reveal>
-
-        <Reveal stagger>
-          <div className="exp-stats" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(15.625rem,100%),1fr))", gap: "2.5rem" }}>
-            {stats.map((s) => (
-              <div key={s.k} data-reveal>
-                <div
-                  className="lift"
-                  style={
-                    {
-                      "--r": `${s.r}deg`,
-                      background: s.bg,
-                      color: s.fg,
-                      border: "0.1875rem solid #121212",
-                      borderRadius: "1.375rem",
-                      boxShadow: "0.375rem 0.375rem 0 #121212",
-                      padding: "1.75rem 1.875rem 1.875rem",
-                      height: "100%",
-                    } as CSSProperties
-                  }
-                >
-                  <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: ".04em" }}>
-                    {s.k}
-                  </span>
-                  <b style={{ display: "block", fontSize: "clamp(3.5rem,5vw,4.75rem)", letterSpacing: "-.05em", lineHeight: 1, margin: "0.75rem 0 0.625rem" }}>{s.v}</b>
-                  <span style={{ fontSize: "1rem", lineHeight: 1.4 }}>{s.sub}</span>
-                </div>
-              </div>
-            ))}
           </div>
         </Reveal>
 

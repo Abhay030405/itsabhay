@@ -268,24 +268,13 @@ export const tree: { last: boolean; dir: string; items: TreeItem[] }[] = [
   { last: true, dir: "ship/", items: ["FastAPI", "Next.js", "Docker"].map(stk) },
 ];
 
-/* ───────────────────────── experience + upstream ───────────────────────── */
+/* ───────────────────────── experience ───────────────────────── */
 
 export const experience = [
   { hash: "9f3c2a1", when: "2024 — Now", org: "Northwind Labs", tag: "HEAD → main", role: "Software Engineer II", note: "Led the move to edge rendering; p95 TTFB down 62%.", kind: "FULL-TIME", c: "#FFD23F", tc: "#121212", tilt: -0.6, mTilt: -0.7 },
   { hash: "4b7e0d9", when: "2023 — 2024", org: "Brightline Fintech", tag: "", role: "Software Engineer", note: "Built the payments reconciliation service handling ₹40 Cr / month.", kind: "FULL-TIME", c: "#FF7AB6", tc: "#121212", tilt: 0.5, mTilt: 0.6 },
-  { hash: "c21a8f4", when: "2022 — 2023", org: "Open Source", tag: "tag: oss", role: "Contributor, Vite & tRPC", note: "30+ merged PRs, maintainer of Patchwork.", kind: "OPEN SOURCE", c: "#7CE0B3", tc: "#121212", tilt: -0.4, mTilt: -0.5 },
   { hash: "07d5e3b", when: "2019 — 2023", org: "Delhi Technological University", tag: "tag: v1.0", role: "B.Tech, Computer Science", note: "Graduated with an 8.9 CGPA.", kind: "EDUCATION", c: "#2F47D9", tc: "#FFFFFF", tilt: 0.6, mTilt: 0.7 },
 ];
-
-export const prs = [
-  { repo: "vitejs/vite", num: "18342", title: "fix(hmr): preserve CSS module order during partial updates", status: "merged", month: "Sep 2026", add: "142", del: "38", t: -0.5, mt: -0.6 },
-  { repo: "vitejs/vite", num: "18511", title: "feat(css): Lightning CSS sourcemaps in dev", status: "open · in review", month: "Nov 2026", add: "230", del: "40", t: 0.5, mt: 0.5 },
-  { repo: "vercel/next.js", num: "71230", title: "fix(app-router): revalidateTag race when called in parallel", status: "merged", month: "Aug 2026", add: "64", del: "12", t: -0.4, mt: -0.4 },
-  { repo: "trpc/trpc", num: "6120", title: "feat(client): abortable subscriptions over SSE", status: "merged", month: "Apr 2026", add: "410", del: "72", t: 0.6, mt: 0.6 },
-  { repo: "TanStack/query", num: "8011", title: "fix: structural sharing for Map and Set results", status: "merged", month: "Mar 2026", add: "88", del: "20", t: -0.5, mt: -0.5 },
-];
-/** Mobile shows the first four. */
-export const prsMobile = prs.slice(0, 4);
 
 /* ───────────────────────── github ───────────────────────── */
 
@@ -295,80 +284,3 @@ export const repos = [
   { name: "Talnex-HACKIIITD", desc: "Browser agent that tests live links and issues proof cards", mDesc: "Browser agent that proves demos work", lang: "Python", lc: "#7CE0B3", stars: "1", bg: "#7CE0B3", t: -0.6, mt: -0.6 },
   { name: "Real-time-AI-video-call-agent", desc: "Vaani: a real-time AI video companion in English and Hinglish", mDesc: "Vaani: real-time AI video companion", lang: "Python", lc: "#7CE0B3", stars: "0", bg: "#FF7AB6", t: 1.2, mt: 1 },
 ].map((r) => ({ ...r, href: "https://github.com/Abhay030405/" + r.name }));
-
-export type HeatDay = { style: CSSProperties; label: string; mLabel: string };
-
-function buildHeat() {
-  let a = 7;
-  const rand = () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const start = Date.UTC(2025, 11, 28);
-  const today = Date.UTC(2026, 11, 4);
-  const days: { d: Date; in26: boolean; fut: boolean; c: number }[] = [];
-  for (let i = 0; i < 371; i++) {
-    const d = new Date(start + i * 864e5);
-    const in26 = d.getUTCFullYear() === 2026;
-    const fut = d.getTime() > today;
-    let c = 0;
-    if (in26 && !fut) {
-      const wd = d.getUTCDay();
-      const base = wd === 0 || wd === 6 ? 0.35 : 1;
-      const b = Math.max(0.2, Math.sin(i / 8) * 0.55 + 0.75);
-      c = rand() < 0.1 ? 0 : Math.floor(Math.pow(rand(), 1.3) * 12 * base * b);
-    }
-    days.push({ d, in26, fut, c });
-  }
-  const live = days.filter((x) => x.in26 && !x.fut);
-  const S = live.reduce((s, x) => s + x.c, 0);
-  live.forEach((x) => {
-    x.c = Math.floor((x.c * 1284) / S);
-  });
-  let rem = 1284 - live.reduce((s, x) => s + x.c, 0);
-  const sorted = live.slice().sort((p, q) => q.c - p.c);
-  let n = 0;
-  while (rem > 0) {
-    sorted[n % 60].c++;
-    rem--;
-    n++;
-  }
-  const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const W = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const cols = ["#EDE6D3", "#7CE0B3", "#FFD23F", "#FF7AB6", "#2F47D9"];
-  const out: HeatDay[] = days.map((x) => {
-    const lv = x.c === 0 ? 0 : x.c < 3 ? 1 : x.c < 6 ? 2 : x.c < 9 ? 3 : 4;
-    const style: CSSProperties = !x.in26
-      ? { visibility: "hidden" }
-      : x.fut
-        ? { background: "transparent", border: "0.0938rem dashed #CFC5A8" }
-        : { background: cols[lv], border: "0.0938rem solid " + (lv ? "#121212" : "#CFC5A8") };
-    const when = W[x.d.getUTCDay()] + ", " + M[x.d.getUTCMonth()] + " " + x.d.getUTCDate();
-    const count = x.c + " contribution" + (x.c === 1 ? "" : "s");
-    return {
-      style,
-      label: !x.in26 ? "" : x.fut ? when + " · not yet" : count + " on " + when,
-      mLabel: !x.in26 ? "" : x.fut ? when + " · not yet" : count + " · " + when,
-    };
-  });
-  const months = M.map((t, mi) => {
-    const w = Math.floor((Date.UTC(2026, mi, 1) - start) / 864e5 / 7);
-    return { t, gridColumn: `${w + 1} / span 4` };
-  });
-  return { days: out, months };
-}
-export const heat = buildHeat();
-/** Mobile shows 18 weeks: weeks 31–48. */
-export const HEAT_M_START = 31 * 7;
-export const HEAT_M_END = 49 * 7;
-
-/* ───────────────────────── writing ───────────────────────── */
-
-export const posts = [
-  { title: "Edge rendering without the footguns", meta: "OCT 2026 · 8 MIN", bg: "#fff", rot: -0.8 },
-  { title: "CRDTs for people who hate CRDTs", meta: "JUL 2026 · 12 MIN", bg: "#7CE0B3", rot: 0.6 },
-  { title: "What I learned shipping a CLI in Go", meta: "MAR 2026 · 6 MIN", bg: "#FF7AB6", rot: -0.4 },
-];

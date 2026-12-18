@@ -100,14 +100,6 @@
   font-size: 0.6875rem;
   padding: 0.125rem 0.5625rem;
 }
-.m .cell {
-  border-radius: 0.1875rem;
-}
-.m .cell:hover {
-  transform: none;
-  box-shadow: none;
-}
-
 /* Mobile sticker band (Mobile.dc.html keeps stickers visible in their own band below the hero window). */
 .mstk {
   position: absolute;

@@ -2,7 +2,6 @@
 
 export type MetaItem = { k: string; v: string };
 export type Metric = { big: string; label: string; sub: string };
-export type Quote = { text: string; name: string; title: string; initials: string };
 export type DiffLine = ["c" | "+" | "-", string];
 
 type ProjectBase = { name: string; year: string; desc: string; result: string };
@@ -32,7 +31,6 @@ export type Role = {
   projects: ShippedProject[];
   stack: string[];
   learned: string;
-  quote: Quote;
 };
 
 export const roles: Role[] = [
@@ -67,7 +65,6 @@ export const roles: Role[] = [
     stack: ["Next.js", "TypeScript", "Cloudflare Workers", "Redis", "PostgreSQL", "Grafana", "Playwright", "Tailwind CSS"],
     learned:
       "Migrations are a people problem with a technical tail. The feature flags and the Friday demo did more for this project than any clever cache key.",
-    quote: { text: "Abhay ships like a senior engineer and communicates like a lead. Our rendering migration landed two weeks early.", name: "Priya Nair", title: "Engineering Manager, Northwind Labs", initials: "PN" },
   },
   {
     slug: "brightline-fintech", hash: "4b7e0d9", org: "Brightline Fintech", short: "Brightline", role: "Software Engineer", when: "2023 — 2024", kind: "FULL-TIME", branch: "brightline", initials: "BF", c: "#FF7AB6", tc: "#121212",
@@ -99,39 +96,6 @@ export const roles: Role[] = [
     ],
     stack: ["Go", "PostgreSQL", "Kafka", "React", "TypeScript", "AWS S3 + SQS", "Docker"],
     learned: "Money code wants boring code. Every clever shortcut I took in week one, I paid back with interest during the audit.",
-    quote: { text: "The recon service is the one system nobody gets paged for. That is the highest compliment I can give.", name: "Karan Mehta", title: "Staff Engineer, Brightline Fintech", initials: "KM" },
-  },
-  {
-    slug: "open-source", hash: "c21a8f4", org: "Open Source", short: "Open Source", role: "Contributor, Vite & tRPC", when: "2022 — 2023", kind: "OPEN SOURCE", branch: "feature/oss", initials: "OS", c: "#7CE0B3", tc: "#121212",
-    meta: [
-      { k: "DATES", v: "2022 — 2023 · still merging" },
-      { k: "LOCATION", v: "Remote · github.com/Abhay030405" },
-      { k: "TEAM", v: "Vite & tRPC upstream · 46 Patchwork contributors" },
-      { k: "ROLE", v: "Contributor · maintainer of Patchwork" },
-    ],
-    summary:
-      "It started with a docs fix in tRPC during my final year and turned into a steady habit: reproducing gnarly HMR bugs in Vite, fixing them, and writing them up. Patchwork grew out of frustration with line-based diffs in code review — it is now the side project I maintain with 46 other people.",
-    metrics: [
-      { big: "34", label: "merged upstream PRs", sub: "7 repos · Vite, tRPC, Next.js" },
-      { big: "4.8k", label: "stars on Patchwork", sub: "used by 300+ repos" },
-      { big: "1.2M", label: "npm downloads a year", sub: "31 releases · 46 contributors" },
-    ],
-    owned: [
-      "34 merged PRs across 7 upstream repos, including the Vite HMR CSS-order fix (#18342) and abortable SSE subscriptions in tRPC (#6120).",
-      "Created and maintain Patchwork — triage, releases, roadmap — 31 releases and 1.2M npm downloads a year.",
-      "Triaged 52 issues, mostly flaky HMR reports, each with a minimal reproduction repo.",
-      "Authored two RFCs: a per-environment CSS pipeline for Vite (accepted) and a typed SSE reconnect strategy for tRPC.",
-      "Wrote the tRPC v10 → v11 links migration guide, now linked from the official docs.",
-      "Gave the talk “Diffing ASTs in the browser” at React India 2026.",
-    ],
-    projects: [
-      { name: "Patchwork", year: "2025", desc: "React diff viewer with syntax-aware merges — hunks follow the AST, not the line numbers.", result: "★ 4.8k · 300+ repos", kind: "diff", lines: [["c", "src/merge.ts"], ["-", "const out = diffLines(a, b)"], ["+", "const ta = tokenize(a)"], ["+", "return align(ta, tb).render()"], ["c", "conflict auto-resolved"]] },
-      { name: "vite #18342", year: "2026", desc: "Preserve CSS module order during partial HMR updates — fixed a flash of unstyled content.", result: "reported by 40+ users", kind: "bars", bars: [30, 42, 38, 55, 48, 70, 62, 88], hi: [7], caption: "HMR updates / s · large app" },
-      { name: "trpc #6120", year: "2026", desc: "Abortable subscriptions over server-sent events, shipped in tRPC v11.2.", result: "+410 −72 · merged", kind: "nodes", nodes: ["client", "SSE", "router"], caption: "AbortSignal end-to-end" },
-    ],
-    stack: ["TypeScript", "React", "Vite", "tRPC", "Rollup", "Vitest", "GitHub Actions"],
-    learned: "A good reproduction is worth more than a good patch. Maintainers merge what they can understand in five minutes.",
-    quote: { text: "Abhay’s PRs arrive with a repro, a test and a changelog line. Reviewing them is the easy part of my week.", name: "Mei Tanaka", title: "Co-maintainer, Patchwork", initials: "MT" },
   },
   {
     slug: "dtu", hash: "07d5e3b", org: "Delhi Technological University", short: "DTU", role: "B.Tech, Computer Science", when: "2019 — 2023", kind: "EDUCATION", branch: "tag: v1.0", initials: "DTU", c: "#2F47D9", tc: "#FFFFFF",
@@ -142,7 +106,7 @@ export const roles: Role[] = [
       { k: "RESULT", v: "8.9 CGPA · thesis grade A+" },
     ],
     summary:
-      "Four years of algorithms, operating systems and databases — and the place I learned that I like owning things end to end. I ran the ACM chapter’s web team, interned at a logistics startup, won HackBLR with Tidepool, and wrote a thesis on incremental parsing that later became the core of Patchwork.",
+      "Four years of algorithms, operating systems and databases — and the place I learned that I like owning things end to end. I ran the ACM chapter’s web team, interned at a logistics startup, won HackBLR with Tidepool, and wrote a thesis on incremental parsing.",
     metrics: [
       { big: "8.9", label: "CGPA, B.Tech CSE", sub: "top 5% of the batch" },
       { big: "1st", label: "HackBLR 2023", sub: "Tidepool · 36-hour build" },
@@ -163,30 +127,21 @@ export const roles: Role[] = [
     ],
     stack: ["C++", "Python", "Java", "React Native", "Expo", "Next.js", "PostgreSQL", "Linux"],
     learned: "Shipping a hackathon app in 36 hours taught me that scope beats polish — and that the demo is part of the product.",
-    quote: { text: "Abhay’s thesis was the rare one that came with a working demo and a benchmark suite.", name: "Dr. Anita Rao", title: "Thesis advisor, Dept. of CSE, DTU", initials: "AR" },
   },
 ];
 
-/** Summary stickers under the intro. */
-export const stats = [
-  { k: "TOTAL YEARS", v: "6 yrs", sub: "writing code since 2019 · 3 in industry", bg: "#FFD23F", fg: "#121212", r: -1.5 },
-  { k: "COMPANIES", v: "2", sub: "Northwind Labs, Brightline Fintech — plus open source & DTU", bg: "#FF7AB6", fg: "#121212", r: 1.2 },
-  { k: "SHIPPED PROJECTS", v: "40+", sub: "12 of them detailed on this page", bg: "#7CE0B3", fg: "#121212", r: -0.8 },
-  { k: "UPSTREAM PRS", v: "34", sub: "merged across Vite, tRPC, Next.js & more", bg: "#2F47D9", fg: "#fff", r: 1.4 },
-] as const;
-
 /** git blame stack matrix: 2 = used daily, 1 = used often, 0 = not used. Columns follow `roles`. */
-export const blameMatrix: [string, [number, number, number, number]][] = [
-  ["TypeScript", [2, 1, 2, 0]],
-  ["React / Next.js", [2, 1, 2, 1]],
-  ["Go", [0, 2, 0, 1]],
-  ["Python", [0, 0, 0, 2]],
-  ["PostgreSQL", [1, 2, 0, 1]],
-  ["Redis", [2, 0, 0, 0]],
-  ["Kafka", [0, 1, 0, 0]],
-  ["Cloudflare / AWS", [2, 1, 0, 0]],
-  ["Vite / tooling", [1, 0, 2, 0]],
-  ["C++ / algorithms", [0, 0, 0, 2]],
+export const blameMatrix: [string, [number, number, number]][] = [
+  ["TypeScript", [2, 1, 0]],
+  ["React / Next.js", [2, 1, 1]],
+  ["Go", [0, 2, 1]],
+  ["Python", [0, 0, 2]],
+  ["PostgreSQL", [1, 2, 1]],
+  ["Redis", [2, 0, 0]],
+  ["Kafka", [0, 1, 0]],
+  ["Cloudflare / AWS", [2, 1, 0]],
+  ["Vite / tooling", [1, 0, 0]],
+  ["C++ / algorithms", [0, 0, 2]],
 ];
 
 /** Sparkline polyline + area points in a 200×100 viewBox (same maths as the design). */

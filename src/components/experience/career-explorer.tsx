@@ -7,7 +7,6 @@ import { ProjectCard } from "./project-visual";
 import { rem } from "@/lib/rem";
 
 const n = roles.length;
-const lanes = [26, 26, 62, 26];
 const rot = [-1.6, 1.2, -0.8];
 const mcol = [
   ["#FFD23F", "#121212"],
@@ -17,7 +16,7 @@ const mcol = [
 const numC = ["#FFD23F", "#FF7AB6", "#7CE0B3", "#2F47D9", "#fff", "#FFD23F"];
 const sFill = ["#FFD23F", "#fff", "#FF7AB6", "#7CE0B3", "#2F47D9", "#fff", "#FFD23F", "#FF7AB6"];
 const sRot = [-2, 1.5, -1, 2, -1.5, 1, -0.5, 2];
-const colC = ["#FFD23F", "#FF7AB6", "#7CE0B3", "#2F47D9"];
+const colC = ["#FFD23F", "#FF7AB6", "#2F47D9"];
 const blameUsed = blameMatrix.reduce((a, [, cells]) => a + cells.filter(Boolean).length, 0);
 const blameCount = `${blameMatrix.length} tools · ${blameUsed} lines`;
 
@@ -89,17 +88,10 @@ export function CareerExplorer() {
                     <b style={{ background: "#FFD23F", padding: "0 0.3125rem", borderRadius: "0.25rem" }}>{e.hash}</b>
                   </div>
                 </div>
-                <div role="list" style={{ position: "relative", height: "43rem" }}>
-                  <svg aria-hidden="true" width="5.625rem" height="43rem" viewBox="0 0 90 688" style={{ position: "absolute", left: 0, top: 0 }}>
-                    <line x1="26" y1="20" x2="26" y2="566" stroke="#121212" strokeWidth="5" strokeLinecap="round" />
-                    <line x1="26" y1="566" x2="26" y2="660" stroke="#121212" strokeWidth="5" strokeDasharray="2 10" strokeLinecap="round" />
-                    <path d="M26 532 C26 492, 62 500, 62 460 L62 330 C62 290, 26 300, 26 262" fill="none" stroke="#2F47D9" strokeWidth="5" strokeLinecap="round" />
-                    <text x="68" y="520" fontFamily="JetBrains Mono, monospace" style={{ fontFamily: "var(--font-mono)" }} fontSize="10" fontWeight="700" fill="#2F47D9" transform="rotate(-90 68 520)">
-                      fork
-                    </text>
-                    <text x="70" y="300" fontFamily="JetBrains Mono, monospace" style={{ fontFamily: "var(--font-mono)" }} fontSize="10" fontWeight="700" fill="#2F47D9" transform="rotate(-90 70 300)">
-                      merge
-                    </text>
+                <div role="list" style={{ position: "relative", height: "32.25rem" }}>
+                  <svg aria-hidden="true" width="5.625rem" height="32.25rem" viewBox="0 0 90 516" style={{ position: "absolute", left: 0, top: 0 }}>
+                    <line x1="26" y1="20" x2="26" y2="394" stroke="#121212" strokeWidth="5" strokeLinecap="round" />
+                    <line x1="26" y1="394" x2="26" y2="488" stroke="#121212" strokeWidth="5" strokeDasharray="2 10" strokeLinecap="round" />
                   </svg>
                   {roles.map((r, i) => {
                     const on = i === sel;
@@ -110,11 +102,11 @@ export function CareerExplorer() {
                           aria-hidden="true"
                           className="gdot"
                           style={{
-                            left: rem(lanes[i] - size / 2),
+                            left: rem(26 - size / 2),
                             top: rem(50 - size / 2),
                             width: rem(size),
                             height: rem(size),
-                            background: on ? "#FFD23F" : i === 2 ? "#7CE0B3" : "#fff",
+                            background: on ? "#FFD23F" : "#fff",
                             boxShadow: on ? "0 0 0 0.3125rem #FFFCF2, 0 0 0 0.5rem #121212" : "none",
                           }}
                         />
@@ -138,8 +130,7 @@ export function CareerExplorer() {
                                 border: "0.125rem solid #121212",
                                 borderRadius: "62.4375rem",
                                 padding: "0.0625rem 0.5625rem",
-                                background: i === 2 ? "#2F47D9" : i === 3 ? "#FF7AB6" : "#FFFCF2",
-                                ...(i === 2 ? { color: "#fff" } : null),
+                                background: i === 2 ? "#FF7AB6" : "#FFFCF2",
                               }}
                             >
                               {r.branch}
@@ -182,7 +173,7 @@ export function CareerExplorer() {
                   </span>
                 </div>
                 <p className="mono" style={{ margin: "1.25rem 0 0", fontSize: "0.75rem", lineHeight: 1.6, color: "#4A4A4A" }}>
-                  tip: click any commit · blue lane = open source, forked during uni and merged into main
+                  tip: click any commit to check it out
                 </p>
               </div>
             </div>
@@ -198,7 +189,7 @@ export function CareerExplorer() {
                 <span style={{ flex: 1, textAlign: "center", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                   ~/career/{e.slug} — git show {e.hash}
                 </span>
-                <span>{sel + 1}/4</span>
+                <span>{sel + 1}/{n}</span>
               </div>
 
               <div className="exp-detail-body">
@@ -337,59 +328,6 @@ export function CareerExplorer() {
                       </span>
                       <p style={{ margin: "0.75rem 0 0", fontSize: "1.3125rem", lineHeight: 1.45, fontWeight: 500, letterSpacing: "-.01em" }}>{e.learned}</p>
                     </div>
-                    <figure style={{ margin: 0 }}>
-                      <div
-                        style={{
-                          position: "relative",
-                          background: "#FF7AB6",
-                          border: "0.1875rem solid #121212",
-                          borderRadius: "1.625rem",
-                          boxShadow: "0.375rem 0.375rem 0 #121212",
-                          padding: "1.875rem 1.75rem 1.75rem",
-                          transform: "rotate(-1.2deg)",
-                        }}
-                      >
-                        <svg aria-hidden="true" width="2.5rem" height="1.875rem" viewBox="0 0 64 48" style={{ display: "block", marginBottom: "0.625rem" }}>
-                          <path
-                            d="M4 44V26C4 12 10 5 24 3v9c-6 2-9 6-9 12h9v20zM38 44V26c0-14 6-21 20-23v9c-6 2-9 6-9 12h9v20z"
-                            fill="#FFD23F"
-                            stroke="#121212"
-                            strokeWidth="3"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                        <blockquote style={{ margin: 0, fontSize: "1.3125rem", lineHeight: 1.35, fontWeight: 700, letterSpacing: "-.015em" }}>{e.quote.text}</blockquote>
-                        <svg aria-hidden="true" width="3.125rem" height="2.25rem" viewBox="0 0 64 46" style={{ position: "absolute", left: "2.75rem", bottom: "-2.125rem" }}>
-                          <path d="M2 0 L18 43 L58 0" fill="#FF7AB6" stroke="#121212" strokeWidth="3" strokeLinejoin="round" />
-                          <rect x="4" y="0" width="52" height="3" fill="#FF7AB6" />
-                        </svg>
-                      </div>
-                      <figcaption style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginTop: "2.75rem", paddingLeft: "0.75rem" }}>
-                        <span
-                          aria-hidden="true"
-                          style={{
-                            width: "3.125rem",
-                            height: "3.125rem",
-                            flex: "none",
-                            borderRadius: "50%",
-                            background: "#fff",
-                            border: "0.1875rem solid #121212",
-                            display: "grid",
-                            placeItems: "center",
-                            fontWeight: 700,
-                            fontSize: "1.0625rem",
-                          }}
-                        >
-                          {e.quote.initials}
-                        </span>
-                        <span>
-                          <b style={{ display: "block", fontSize: "1.125rem" }}>{e.quote.name}</b>
-                          <span className="mono" style={{ fontSize: "0.7813rem" }}>
-                            {e.quote.title}
-                          </span>
-                        </span>
-                      </figcaption>
-                    </figure>
                   </div>
                 </div>
 
@@ -503,7 +441,7 @@ export function CareerExplorer() {
                       style={
                         on
                           ? { background: "#121212", color: "#FFD23F", boxShadow: "0.125rem 0.125rem 0 #121212" }
-                          : { background: colC[i], color: i === 3 ? "#fff" : "#121212", boxShadow: "0.25rem 0.25rem 0 #121212" }
+                          : { background: colC[i], color: i === 2 ? "#fff" : "#121212", boxShadow: "0.25rem 0.25rem 0 #121212" }
                       }
                     >
                       <span className="mono" style={{ display: "block", fontSize: "0.6875rem" }}>

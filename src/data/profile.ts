@@ -1,4 +1,4 @@
-/** Shared dummy profile data. Replace with real details later. */
+/** Shared profile data: name, links, résumé and navigation. */
 export const profile = {
   name: "Abhay Agarwal",
   firstName: "Abhay",
@@ -28,9 +28,8 @@ export const navLinks = [
   { label: "Work", href: "/#work", n: "01" },
   { label: "About", href: "/#about", n: "02" },
   { label: "Experience", href: "/experience", n: "03" },
-  { label: "Open source", href: "/open-source", n: "04" },
-  { label: "GitHub", href: "/#github", n: "05" },
-  { label: "Résumé", href: "/resume.pdf", n: "06" },
+  { label: "GitHub", href: "/#github", n: "04" },
+  { label: "Résumé", href: "/resume.pdf", n: "05" },
 ] as const;
 
 /** Case-study slugs — /work/[slug]. Keep in this order. */

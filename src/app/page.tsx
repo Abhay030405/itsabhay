@@ -4,7 +4,6 @@ import { Work } from "@/components/home/work";
 import { About } from "@/components/home/about";
 import { Experience } from "@/components/home/experience";
 import { GitHub } from "@/components/home/github";
-import { Notes } from "@/components/home/notes";
 import { Contact } from "@/components/home/contact";
 import type { Metadata } from "next";
 import { profile } from "@/data/profile";
@@ -62,7 +61,6 @@ export default function Home() {
       <About />
       <Experience />
       <GitHub />
-      <Notes />
       <Contact />
     </div>
   );

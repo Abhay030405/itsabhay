@@ -19,7 +19,7 @@ import {
   termOutMobile,
   type Command,
 } from "@/data/home";
-import { Bar, CopyIcon, HeartIcon, ShuffleIcon, Smiley, StarIcon, tilt } from "./ui";
+import { Bar, CopyIcon, HeartIcon, ShuffleIcon, Smiley, tilt } from "./ui";
 
 type Cmd = Exclude<Command, "clear">;
 
@@ -60,7 +60,7 @@ export function Hero() {
       <section aria-label="Intro" className="sec hidden lg:block" style={{ paddingTop: "6rem", paddingBottom: "10rem" }}>
         <div className="mono enter enter-0" style={{ display: "flex", justifyContent: "space-between", gap: "1.5rem", flexWrap: "wrap", fontSize: "0.8125rem", color: "#4A4A4A" }}>
           <span>Last login: Fri Dec 4 10:00:00 on ttys001 — Bengaluru, IN</span>
-          <span>session 06y · pid 2019 · utf-8</span>
+          <span>zsh · utf-8</span>
         </div>
 
         <div className="stage" style={{ position: "relative", padding: "9.375rem 6rem 10.625rem" }}>
@@ -83,8 +83,8 @@ export function Hero() {
                 <AsciiWord lines={ascii} style={{ fontSize: "clamp(0.625rem,1.7vw,1.5rem)", color: "#121212" }} />
               </h1>
               <p style={{ margin: 0, fontSize: "clamp(1.75rem,2.6vw,2.5rem)", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.025em", maxWidth: "24ch" }}>
-                I design and build fast, reliable web products —{" "}
-                <span style={{ background: "#FFD23F", padding: "0 .12em", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>from database schema to the last pixel.</span>
+                I build AI agents that act in the real world —{" "}
+                <span style={{ background: "#FFD23F", padding: "0 .12em", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>and make them safe to trust.</span>
               </p>
               <div className="mono" style={{ display: "flex", gap: "0.75rem 1.75rem", flexWrap: "wrap", marginTop: "1.875rem", fontSize: "0.875rem" }}>
                 <span>
@@ -133,26 +133,18 @@ export function Hero() {
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.875rem" }}>
                   <div style={statBox("#7CE0B3")}>
-                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>UPTIME</div>
-                    <b style={statNum}>6 yrs</b>
+                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>PROJECTS</div>
+                    <b style={statNum}>9</b>
                   </div>
                   <div style={statBox("#FF7AB6")}>
-                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>SHIPPED</div>
-                    <b style={statNum}>40+</b>
-                  </div>
-                  <div style={statBox("#fff")}>
-                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>COMMITS · 2026</div>
-                    <b style={statNum}>1,284</b>
-                  </div>
-                  <div style={statBox("#2F47D9", "#fff")}>
-                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>STARS</div>
-                    <b style={statNum}>4.8k</b>
+                    <div className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>OPEN FROM</div>
+                    <b style={statNum}>Jan &apos;27</b>
                   </div>
                 </div>
                 <div className="mono" style={{ marginTop: "1.125rem", fontSize: "0.8125rem", lineHeight: 2 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "0.625rem" }}>
                     <span>cpu</span>
-                    <b>TypeScript · Go · Python</b>
+                    <b>Python · TypeScript · Kotlin</b>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "0.625rem" }}>
                     <span>shell</span>
@@ -233,9 +225,9 @@ export function Hero() {
           </div>
           <div className="stk" style={{ ...st[2], "--i": 2 } as CSSProperties}>
             <span style={{ width: "8.75rem", height: "8.75rem", borderRadius: "50%", background: "#FFD23F", border: "0.1875rem solid #121212", boxShadow: "0.3125rem 0.3125rem 0 #121212", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
-              <b style={{ fontSize: "3.5rem", letterSpacing: "-.04em" }}>6</b>
+              <b style={{ fontSize: "3.5rem", letterSpacing: "-.04em" }}>9</b>
               <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700, marginTop: "0.25rem" }}>
-                YRS OF CODE
+                AI PROJECTS
               </span>
             </span>
           </div>
@@ -250,11 +242,10 @@ export function Hero() {
               </svg>
               <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
                 <b style={{ fontSize: "2.375rem", letterSpacing: "-.03em", display: "flex", alignItems: "center", gap: "0.1875rem" }}>
-                  4.8k
-                  <StarIcon size={24} />
+                  MCP
                 </b>
                 <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700, marginTop: "0.25rem" }}>
-                  OSS STARS
+                  TOOL USE
                 </span>
               </div>
             </div>
@@ -270,7 +261,7 @@ export function Hero() {
           </div>
           <div className="stk" style={{ ...st[6], "--i": 6 } as CSSProperties}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#121212", color: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "0.875rem", padding: "0.625rem 1rem", fontWeight: 700, fontSize: "1.25rem", boxShadow: "0.3125rem 0.3125rem 0 #FF7AB6", whiteSpace: "nowrap" }}>
-              40+ shipped
+              Evals before opinions
             </span>
           </div>
         </div>
@@ -291,8 +282,8 @@ export function Hero() {
             <AsciiWord lines={ascii} style={{ fontSize: "0.7813rem", color: "#121212" }} />
           </h1>
           <p style={{ margin: 0, fontSize: "1.5625rem", lineHeight: 1.18, fontWeight: 700, letterSpacing: "-.025em" }}>
-            I design and build fast, reliable web products —{" "}
-            <span style={{ background: "#FFD23F", padding: "0 0.25rem", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>from database schema to the last pixel.</span>
+            I build AI agents that act in the real world —{" "}
+            <span style={{ background: "#FFD23F", padding: "0 0.25rem", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>and make them safe to trust.</span>
           </p>
           <div className="mono" style={{ marginTop: "1rem", fontSize: "0.75rem", lineHeight: 2 }}>
             <div>
@@ -341,9 +332,9 @@ export function Hero() {
           </div>
           <div className="mstk" style={{ ...stM[2], "--i": 2 } as CSSProperties}>
             <span style={{ width: "6.875rem", height: "6.875rem", borderRadius: "50%", background: "#FFD23F", border: "0.1875rem solid #121212", boxShadow: "0.25rem 0.25rem 0 #121212", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
-              <b style={{ fontSize: "2.75rem", letterSpacing: "-.04em" }}>6</b>
+              <b style={{ fontSize: "2.75rem", letterSpacing: "-.04em" }}>9</b>
               <span className="mono" style={{ fontSize: "0.5625rem", fontWeight: 700, marginTop: "0.1875rem" }}>
-                YRS OF CODE
+                AI PROJECTS
               </span>
             </span>
           </div>
@@ -357,9 +348,9 @@ export function Hero() {
                 <polygon points={burstPts} fill="#FF7AB6" stroke="#121212" strokeWidth="3" strokeLinejoin="round" />
               </svg>
               <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
-                <b style={{ fontSize: "1.8125rem", letterSpacing: "-.03em" }}>4.8k</b>
+                <b style={{ fontSize: "1.8125rem", letterSpacing: "-.03em" }}>MCP</b>
                 <span className="mono" style={{ fontSize: "0.5625rem", fontWeight: 700, marginTop: "0.1875rem" }}>
-                  OSS STARS
+                  TOOL USE
                 </span>
               </div>
             </div>
@@ -371,20 +362,12 @@ export function Hero() {
           <div style={{ padding: "1.125rem 1rem 1.25rem" }}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
               <div style={statBoxM("#7CE0B3")}>
-                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>UPTIME</div>
-                <b style={statNumM}>6 yrs</b>
+                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>PROJECTS</div>
+                <b style={statNumM}>9</b>
               </div>
               <div style={statBoxM("#FF7AB6")}>
-                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>SHIPPED</div>
-                <b style={statNumM}>40+</b>
-              </div>
-              <div style={statBoxM("#fff")}>
-                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>COMMITS · 2026</div>
-                <b style={statNumM}>1,284</b>
-              </div>
-              <div style={statBoxM("#2F47D9", "#fff")}>
-                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>STARS</div>
-                <b style={statNumM}>4.8k</b>
+                <div className="mono" style={{ fontSize: "0.625rem", fontWeight: 700 }}>OPEN FROM</div>
+                <b style={statNumM}>Jan &apos;27</b>
               </div>
             </div>
             <div className="mono" style={{ marginTop: "1rem", fontSize: "0.75rem", lineHeight: 2.1 }}>

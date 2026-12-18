@@ -437,19 +437,6 @@ html {
     opacity: 0.35;
   }
 }
-.cell {
-  display: block;
-  aspect-ratio: 1/1;
-  border-radius: 0.25rem;
-  transition: transform 0.1s;
-}
-.cell:hover {
-  transform: scale(1.35);
-  box-shadow: 0.125rem 0.125rem 0 #121212;
-  position: relative;
-  z-index: 2;
-}
-
 @media (max-width: 61.25em) {
   .stage {
     padding: 1.5rem 0 !important;

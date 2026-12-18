@@ -47,7 +47,7 @@ export function Contact() {
             <Bar bg="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} title="~/contact — zsh" />
             <div style={{ background: "#2F47D9", color: "#fff", padding: "5rem 4.5rem 4.5rem" }}>
               <span className="mono" style={{ display: "inline-block", fontSize: "0.875rem", fontWeight: 700, background: "#FFD23F", color: "#121212", border: "0.125rem solid #121212", borderRadius: "0.5rem", padding: "0.3125rem 0.75rem" }}>
-                {"// 06 — say hello"}
+                {"// 05 — say hello"}
               </span>
               <h2 id="contact-h" style={{ margin: "1.625rem 0 0", fontSize: "clamp(3.25rem,6vw,6rem)", lineHeight: 0.95, letterSpacing: "-.045em", maxWidth: "14ch" }}>
                 Got something that needs to ship?
@@ -108,7 +108,7 @@ export function Contact() {
             <Bar bg="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} title="~/contact — zsh" />
             <div style={{ background: "#2F47D9", color: "#fff", padding: "2rem 1.125rem 1.75rem" }}>
               <span className="mono" style={{ display: "inline-block", fontSize: "0.75rem", fontWeight: 700, background: "#FFD23F", color: "#121212", border: "0.125rem solid #121212", borderRadius: "0.5rem", padding: "0.25rem 0.625rem" }}>
-                {"// 06 — say hello"}
+                {"// 05 — say hello"}
               </span>
               <h2 id="m-contact-h" style={{ margin: "1.125rem 0 0", fontSize: "2.625rem", lineHeight: 0.95, letterSpacing: "-.045em" }}>
                 Got something that needs to ship?

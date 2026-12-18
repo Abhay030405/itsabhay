@@ -75,11 +75,6 @@ export const StarIcon = ({ size = 16 }: { size?: number }) => (
     <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FFD23F" stroke="#121212" strokeWidth="2" strokeLinejoin="round" />
   </svg>
 );
-export const ArrowUpRight = ({ size = 18 }: { size?: number }) => (
-  <svg aria-hidden="true" width={rem(size)} height={rem(size)} viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M7 17L17 7M8 7h9v9" />
-  </svg>
-);
 export const FileIcon = ({ size = 18 }: { size?: number }) => (
   <svg aria-hidden="true" width={rem(size)} height={rem(size)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
     <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
