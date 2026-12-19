@@ -17,7 +17,7 @@ export function GitHub() {
         <Reveal>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "2rem", flexWrap: "wrap", marginBottom: "4.5rem" }}>
             <div>
-              <SecHead tag="// 04 — github" id="gh-h">
+              <SecHead tag="// 03 — github" id="gh-h">
                 ~/github
               </SecHead>
             </div>
@@ -67,7 +67,7 @@ export function GitHub() {
       </section>
 
       <section aria-labelledby="m-gh-h" className="m mx-auto w-full max-w-[45rem] lg:hidden" style={{ padding: "6rem 1rem 0" }}>
-        <SecHead tag="// 04 — github" id="m-gh-h">
+        <SecHead tag="// 03 — github" id="m-gh-h">
           ~/github
         </SecHead>
         <div style={{ display: "grid", gap: "1.375rem" }}>

@@ -59,22 +59,6 @@
 .m .marq {
   animation-duration: 30s;
 }
-/* Mobile tickets: the stub sits on top, notches punch the left/right edges. */
-.m .ticket::before,
-.m .ticket::after {
-  top: calc(var(--stub) - 0.9375rem);
-  bottom: auto;
-}
-.m .ticket::before {
-  left: -1rem;
-  right: auto;
-  clip-path: inset(0 0 0 50%);
-}
-.m .ticket::after {
-  left: auto;
-  right: -1rem;
-  clip-path: inset(0 50% 0 0);
-}
 .m .toast {
   padding: 0.4375rem 0.875rem;
   font-size: 1.0625rem;

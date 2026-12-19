@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import { useCopy } from "@/hooks/use-copy";
 import { profile } from "@/data/profile";
-import { Bar, CodeIcon, CopyIcon, DownloadIcon, Grin } from "./ui";
+import { Bar, CodeIcon, CopyIcon, Grin } from "./ui";
 
 const bigBtn = (bg: string): CSSProperties => ({
   textDecoration: "none",
@@ -37,7 +37,7 @@ const round = (bg: string): CSSProperties => ({ width: "3.25rem", height: "3.25r
 
 export function Contact() {
   const { copied, copy } = useCopy();
-  const { email, links, resume } = profile;
+  const { email, links } = profile;
 
   return (
     <div id="contact">
@@ -47,7 +47,7 @@ export function Contact() {
             <Bar bg="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} title="~/contact — zsh" />
             <div style={{ background: "#2F47D9", color: "#fff", padding: "5rem 4.5rem 4.5rem" }}>
               <span className="mono" style={{ display: "inline-block", fontSize: "0.875rem", fontWeight: 700, background: "#FFD23F", color: "#121212", border: "0.125rem solid #121212", borderRadius: "0.5rem", padding: "0.3125rem 0.75rem" }}>
-                {"// 05 — say hello"}
+                {"// 04 — say hello"}
               </span>
               <h2 id="contact-h" style={{ margin: "1.625rem 0 0", fontSize: "clamp(3.25rem,6vw,6rem)", lineHeight: 0.95, letterSpacing: "-.045em", maxWidth: "14ch" }}>
                 Got something that needs to ship?
@@ -74,10 +74,6 @@ export function Contact() {
                     Copied!
                   </span>
                 )}
-                <a id="resume" className="btn" href={resume.href} download style={bigBtn("#7CE0B3")}>
-                  <DownloadIcon />
-                  {resume.label}
-                </a>
               </div>
               <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.875rem" }}>
                 <a className="btn" href={links.github} style={social("#fff")}>
@@ -108,7 +104,7 @@ export function Contact() {
             <Bar bg="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} title="~/contact — zsh" />
             <div style={{ background: "#2F47D9", color: "#fff", padding: "2rem 1.125rem 1.75rem" }}>
               <span className="mono" style={{ display: "inline-block", fontSize: "0.75rem", fontWeight: 700, background: "#FFD23F", color: "#121212", border: "0.125rem solid #121212", borderRadius: "0.5rem", padding: "0.25rem 0.625rem" }}>
-                {"// 05 — say hello"}
+                {"// 04 — say hello"}
               </span>
               <h2 id="m-contact-h" style={{ margin: "1.125rem 0 0", fontSize: "2.625rem", lineHeight: 0.95, letterSpacing: "-.045em" }}>
                 Got something that needs to ship?
@@ -134,16 +130,6 @@ export function Contact() {
                     Copied!
                   </span>
                 )}
-                <a
-                  id="m-resume"
-                  className="btn"
-                  href={resume.href}
-                  download
-                  style={{ textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.625rem", minHeight: "3.25rem", fontWeight: 700, fontSize: "1rem", background: "#7CE0B3", color: "#121212", border: "0.1875rem solid #121212", borderRadius: "0.875rem", boxShadow: "0.25rem 0.25rem 0 #121212" }}
-                >
-                  <DownloadIcon size={18} />
-                  {resume.label}
-                </a>
               </div>
               <div style={{ display: "flex", gap: "0.625rem", marginTop: "1.25rem" }}>
                 <a className="btn" href={links.github} aria-label="GitHub: github.com/Abhay030405" style={round("#fff")}>

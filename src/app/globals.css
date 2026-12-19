@@ -311,28 +311,6 @@ html {
     transform: translateX(-50%);
   }
 }
-.ticket {
-  position: relative;
-}
-.ticket::before,
-.ticket::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--stub) - 0.9375rem);
-  width: 1.875rem;
-  height: 1.875rem;
-  border-radius: 50%;
-  background: #fffcf2;
-  border: 0.1875rem solid #121212;
-}
-.ticket::before {
-  top: -1rem;
-  clip-path: inset(50% 0 0 0);
-}
-.ticket::after {
-  bottom: -1rem;
-  clip-path: inset(0 0 50% 0);
-}
 .toast {
   position: absolute;
   z-index: 9;

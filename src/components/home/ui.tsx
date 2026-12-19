@@ -60,11 +60,6 @@ export const ShuffleIcon = ({ size = 18 }: { size?: number }) => (
     <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
   </svg>
 );
-export const DownloadIcon = ({ size = 20 }: { size?: number }) => (
-  <svg aria-hidden="true" width={rem(size)} height={rem(size)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-  </svg>
-);
 export const CodeIcon = ({ size = 20 }: { size?: number }) => (
   <svg aria-hidden="true" width={rem(size)} height={rem(size)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
@@ -106,15 +101,5 @@ export const Grin = ({ size, style }: { size: number; style?: CSSProperties }) =
     <circle cx="68" cy="68" r="62" fill="#FFD23F" stroke="#121212" strokeWidth="4" />
     <path d="M40 58 q8 -10 16 0 M80 58 q8 -10 16 0" fill="none" stroke="#121212" strokeWidth="6" strokeLinecap="round" />
     <path d="M38 80 Q68 112 98 80" fill="#FF7AB6" stroke="#121212" strokeWidth="5" strokeLinejoin="round" />
-  </svg>
-);
-
-export const Barcode = () => (
-  <svg aria-hidden="true" width="6rem" height="2.75rem" viewBox="0 0 120 56">
-    {[
-      [0, 4], [8, 2], [14, 6], [24, 2], [30, 4], [38, 2], [44, 8], [56, 2], [62, 4], [70, 6], [80, 2], [86, 4], [94, 2], [100, 6], [110, 2], [116, 4],
-    ].map(([x, w]) => (
-      <rect key={x} x={x} y="0" width={w} height="56" fill="#121212" />
-    ))}
   </svg>
 );

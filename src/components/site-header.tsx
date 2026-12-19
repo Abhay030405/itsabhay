@@ -182,17 +182,6 @@ export function SiteHeader() {
               ))}
             </nav>
             <div style={{ marginTop: "auto", paddingTop: "1.75rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-              <a
-                className="btn"
-                href={profile.resume.href}
-                download
-                style={{ textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.625rem", fontWeight: 700, fontSize: "1.125rem", background: "#121212", color: "#FFFCF2", border: "0.1875rem solid #121212", borderRadius: "0.875rem", padding: "0.875rem", boxShadow: "0.25rem 0.25rem 0 #FF7AB6" }}
-              >
-                <svg aria-hidden="true" width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-                </svg>
-                Résumé (PDF)
-              </a>
               <span
                 className="mono"
                 style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "0.5rem", fontSize: "0.75rem", fontWeight: 700, background: "#7CE0B3", border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.375rem 0.75rem" }}

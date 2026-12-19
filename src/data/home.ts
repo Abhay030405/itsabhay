@@ -129,7 +129,6 @@ export const termOut: Out = {
     ["out", "mail      itsabhay@abhay.si"],
     ["out", "github    github.com/Abhay030405"],
     ["out", "linkedin  linkedin.com/in/abhay-agarwal-mnnit"],
-    ["warn", "resume    Download résumé (PDF)"],
   ],
 };
 
@@ -172,7 +171,6 @@ export const termOutMobile: Out = {
     ["out", "mail     itsabhay@abhay.si"],
     ["out", "github   github.com/Abhay030405"],
     ["out", "linkedin in/abhay-agarwal-mnnit"],
-    ["warn", "resume   PDF"],
   ],
 };
 
@@ -266,14 +264,6 @@ export const tree: { last: boolean; dir: string; items: TreeItem[] }[] = [
   { last: false, dir: "models/", items: ["Claude", "Gemini", "Ragas"].map(stk) },
   { last: false, dir: "data/", items: ["PostgreSQL", "Qdrant", "Neo4j", "Redis"].map(stk) },
   { last: true, dir: "ship/", items: ["FastAPI", "Next.js", "Docker"].map(stk) },
-];
-
-/* ───────────────────────── experience ───────────────────────── */
-
-export const experience = [
-  { hash: "9f3c2a1", when: "2024 — Now", org: "Northwind Labs", tag: "HEAD → main", role: "Software Engineer II", note: "Led the move to edge rendering; p95 TTFB down 62%.", kind: "FULL-TIME", c: "#FFD23F", tc: "#121212", tilt: -0.6, mTilt: -0.7 },
-  { hash: "4b7e0d9", when: "2023 — 2024", org: "Brightline Fintech", tag: "", role: "Software Engineer", note: "Built the payments reconciliation service handling ₹40 Cr / month.", kind: "FULL-TIME", c: "#FF7AB6", tc: "#121212", tilt: 0.5, mTilt: 0.6 },
-  { hash: "07d5e3b", when: "2019 — 2023", org: "Delhi Technological University", tag: "tag: v1.0", role: "B.Tech, Computer Science", note: "Graduated with an 8.9 CGPA.", kind: "EDUCATION", c: "#2F47D9", tc: "#FFFFFF", tilt: 0.6, mTilt: 0.7 },
 ];
 
 /* ───────────────────────── github ───────────────────────── */

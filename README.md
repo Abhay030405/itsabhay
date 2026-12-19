@@ -4,16 +4,14 @@ Live at **[abhay.si](https://abhay.si)**.
 
 Personal developer portfolio in a "Sticker Terminal" style: a light paper background, chunky ink borders, hard shadows, sticker-like windows and a terminal you can actually type commands into.
 
-> **Status:** the projects, stack and contact details are real. The roles in `src/data/experience.ts` (and their summary in `src/data/home.ts`) and `public/resume.pdf` are still **placeholders**.
+> **Status:** the projects, stack and contact details are real. There is no experience page or résumé download yet; both will return once the real details are ready.
 
 ## Pages
 
 | Route | What's on it |
 | --- | --- |
-| `/` | Home: clickable terminal hero, shuffle-able stickers, project explorer, about and stack, career log, pinned GitHub repos, contact |
+| `/` | Home: clickable terminal hero, shuffle-able stickers, project explorer, about and stack, pinned GitHub repos, contact |
 | `/work/[slug]` | One case study per project (`orbi`, `moon`, `talnex`, `vaani`, `talkative`, `autonomail`, `wayfarer`, `leyline`, `deskaway`): problem, my role, results, architecture, decisions |
-| `/experience` | Career as a git graph; select a commit to read what I did in that role |
-| `/resume.pdf` | Résumé download |
 
 ## Tech stack
 
@@ -49,24 +47,23 @@ Most content lives in typed data files under `src/data/`:
 
 | File | Content |
 | --- | --- |
-| `profile.ts` | Name, handle, email, social links, résumé path, navigation |
-| `home.ts` | Home page sections: terminal, stickers, projects, about, career, pinned repos |
+| `profile.ts` | Name, handle, email, social links, navigation |
+| `home.ts` | Home page sections: terminal, stickers, projects, about, pinned repos |
 | `projects.ts` | Case studies for `/work/[slug]` |
 | `screens.ts` | Sample run logs and stats shown in the project previews |
-| `experience.ts` | Roles for `/experience` |
 
-Some copy is still written directly in the page components. Replace `public/resume.pdf` with the real résumé.
+Some copy is still written directly in the page components.
 
 ## Project structure
 
 ```
 src/
-  app/            routes (home, work/[slug], experience) and the root layout
+  app/            routes (home, work/[slug]) and the root layout
   components/     shared header, footer, window and reveal components, plus one folder per page
   data/           all page content
   hooks/          IST clock and copy-to-clipboard
   styles/         page-specific CSS (shared styles live in app/globals.css)
-public/           résumé and static files
+public/           static files
 ```
 
 ## Deploying

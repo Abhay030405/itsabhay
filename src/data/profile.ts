@@ -1,4 +1,4 @@
-/** Shared profile data: name, links, résumé and navigation. */
+/** Shared profile data: name, links and navigation. */
 export const profile = {
   name: "Abhay Agarwal",
   firstName: "Abhay",
@@ -16,7 +16,6 @@ export const profile = {
   statusLong: "Available for full-time roles from Jan 2027",
   oneLiner: "I build AI agents that act in the real world — voice, browser, coding and RAG — and make them safe to trust.",
   email: "itsabhay@abhay.si",
-  resume: { href: "/resume.pdf", label: "Download résumé (PDF)" },
   links: {
     github: "https://github.com/Abhay030405",
     linkedin: "https://www.linkedin.com/in/abhay-agarwal-mnnit",
@@ -27,9 +26,7 @@ export const profile = {
 export const navLinks = [
   { label: "Work", href: "/#work", n: "01" },
   { label: "About", href: "/#about", n: "02" },
-  { label: "Experience", href: "/experience", n: "03" },
-  { label: "GitHub", href: "/#github", n: "04" },
-  { label: "Résumé", href: "/resume.pdf", n: "05" },
+  { label: "GitHub", href: "/#github", n: "03" },
 ] as const;
 
 /** Case-study slugs — /work/[slug]. Keep in this order. */

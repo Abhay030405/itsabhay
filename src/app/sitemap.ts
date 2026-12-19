@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { profile, projectSlugs } from "@/data/profile";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["/", "/experience", ...projectSlugs.map((s) => `/work/${s}`)];
+  const routes = ["/", ...projectSlugs.map((s) => `/work/${s}`)];
   return routes.map((path) => ({
     url: new URL(path, profile.url).toString(),
     changeFrequency: "monthly",
