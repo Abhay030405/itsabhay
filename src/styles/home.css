@@ -93,3 +93,67 @@
     top 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
     transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
+#achievements {
+  padding-top: clamp(6.875rem, 13vw, 11.875rem);
+}
+#achievements .h2 {
+  font-size: min(9vw, 8rem);
+}
+.achievement-scroll {
+  --card: min(37rem, 88vw);
+  --pitch: 1.14;
+  margin-top: 3rem;
+}
+.achievement-scroll ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--card));
+  justify-content: center;
+  gap: 2rem;
+}
+.achievement-scroll li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: var(--card);
+  min-height: 24rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 0.1875rem solid #121212;
+  border-radius: 1.5rem;
+  box-shadow: 0.375rem 0.375rem #121212;
+}
+.achievement-scroll h3 {
+  font-size: min(11vw, 4.5rem);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-weight: 700;
+  margin-bottom: 0.875rem;
+}
+.achievement-scroll p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.35;
+}
+.achievement-scroll.rolling {
+  height: calc(100dvh + var(--steps) * var(--card) * var(--pitch) * 0.85);
+  margin-top: 0;
+}
+.achievement-scroll.rolling ol {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: clip;
+  perspective: calc(var(--card) * 2.6);
+}
+.achievement-scroll.rolling li {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center calc(var(--card) * -0.65);
+  backface-visibility: hidden;
+}
+@media (max-width: 48em) {
+  .achievement-scroll {
+    --pitch: 1.22;
+  }
+}
