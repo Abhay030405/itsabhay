@@ -14,7 +14,7 @@ const ENTER_MS = 2400;
 const lines = [
   ["$", "./boot.sh --theme=sticker-terminal"],
   ["ok", "mounting ~/work · 9 case studies"],
-  ["ok", "fetching pinned repos"],
+  ["ok", "loading achievements"],
   ["ok", "peeling stickers…"],
 ] as const;
 

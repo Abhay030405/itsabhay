@@ -26,7 +26,6 @@ export const navLinks = [
   { label: "About", href: "/#about", n: "01" },
   { label: "Experience", href: "/#experience", n: "02" },
   { label: "Work", href: "/#work", n: "03" },
-  { label: "GitHub", href: "/#github", n: "04" },
 ] as const;
 
 /** Case-study slugs — /work/[slug]. Keep in this order. */

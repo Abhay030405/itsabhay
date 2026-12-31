@@ -85,67 +85,103 @@
   padding: 0.125rem 0.5625rem;
 }
 #achievements {
-  padding-top: clamp(6.875rem, 13vw, 11.875rem);
+  --grid-line: #1b7a5214;
+  margin-top: clamp(5rem, 9vw, 8rem);
+  padding-block: clamp(4rem, 7vw, 7rem);
+  border-block: 0.1875rem solid #121212;
+  background-color: #e7f8ef;
+  background-image:
+    linear-gradient(var(--grid-line) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(90deg, var(--grid-line) 0.0625rem, transparent 0.0625rem);
+  background-size: 2rem 2rem;
 }
 #achievements .h2 {
   font-size: min(9vw, 8rem);
 }
 .achievement-scroll {
-  --card: min(37rem, 88vw);
-  --pitch: 1.14;
-  margin-top: 3rem;
+  --card: min(24rem, 88vw);
 }
 .achievement-scroll ol {
+  margin-top: 3rem;
   display: grid;
   grid-template-columns: repeat(auto-fit, var(--card));
   justify-content: center;
-  gap: 2rem;
+  gap: 2.5rem;
 }
 .achievement-scroll li {
+  display: grid;
+  width: var(--card);
+  min-height: 24rem;
+}
+.achievement-face {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
-  width: var(--card);
-  min-height: 24rem;
-  padding: clamp(1.25rem, 4vw, 2.25rem);
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  background: var(--card-bg);
   border: 0.1875rem solid #121212;
   border-radius: 1.5rem;
   box-shadow: 0.375rem 0.375rem #121212;
 }
+.achievement-back {
+  display: none;
+}
 .achievement-scroll h3 {
-  font-size: min(9vw, 3.25rem);
-  letter-spacing: -0.06em;
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  letter-spacing: -0.05em;
   line-height: 1.05;
   font-weight: 700;
   margin-bottom: 0.875rem;
 }
 .achievement-scroll p {
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
   line-height: 1.35;
 }
 .achievement-scroll.rolling {
-  height: calc(100dvh + var(--steps) * var(--card) * var(--pitch) * 0.85);
-  margin-top: 0;
+  --nav: 4.75rem;
+  --gap: 2.5rem;
+  --card: min(24rem, (100vw - 4rem - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  height: calc(100dvh - var(--nav) + var(--travel));
+}
+/* Heading and cards stick together below the site header while the cards flip through. */
+.achievement-scroll.rolling .achievement-stage {
+  position: sticky;
+  top: var(--nav);
+  height: calc(100dvh - var(--nav));
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(0.75rem, 3dvh, 2rem);
+  overflow: clip;
+}
+#achievements .rolling .h2 {
+  font-size: min(9vw, 8rem, 14dvh);
 }
 .achievement-scroll.rolling ol {
-  position: sticky;
-  top: 0;
-  height: 100dvh;
-  overflow: clip;
-  perspective: calc(var(--card) * 2.6);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0;
 }
 .achievement-scroll.rolling li {
+  --h: min(24rem, 100% - 3.5rem);
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: center center calc(var(--card) * -0.65);
+  top: calc((100% - var(--h)) / 2);
+  left: calc(50% - var(--card) / 2 + (var(--slot) - (var(--cols) - 1) / 2) * (var(--card) + var(--gap)));
+  height: var(--h);
+  min-height: 0;
+  transform-style: preserve-3d;
+}
+.achievement-scroll.rolling .achievement-face {
+  grid-area: 1 / 1;
   backface-visibility: hidden;
 }
-@media (max-width: 48em) {
-  .achievement-scroll {
-    --pitch: 1.22;
-  }
+.achievement-scroll.rolling .achievement-back {
+  display: grid;
+  place-content: center;
+  transform: rotateY(180deg);
+  background-image: radial-gradient(#12121238 0.125rem, transparent 0.14rem);
+  background-size: 1.25rem 1.25rem;
 }
 
 .hero-intro {
@@ -736,5 +772,255 @@
   .ticket-stub {
     border-bottom: 0.125rem solid;
     border-radius: 0 0 0.625rem 0;
+  }
+}
+
+/* ── Home projects: Chrome window with one tab per project ── */
+.home-work {
+  padding-top: 11.875rem;
+}
+.home-work-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.home-work-head p {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+.home-chrome {
+  background: #fffcf2;
+  border: 0.1875rem solid #121212;
+  border-radius: 1.25rem;
+  box-shadow: 0.5rem 0.5rem 0 #121212;
+  overflow: clip;
+}
+.home-chrome-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem 0;
+  background: #e8e2d2;
+  min-width: 0;
+}
+.home-chrome-lights {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex: none;
+  padding: 0 0.25rem 0.625rem;
+}
+.home-chrome-tablist {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.home-chrome-tablist::-webkit-scrollbar {
+  display: none;
+}
+.home-chrome-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 0;
+  min-width: 6.75rem;
+  max-width: 11.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 0.1563rem solid #121212;
+  border-bottom: 0;
+  border-radius: 0.75rem 0.75rem 0 0;
+  font-weight: 700;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.home-chrome-tab[aria-selected="true"] {
+  min-height: 2.875rem;
+  box-shadow: 0 0.1875rem 0 #fffcf2;
+  position: relative;
+  z-index: 1;
+}
+.home-chrome-fav {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0.125rem solid #121212;
+  border-radius: 0.3125rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.home-chrome-tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-chrome-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem 0.75rem;
+  background: #fffcf2;
+  border-bottom: 0.1875rem solid #121212;
+}
+.home-chrome-omnibox {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  background: #fff;
+  border: 0.1563rem solid #121212;
+  border-radius: 62.4375rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.home-chrome-url {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-chrome-chip {
+  margin-left: auto;
+  flex: none;
+  background: #ffd23f;
+  border: 0.125rem solid #121212;
+  border-radius: 62.4375rem;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.6875rem;
+}
+.home-chrome-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  min-height: 28rem;
+}
+.home-chrome-preview {
+  min-width: 0;
+  border-right: 0.1875rem solid #121212;
+  background: #fffcf2;
+}
+.home-chrome-preview-m {
+  display: none;
+}
+.home-chrome-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 2.125rem 2.25rem;
+  min-width: 0;
+}
+.home-chrome-kicker {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.home-chrome-copy h3 {
+  margin: 0;
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+.home-chrome-desc {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.home-chrome-result {
+  margin: 0;
+  align-self: flex-start;
+  background: #ffd23f;
+  border: 0.1875rem solid #121212;
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  box-shadow: 0.1875rem 0.1875rem 0 #121212;
+}
+.home-chrome-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.home-chrome-open {
+  margin-top: auto;
+  align-self: flex-start;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  background: #2f47d9;
+  color: #fff;
+  border: 0.1875rem solid #121212;
+  border-radius: 0.875rem;
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0.25rem 0.25rem 0 #121212;
+}
+@media (max-width: 64em) {
+  .home-chrome-page {
+    grid-template-columns: 1fr;
+  }
+  .home-chrome-preview {
+    border-right: 0;
+    border-bottom: 0.1875rem solid #121212;
+    height: 18rem;
+  }
+}
+@media (max-width: 40em) {
+  .home-work {
+    padding-top: 6rem;
+  }
+  .home-work-head {
+    margin-bottom: 1.75rem;
+  }
+  .home-work-head p {
+    font-size: 1rem;
+  }
+  .home-chrome-lights {
+    display: none;
+  }
+  .home-chrome-tab {
+    flex: none;
+    min-width: 7.25rem;
+    max-width: 9.5rem;
+  }
+  .home-chrome-chip {
+    display: none;
+  }
+  .home-chrome-preview-d {
+    display: none;
+  }
+  .home-chrome-preview-m {
+    display: block;
+    height: 14.125rem;
+  }
+  .home-chrome-copy {
+    padding: 1.375rem 1rem 1.5rem;
+  }
+  .home-chrome-copy h3 {
+    font-size: 2.375rem;
+  }
+  .home-chrome-desc {
+    font-size: 1rem;
+  }
+  .home-chrome-open {
+    align-self: stretch;
+    justify-content: center;
   }
 }

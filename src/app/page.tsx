@@ -3,7 +3,6 @@ import { Marquee } from "@/components/home/marquee";
 import { Work } from "@/components/home/work";
 import { Experience } from "@/components/home/experience";
 import { About } from "@/components/home/about";
-import { GitHub } from "@/components/home/github";
 import { Achievements } from "@/components/home/achievements";
 import { Contact } from "@/components/home/contact";
 import type { Metadata } from "next";
@@ -61,7 +60,6 @@ export default function Home() {
       <About />
       <Experience />
       <Work />
-      <GitHub />
       <Achievements />
       <Contact />
     </div>
