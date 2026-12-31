@@ -1,147 +1,80 @@
-import { profile } from "@/data/profile";
-import type { CSSProperties } from "react";
-import { Win } from "@/components/win";
+﻿import { Caveat } from "next/font/google";
 import { Reveal } from "@/components/reveal";
-import { tree, type TreeItem } from "@/data/home";
-import { SecHead, tilt } from "./ui";
-import { rem } from "@/lib/rem";
 
-const num = (bg: string, size: number): CSSProperties => ({ width: rem(size), height: rem(size), flex: "none", borderRadius: "50%", background: bg, border: "0.1875rem solid #121212", display: "grid", placeItems: "center", fontWeight: 700 });
-const stkStyle = (s: TreeItem, mobile: boolean): CSSProperties => ({
-  fontWeight: 700,
-  fontSize: mobile ? "0.875rem" : "1.125rem",
-  padding: mobile ? "0.3125rem 0.625rem" : "0.5rem 0.9375rem",
-  border: `${(mobile ? 2.5 : 3) / 16}rem solid #121212`,
-  borderRadius: mobile ? "0.625rem" : "0.75rem",
-  boxShadow: `${(mobile ? 2 : 3) / 16}rem ${(mobile ? 2 : 3) / 16}rem 0 #121212`,
-  background: s.bg,
-  color: s.fg,
-  transform: `rotate(${s.rot}deg)`,
-  display: "inline-block",
-});
+const handwriting = Caveat({ subsets: ["latin"], weight: "700" });
 
-const principles = [
-  { bg: "#FFD23F", t: "An agent acts once, checks, then claims.", m: "Act once, check, then claim." },
-  { bg: "#FF7AB6", t: "Evals before opinions.", m: "Evals before opinions." },
-  { bg: "#7CE0B3", t: "Ask a human before anything final.", m: "Ask before anything final." },
-];
+function JhansiPostcard() {
+  return (
+    <div className="postcard-art" aria-hidden="true">
+      <div className={handwriting.className}>Greetings from</div>
+      <b>Jhansi</b>
+      <svg viewBox="0 0 460 330" fill="none" stroke="#201a28" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
+        <circle cx="288" cy="158" r="124" fill="#ffcf3f" />
+        <path d="M5 92h110c-2-12-16-21-29-16-9-36-53-25-56 0C17 73 7 82 5 92Zm323-62h115c-3-12-18-17-28-14-7-18-41-19-50 2-12-5-31-2-37 12Z" fill="#fff9e8" />
+        <path d="M122 29q9-6 16 6 3-12 15-11m-62 24q8-5 13 5 3-10 12-9m65-30q8-4 13 5 2-10 12-9" />
+        <path fill="#ff9384" d="M-3 167q60-63 162-21l121 14q106-57 183-69v244H-3Z" />
+        <path fill="#cf5543" d="M-3 220 100 177l209 22 154-71v208H-3Z" />
+        <path d="M221 96V26" />
+        <path d="M222 27q17-7 45 3l-21 7 19 9q-27-5-43 2Z" fill="#ff7041" />
+        <path fill="#f98b51" d="M153 162V94h13v9h15v-9h13v9h12V80h32v23h13v-9h13v9h13v-9h13v71Z" />
+        <path fill="#fff2c2" d="M209 78q-6-12 13-22 19 10 13 22Z" />
+        <path d="M203 79h38m-26 2v16m14-16v16" />
+        <path fill="#f87c49" d="M53 274V165l97-32 183-6 78 55v95Z" />
+        <path fill="#ad4336" d="M258 152l137 47 24 76-153-16Z" />
+        <path fill="#ffb55f" d="M120 235v-88l141-29v129Z" />
+        <path d="m120 163 141-29m-120 52 16-3m-5 14 14-3m62-36 12-2m-4 11 12-2" />
+        <path fill="#321f32" d="M178 230v-37q0-18 17-27 17 6 17 24v42Z" />
+        {[62, 120, 265, 350].map((x, i) => (
+          <g key={x} transform={`translate(${x} ${[164, 125, 104, 151][i]})`}>
+            <path d="M-25 128-21 9h43l6 119Z" fill="#f88c50" />
+            <path d="M6 14h16l6 112H7Z" fill="#ce543b" stroke="none" />
+            <path d="M-25 19V-4h10V3h10v-7H5v7h10v-7h10v23Z" fill="#ffc36c" />
+            <path d="M-22 26h44m-32 10v10M2 36v10m12-10v10M-13 66h11m-5 8H4" />
+          </g>
+        ))}
+        <path fill="#327961" d="M-4 216q30-22 59 5 19-16 50 5 72-42 131-3 62-18 104 14 52-51 124-43v140H-4Z" />
+        <path fill="#173f43" d="M-5 288q21-37 60-31 31-27 72 8 69-27 112 10 57-3 78 16 46-50 83-40 32-34 64-21v107H-5Z" />
+        <path d="M193 217c-21 25 97 16 60 36s-136 14-138 79h84c-11-43 112-53 80-84-16-16-79-11-77-31" fill="#ffe592" stroke="none" />
+        <path d="m17 300 10 9 3-16m44-21 3 8 9-7m238 37 10 9 5-15m62-30 3 11 10-9" stroke="#87dab2" />
+      </svg>
+    </div>
+  );
+}
 
 export function About() {
   return (
-    <div id="about">
-      <section aria-labelledby="about-h" className="sec hidden lg:block" style={{ paddingTop: "11.875rem" }}>
-        <Reveal>
-          <div style={{ marginBottom: "4.5rem" }}>
-            <SecHead tag="// 02 — about + stack" id="about-h" us="#7CE0B3">
-              ~/about
-            </SecHead>
+    <section id="about" aria-labelledby="about-h" className="sec about-intro">
+      <Reveal>
+        <article className="about-postcard">
+          <JhansiPostcard />
+          <div className="postcard-note">
+            <svg className="postcard-stamp" aria-hidden="true" viewBox="0 0 136 86" fill="none" stroke="currentColor" strokeWidth="2">
+              <g transform="rotate(9 95 42)">
+                <rect x="64" y="7" width="62" height="72" fill="#ffb0cf" strokeDasharray="4 3" />
+                <rect x="70" y="13" width="50" height="60" />
+                <path d="M76 43 114 27 99 61 93 46Z" fill="#fff9ea" strokeLinejoin="round" />
+                <path d="m93 46 21-19" />
+              </g>
+              {[0, 7, 14].map((y) => <path key={y} d="M2 40q20-10 40 0t40 0" transform={`translate(0 ${y})`} />)}
+            </svg>
+            <h2 id="about-h">About me</h2>
+            <p className={handwriting.className}>Hi, I’m Abhay!</p>
+            <p>
+              I’m a software engineer from Jhansi, Uttar Pradesh. In 2024, I joined
+              <strong> MNNIT Allahabad</strong> for a B.Tech in Electrical Engineering.
+            </p>
+            <p>
+              I completed a software engineering internship at <strong>EmployLabs</strong>,
+              where I worked on the backend for a recruiting platform.
+            </p>
+            <p>
+              I’ve also worked on a lot of freelance backend projects. My favorite part
+              is designing APIs and figuring out what should happen when a request fails.
+            </p>
+            <span className={handwriting.className} aria-hidden="true">Abhay</span>
           </div>
-        </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(33.75rem,100%),1fr))", gap: "3.5rem", alignItems: "start" }}>
-          <Win title="cat about.md" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} className="lift" style={tilt(-0.6)} bodyStyle={{ padding: "3rem 3.125rem 3.125rem" }}>
-            <p style={{ margin: "0 0 1.375rem", fontSize: "clamp(1.75rem,2.4vw,2.25rem)", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.03em" }}>
-              Agents that act,{" "}
-              <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.75rem", padding: "0 .14em", display: "inline-block", transform: "rotate(1.5deg)" }}>and can be trusted.</span>
-            </p>
-            <p style={{ margin: "0 0 1rem", fontSize: "1.1875rem", lineHeight: 1.6 }}>
-              I&apos;m Abhay Agarwal — a software engineer who builds agents that do real work: voice agents that run a PC and a phone, coding agents that edit in a hidden copy, browser agents that test live apps.
-            </p>
-            <p style={{ margin: "0 0 1.875rem", fontSize: "1.1875rem", lineHeight: 1.6 }}>
-              What I care about is the part demos skip: exactly-once actions, failover between models, retrieval that checks itself, safety rules in plain code, and evals for every change. Most of it was built at hackathons, the rest on my own.
-            </p>
-            <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.875rem" }}>
-              {principles.map((p, i) => (
-                <li key={i} style={{ display: "flex", alignItems: "center", gap: "0.875rem", fontSize: "1.125rem", fontWeight: 500 }}>
-                  <span style={num(p.bg, 40)}>{i + 1}</span>
-                  {p.t}
-                </li>
-              ))}
-            </ol>
-            <p className="mono" style={{ margin: "1.875rem 0 0", fontSize: "0.8125rem" }}>
-              <b style={{ color: "#2F47D9" }}>$</b> education → MNNIT Allahabad
-            </p>
-          </Win>
-          <Win title="tree ~/stack" bar="#7CE0B3" dots={["#FF7AB6", "#FFD23F", "#fff"]} className="lift" style={tilt(0.8)} bodyStyle={{ padding: "2.75rem 2.875rem 2.875rem" }}>
-            <div className="mono" style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "0.75rem" }}>
-              <span style={{ background: "#FFD23F", padding: "0.125rem 0.5rem", borderRadius: "0.25rem" }}>~/stack</span>
-            </div>
-            {tree.map((d) => (
-              <div key={d.dir} style={{ display: "flex", alignItems: "center", gap: "0.875rem", flexWrap: "wrap", padding: "0.75rem 0" }}>
-                <span className="mono" style={{ fontSize: "0.9375rem", fontWeight: 700, width: "12ch", flex: "none" }}>
-                  {d.last ? "└──" : "├──"} {d.dir}
-                </span>
-                {d.items.map((s) => (
-                  <span key={s.name} style={stkStyle(s, false)}>
-                    {s.name}
-                  </span>
-                ))}
-              </div>
-            ))}
-            <div className="mono" style={{ marginTop: "0.875rem", fontSize: "0.8125rem" }}>
-              5 directories, 13 tools · last modified Dec 2026
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem", marginTop: "1.875rem" }}>
-              <div style={{ background: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "1rem", boxShadow: "0.25rem 0.25rem 0 #121212", padding: "1.125rem 1.25rem", transform: "rotate(-1deg)" }}>
-                <span className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>
-                  LOCATION
-                </span>
-                <b style={{ display: "block", fontSize: "1.5rem", marginTop: "0.25rem", letterSpacing: "-.02em" }}>{profile.location}</b>
-                <span style={{ fontSize: "0.9375rem" }}>IST · UTC+5:30</span>
-              </div>
-              <div style={{ background: "#2F47D9", color: "#fff", border: "0.1875rem solid #121212", borderRadius: "1rem", boxShadow: "0.25rem 0.25rem 0 #121212", padding: "1.125rem 1.25rem", transform: "rotate(1deg)" }}>
-                <span className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>
-                  STATUS
-                </span>
-                <b style={{ display: "block", fontSize: "1.5rem", marginTop: "0.25rem", letterSpacing: "-.02em" }}>Available</b>
-                <span style={{ fontSize: "0.9375rem" }}>Internships and full-time roles</span>
-              </div>
-            </div>
-          </Win>
-        </div>
-      </section>
-
-      <section aria-labelledby="m-about-h" className="m mx-auto w-full max-w-[45rem] lg:hidden" style={{ padding: "6rem 1rem 0" }}>
-        <SecHead tag="// 02 — about + stack" id="m-about-h" us="#7CE0B3">
-          ~/about
-        </SecHead>
-        <Win title="cat about.md" bar="#2F47D9" barText="#fff" dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]} bodyStyle={{ padding: "1.625rem 1.125rem 1.625rem" }}>
-          <p style={{ margin: "0 0 1rem", fontSize: "1.6875rem", lineHeight: 1.15, fontWeight: 700, letterSpacing: "-.03em" }}>
-            Agents that act,{" "}
-            <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.625rem", padding: "0 0.375rem", display: "inline-block", transform: "rotate(1.5deg)" }}>and can be trusted.</span>
-          </p>
-          <p style={{ margin: "0 0 1.25rem", fontSize: "1rem", lineHeight: 1.55 }}>
-            A software engineer who builds agents that do real work — voice, coding, browser and RAG — and makes them safe to trust: exactly-once actions, model failover, evals for every change.
-          </p>
-          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.75rem" }}>
-            {principles.map((p, i) => (
-              <li key={i} style={{ display: "flex", alignItems: "center", gap: "0.75rem", fontSize: "1rem", fontWeight: 500 }}>
-                <span style={num(p.bg, 34)}>{i + 1}</span>
-                {p.m}
-              </li>
-            ))}
-          </ol>
-        </Win>
-        <Win title="tree ~/stack" bar="#7CE0B3" dots={["#FF7AB6", "#FFD23F", "#fff"]} style={{ marginTop: "1.75rem", transform: "rotate(.6deg)" }} bodyStyle={{ padding: "1.375rem 1rem 1.375rem" }}>
-          <div className="mono" style={{ fontWeight: 700, fontSize: "0.8125rem", marginBottom: "0.375rem" }}>
-            <span style={{ background: "#FFD23F", padding: "0.0625rem 0.375rem", borderRadius: "0.25rem" }}>~/stack</span>
-          </div>
-          {tree.map((d) => (
-            <div key={d.dir} style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap", padding: "0.5rem 0" }}>
-              <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 700, width: "10ch", flex: "none" }}>
-                {d.last ? "└─" : "├─"} {d.dir}
-              </span>
-              {d.items.map((s) => (
-                <span key={s.name} style={stkStyle(s, true)}>
-                  {s.name}
-                </span>
-              ))}
-            </div>
-          ))}
-          <div className="mono" style={{ marginTop: "0.5rem", fontSize: "0.6875rem" }}>
-            5 directories, 13 tools
-          </div>
-        </Win>
-      </section>
-    </div>
+        </article>
+      </Reveal>
+    </section>
   );
 }

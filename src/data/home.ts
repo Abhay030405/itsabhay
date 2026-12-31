@@ -54,26 +54,6 @@ export const flags: { id: Filter; label: string; mLabel: string; bg: string; fg:
   { id: "mobile", label: "--type=mobile", mLabel: "--mobile", bg: "#2F47D9", fg: "#fff", rot: 1 },
 ];
 
-/* ───────────────────────── about / stack tree ───────────────────────── */
-
-const fills = ["#FFD23F", "#FF7AB6", "#fff", "#2F47D9", "#7CE0B3"];
-const rots = [-3, 2, -1, 3, -2, 1];
-export type TreeItem = { name: string; bg: string; fg: string; rot: number };
-let k = 0;
-const stk = (name: string): TreeItem => {
-  const bg = fills[k % fills.length];
-  const rot = rots[k % 6];
-  k++;
-  return { name, bg, fg: bg === "#2F47D9" ? "#fff" : "#121212", rot };
-};
-export const tree: { last: boolean; dir: string; items: TreeItem[] }[] = [
-  { last: false, dir: "lang/", items: ["Python", "TypeScript", "Kotlin"].map(stk) },
-  { last: false, dir: "agents/", items: ["LangGraph", "MCP", "LiveKit", "Playwright"].map(stk) },
-  { last: false, dir: "models/", items: ["Claude", "Gemini", "Ragas"].map(stk) },
-  { last: false, dir: "data/", items: ["PostgreSQL", "Qdrant", "Neo4j", "Redis"].map(stk) },
-  { last: true, dir: "ship/", items: ["FastAPI", "Next.js", "Docker"].map(stk) },
-];
-
 /* ───────────────────────── github ───────────────────────── */
 
 export const repos = [

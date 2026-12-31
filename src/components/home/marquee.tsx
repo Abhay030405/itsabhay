@@ -7,7 +7,7 @@ const Spark = ({ size, fill }: { size: number; fill: string }) => (
   </svg>
 );
 
-/** The tilted yellow stack ticker between the intro and ~/work. */
+/** The tilted yellow stack ticker between the intro and About. */
 export function Marquee() {
   return (
     <>

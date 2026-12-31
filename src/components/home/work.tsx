@@ -73,7 +73,7 @@ export function Work() {
         <Reveal>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "2rem", flexWrap: "wrap", marginBottom: "4.5rem" }}>
             <div>
-              <SecHead tag="// 01 — selected work" id="work-h">
+              <SecHead tag="// 02 — selected work" id="work-h">
                 ~/work
               </SecHead>
             </div>
@@ -190,7 +190,7 @@ export function Work() {
 
       {/* ───────── mobile ───────── */}
       <section aria-labelledby="m-work-h" className="m mx-auto w-full max-w-[45rem] lg:hidden" style={{ padding: "6rem 1rem 0" }}>
-        <SecHead tag="// 01 — selected work" id="m-work-h">
+        <SecHead tag="// 02 — selected work" id="m-work-h">
           ~/work
         </SecHead>
         <Win title="finder — projects/" bar="#7CE0B3" dots={["#FF7AB6", "#FFD23F", "#fff"]} barRight={<span>{vis.length} items</span>}>

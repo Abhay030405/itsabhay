@@ -10,7 +10,7 @@ Personal developer portfolio in a "Sticker Terminal" style: a light paper backgr
 
 | Route | What's on it |
 | --- | --- |
-| `/` | Home: clickable terminal hero, shuffle-able stickers, project explorer, about and stack, pinned GitHub repos, contact |
+| `/` | Home: terminal hero, skills ticker, About, project explorer, pinned GitHub repos, achievements, contact |
 | `/work/[slug]` | One case study per project (`orbi`, `moon`, `talnex`, `vaani`, `talkative`, `autonomail`, `wayfarer`, `leyline`, `deskaway`): problem, my role, results, architecture, decisions |
 
 ## Tech stack
@@ -48,7 +48,7 @@ Most content lives in typed data files under `src/data/`:
 | File | Content |
 | --- | --- |
 | `profile.ts` | Name, handle, email, social links, navigation |
-| `home.ts` | Home page sections: terminal, stickers, projects, about, pinned repos |
+| `home.ts` | Home page data for the skills ticker, projects and pinned repos |
 | `projects.ts` | Case studies for `/work/[slug]` |
 | `screens.ts` | Sample run logs and stats shown in the project previews |
 

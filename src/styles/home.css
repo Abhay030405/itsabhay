@@ -382,3 +382,119 @@
     padding-inline: 0.5em;
   }
 }
+
+.about-intro {
+  max-width: 80rem;
+  padding-top: clamp(5rem, 9vw, 8rem);
+}
+
+.about-postcard {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  background: #fffaf0;
+  padding: clamp(0.625rem, 1.5vw, 1.25rem);
+  border: 0.1875rem solid #121212;
+  box-shadow: 0.4375rem 0.4375rem #121212;
+  border-radius: 0.5rem;
+  rotate: -1deg;
+}
+.postcard-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #8eddd7;
+  border: 0.15625rem solid #121212;
+  container-type: inline-size;
+}
+.postcard-art div {
+  margin-top: auto;
+  padding-top: 5%;
+  font-size: 8cqw;
+  rotate: -6deg;
+}
+.postcard-art b {
+  font-size: 27cqw;
+  letter-spacing: -0.08em;
+  color: #fff6ce;
+  -webkit-text-stroke: 0.02em #121212;
+  text-shadow: 0.033em 0.04em #121212;
+  line-height: 1;
+  rotate: -6deg;
+  padding-right: 0.08em;
+  margin-bottom: auto;
+}
+.postcard-art svg {
+  width: 100%;
+  margin-top: 4%;
+}
+.postcard-note {
+  position: relative;
+  align-self: center;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 3.5vw, 3rem);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.postcard-note h2 {
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.postcard-note p {
+  margin-top: 0.875em;
+}
+.postcard-note p:first-of-type,
+.postcard-note > span {
+  display: block;
+  color: #273cbd;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  margin-top: 0.4em;
+  line-height: 1;
+}
+.postcard-note > span {
+  width: fit-content;
+  rotate: -5deg;
+  font-size: 1.9em;
+  border-bottom: 0.0625em solid;
+}
+.postcard-stamp {
+  position: absolute;
+  right: 3%;
+  top: 3%;
+  width: min(26%, 8.5rem);
+  color: #393057;
+}
+@media (max-width: 56em) {
+  .about-postcard {
+    grid-template-columns: 1fr;
+    max-width: 35rem;
+    margin-inline: auto;
+    rotate: 0deg;
+  }
+  .postcard-art {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    grid-template-rows: 1fr 1.5fr;
+  }
+  .postcard-art div {
+    font-size: 5cqw;
+    margin: auto auto 0;
+  }
+  .postcard-art b {
+    font-size: 13cqw;
+    margin: 0 auto auto;
+  }
+  .postcard-art svg {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: end;
+  }
+  .postcard-note {
+    padding: 1.625rem 0.625rem 1rem;
+  }
+  .postcard-stamp {
+    right: 0;
+  }
+}

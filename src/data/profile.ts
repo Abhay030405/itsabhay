@@ -23,8 +23,8 @@ export const profile = {
 
 /** Primary navigation — identical on every page. */
 export const navLinks = [
-  { label: "Work", href: "/#work", n: "01" },
-  { label: "About", href: "/#about", n: "02" },
+  { label: "About", href: "/#about", n: "01" },
+  { label: "Work", href: "/#work", n: "02" },
   { label: "GitHub", href: "/#github", n: "03" },
 ] as const;
 
