@@ -62,3 +62,39 @@ export const repos = [
   { name: "Talnex-HACKIIITD", desc: "Browser agent that tests live links and issues proof cards", mDesc: "Browser agent that proves demos work", lang: "Python", lc: "#7CE0B3", stars: "1", bg: "#7CE0B3", t: -0.6, mt: -0.6 },
   { name: "Real-time-AI-video-call-agent", desc: "Vaani: a real-time AI video companion in English and Hinglish", mDesc: "Vaani: real-time AI video companion", lang: "Python", lc: "#7CE0B3", stars: "0", bg: "#FF7AB6", t: 1.2, mt: 1 },
 ].map((r) => ({ ...r, href: "https://github.com/Abhay030405/" + r.name }));
+
+/* ───────────────────────── achievements ───────────────────────── */
+
+/** Hackathon results from the résumé in public/resume.pdf. */
+export const achievements = [
+  {
+    title: "Second Runner-up",
+    event: "Forge-a-thon",
+    detail: "Techfest IIT Bombay 2026, for an auditor that checks claims against policy rules.",
+  },
+  {
+    title: "Top 4 Finalist",
+    event: "HackIIITD",
+    detail: "IIIT Delhi, among 7,000+ participants, for TalNex, an AI validator for résumé projects.",
+  },
+  {
+    title: "First Runner-up",
+    event: "HACKATRON",
+    detail: "IIITM Gwalior, for a cloud-based platform that makes it easy to deploy applications.",
+  },
+  {
+    title: "Winner",
+    event: "Softablitz",
+    detail: "Application Club, MNNIT, for Orbi, a hands-free voice agent that controls Windows PCs.",
+  },
+  {
+    title: "Winner",
+    event: "Codesangam 2026",
+    detail: "CC Club, MNNIT, for a leaf image restoration model that recovers disease details.",
+  },
+  {
+    title: "Winner",
+    event: "Codesangam 2025",
+    detail: "CC Club, MNNIT, for a machine learning model that detects potholes on roads.",
+  },
+] as const;

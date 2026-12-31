@@ -3,20 +3,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { achievements } from "@/data/home";
 import { SecHead, StarIcon } from "./ui";
-
-const samples = [
-  ["1st place", "Campus Hackathon", "Built a study planner with two teammates in a single weekend."],
-  ["100 stars", "Open source", "Reached the first hundred stars on a small command-line tool."],
-  ["Top 10", "Design Sprint", "Prototyped a campus map with step-free directions."],
-  ["1,000 users", "Product launch", "Helped a thousand students share their lecture notes."],
-  ["First talk", "Developer meetup", "Gave a live demo on building a search engine from scratch."],
-  ["50 merges", "Contributions", "Landed fifty pull requests across community projects."],
-  ["Best demo", "AI Build Night", "Turned meeting transcripts into a searchable project timeline."],
-  ["30 days", "Creative coding", "Published a new interactive sketch every day for a month."],
-  ["12 teams", "Mentorship", "Coached first-time hackers through their first project demos."],
-  ["10K installs", "Developer tools", "Passed ten thousand installs on a code editor extension."],
-];
 
 const colors = ["#ffd23f", "#7ce0b3", "#ffa4cf", "#b9c5ff", "#ffac78"];
 
@@ -77,17 +65,17 @@ export function Achievements() {
           ~/achievements
         </SecHead>
       </header>
-      <div ref={runway} className="achievement-scroll" style={{ ["--steps" as string]: samples.length - 1 }}>
+      <div ref={runway} className="achievement-scroll" style={{ ["--steps" as string]: achievements.length - 1 }}>
         <ol>
-          {samples.map(([title, category, detail], i) => (
-            <li key={title} style={{ background: colors[i % colors.length] }}>
+          {achievements.map(({ title, event, detail }, i) => (
+            <li key={event} style={{ background: colors[i % colors.length] }}>
               <div className="mono flex items-center justify-between font-bold">
-                <span>sample_{String(i + 1).padStart(2, "0")} / {samples.length}</span>
+                <span>{String(i + 1).padStart(2, "0")} / {String(achievements.length).padStart(2, "0")}</span>
                 <StarIcon size={32} />
               </div>
               <div>
                 <h3>{title}</h3>
-                <strong className="tag">{category}</strong>
+                <strong className="tag">{event}</strong>
               </div>
               <p>{detail}</p>
             </li>
