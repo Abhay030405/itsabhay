@@ -421,16 +421,18 @@
 .envelope-layer {
   position: absolute;
   visibility: hidden;
-  width: min(88%, 35rem, 64svh);
+  width: min(95%, 45rem, 82svh);
   aspect-ratio: 12 / 7;
   inset: 0;
   margin: auto;
   pointer-events: none;
 }
 .envelope-back {
-  background: #c98630;
-  border: 0.125rem solid #392616;
-  box-shadow: 0 1rem 1.75rem #64400d26;
+  filter: drop-shadow(0.4rem 0.5rem #121212) drop-shadow(0 1rem 1rem #64400d26);
+}
+.envelope-layer svg {
+  width: 100%;
+  overflow: visible;
 }
 .envelope-front {
   z-index: 2;
@@ -438,7 +440,7 @@
 .envelope-flap {
   z-index: 3;
   transform-origin: center top;
-  filter: drop-shadow(0 0.25rem 0.125rem #78450330);
+  filter: drop-shadow(0 0.3125rem #63370040);
 }
 .envelope-badge {
   z-index: 4;
