@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { profile } from "@/data/profile";
-import { projects, type Project } from "@/data/projects";
+import { type Project } from "@/data/projects";
 import { Reveal } from "@/components/reveal";
+import { Chrome } from "./chrome";
 import { FitStage } from "./fit-stage";
 import { HeroVisual } from "./hero-visuals";
 import { highlight } from "./highlight";
@@ -48,58 +49,6 @@ function SecHead({ tag, id, children, us, aside, mb = "mb-12 md:mb-16" }: { tag:
         {aside}
       </div>
     </Reveal>
-  );
-}
-
-const fileIcon = (
-  <svg aria-hidden="true" width="1.0625rem" height="1.0625rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-    <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
-    <path d="M14 3v5h5" />
-  </svg>
-);
-
-const tabRot = [1, -1, 0.8, -0.6, 1.2, -0.8, 0.6, -1.2, 0.9];
-
-/* ───────────────────────── crumb + file-tab switcher ───────────────────────── */
-function Switcher({ p }: { p: Project }) {
-  return (
-    <section id="case" aria-label="Choose a project" className="sec pt-10 md:pt-16" style={{ scrollMarginTop: "5.625rem" }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1.25rem", flexWrap: "wrap" }}>
-        <Link
-          className="btn mono"
-          href="/#work"
-          style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.625rem", minHeight: "3rem", padding: "0 1.125rem", background: "#fff", border: `0.1875rem solid ${INK}`, borderRadius: "62.4375rem", fontSize: "0.9375rem", fontWeight: 700, boxShadow: `0.25rem 0.25rem 0 ${INK}` }}
-        >
-          <svg aria-hidden="true" width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 12H5M11 6l-6 6 6 6" />
-          </svg>
-          cd ..
-        </Link>
-        <span className="mono" style={{ fontSize: "0.875rem", color: "#4A4A4A", overflowWrap: "anywhere" }}>
-          ~/abhay/projects/<b style={{ color: INK, background: "#FFD23F", padding: "0.0625rem 0.375rem", borderRadius: "0.25rem" }}>{p.file}</b> · {p.size} · case study {p.num} of {String(projects.length).padStart(2, "0")}
-        </span>
-      </div>
-
-      <nav aria-label="Projects" className="ftabs">
-        {projects.map((t, i) => {
-          const on = t.id === p.id;
-          const style: Vars = on
-            ? { background: t.accent, color: t.fg, "--y": "-0.5rem", "--r": "-1.5deg", boxShadow: `0.25rem -0.125rem 0 ${INK}` }
-            : { background: "#fff", color: INK, "--r": `${tabRot[i]}deg` };
-          return (
-            <Link key={t.id} href={`/work/${t.id}`} scroll={false} className="ftab" aria-current={on ? "page" : undefined} style={style}>
-              {fileIcon}
-              {t.file}
-              <span style={{ width: "0.625rem", height: "0.625rem", borderRadius: "50%", border: "0.125rem solid currentColor", background: on ? "currentColor" : undefined }} />
-            </Link>
-          );
-        })}
-      </nav>
-      <div style={{ height: "0.1875rem", background: INK, borderRadius: "0.125rem" }} />
-      <p className="mono" style={{ margin: "1rem 0 0 0.75rem", fontSize: "0.8125rem", color: "#4A4A4A" }}>
-        {projects.length} files open · click a tab, or use prev / next at the bottom of the page
-      </p>
-    </section>
   );
 }
 
@@ -579,19 +528,20 @@ function PrevNext({ prev, next }: { prev: Project; next: Project }) {
 export function CaseStudy({ p, prev, next }: { p: Project; prev: Project; next: Project }) {
   return (
     <div className="work" style={{ color: INK, overflowX: "clip" }}>
-      <Switcher p={p} />
-      <div id="case-body" role="region" aria-label={`${p.name} case study`}>
-        <div key={p.id} className="swap">
-          <Hero p={p} />
-          <Problem p={p} />
-          <Results p={p} />
-          <Architecture p={p} />
-          <Decisions p={p} />
-          <CodeAndLessons p={p} />
-          <Timeline p={p} />
+      <Chrome p={p} prev={prev} next={next}>
+        <div id="case-body" role="region" aria-label={`${p.name} case study`}>
+          <div key={p.id} className="swap">
+            <Hero p={p} />
+            <Problem p={p} />
+            <Results p={p} />
+            <Architecture p={p} />
+            <Decisions p={p} />
+            <CodeAndLessons p={p} />
+            <Timeline p={p} />
+          </div>
         </div>
-      </div>
-      <PrevNext prev={prev} next={next} />
+        <PrevNext prev={prev} next={next} />
+      </Chrome>
     </div>
   );
 }
