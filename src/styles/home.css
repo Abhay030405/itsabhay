@@ -176,7 +176,21 @@
   background: #7ce0b3;
 }
 .hero-prompt {
+  display: flex;
+  gap: 0.625em;
   font-size: clamp(0.875rem, 1.5vw, 1.0625rem);
+}
+.hero-typing {
+  display: grid;
+}
+.hero-typing > span {
+  grid-area: 1 / 1;
+}
+@media (max-width: 48em) {
+  .hero-prompt {
+    display: block;
+    width: 81%;
+  }
 }
 #hero-name {
   width: 58%;

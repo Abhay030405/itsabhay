@@ -1,6 +1,7 @@
 import { Win } from "@/components/win";
 import { profile } from "@/data/profile";
 import { AsciiName } from "./ascii-word";
+import { SkillPrompt } from "./skill-prompt";
 import { ComputerSticker } from "./computer-sticker";
 
 const starPoints = Array.from({ length: 28 }, (_, i) => {
@@ -40,9 +41,7 @@ export function Hero() {
           dots={["#FF7AB6", "#FFD23F", "#7CE0B3"]}
           bodyClassName="hero-body"
         >
-          <div className="hero-prompt mono" aria-hidden="true">
-            <b className="text-cobalt">abhay@os</b> ~ % whoami <span className="caret" />
-          </div>
+          <SkillPrompt />
           <h1 id="hero-name">
             <span className="sr">{profile.name}</span>
             <AsciiName />
