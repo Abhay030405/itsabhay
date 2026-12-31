@@ -8,7 +8,7 @@ function format(now: number) {
   return `${pad(ist.getUTCHours())}:${pad(ist.getUTCMinutes())} IST`;
 }
 
-/** Live Bengaluru time, "HH:MM IST". Renders "--:-- IST" on the server to avoid hydration mismatch. */
+/** Live Indian Standard Time, "HH:MM IST". Renders "--:-- IST" on the server to avoid hydration mismatch. */
 export function useIstClock() {
   const [label, setLabel] = useState("--:-- IST");
   useEffect(() => {

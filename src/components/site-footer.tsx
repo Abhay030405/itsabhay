@@ -13,7 +13,7 @@ export function SiteFooter() {
           {profile.handle}
         </Link>
         <span className="mono" style={{ fontSize: "0.8125rem" }}>
-          v6.0 · © 2026 {profile.name} · built in {profile.city}, IST
+          v6.0 · © 2026 {profile.name} · {profile.location}
         </span>
         <nav aria-label="Footer" style={{ marginLeft: "auto", display: "flex", gap: "0.25rem", flexWrap: "wrap" }}>
           {navLinks.map((l) => (

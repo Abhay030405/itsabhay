@@ -14,11 +14,11 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: { default: `${profile.name} — ${profile.role}`, template: `%s — ${profile.name}` },
-  description: `${profile.name} is an ${profile.role} in ${profile.city}. ${profile.oneLiner}`,
+  description: `${profile.name} is a ${profile.role} based in India. ${profile.statusLong}, including remote work.`,
   applicationName: "abhay.si",
   authors: [{ name: profile.name, url: profile.url }],
   creator: profile.name,
-  keywords: [profile.name, profile.firstName, `${profile.firstName} portfolio`, `${profile.name} portfolio`, `${profile.name} AI engineer`, `${profile.name} developer`, "abhay.si", "AI engineer", "AI agents", "LLM", "RAG", profile.city],
+  keywords: [profile.name, profile.firstName, `${profile.firstName} portfolio`, `${profile.name} portfolio`, `${profile.name} ${profile.role}`, `${profile.name} developer`, "abhay.si", profile.role, "AI agents", "LLM", "RAG", "India", "Remote"],
   openGraph: { type: "website", siteName: "abhay.si", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },

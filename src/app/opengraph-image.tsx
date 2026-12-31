@@ -38,7 +38,7 @@ export default function Image() {
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 34, fontSize: 32 }}>
               <div style={{ background: "#2F47D9", color: "#fff", border: "4px solid #121212", borderRadius: 999, padding: "6px 22px", fontWeight: 700 }}>abhay.si</div>
-              <div>{`${profile.city} · India`}</div>
+              <div>{profile.location}</div>
             </div>
           </div>
         </div>

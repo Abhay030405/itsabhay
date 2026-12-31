@@ -1,3 +1,4 @@
+import { profile } from "@/data/profile";
 import type { CSSProperties } from "react";
 import { Win } from "@/components/win";
 import { Reveal } from "@/components/reveal";
@@ -43,7 +44,7 @@ export function About() {
               <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.75rem", padding: "0 .14em", display: "inline-block", transform: "rotate(1.5deg)" }}>and can be trusted.</span>
             </p>
             <p style={{ margin: "0 0 1rem", fontSize: "1.1875rem", lineHeight: 1.6 }}>
-              I&apos;m Abhay Agarwal — an AI engineer who builds agents that do real work: voice agents that run a PC and a phone, coding agents that edit in a hidden copy, browser agents that test live apps.
+              I&apos;m Abhay Agarwal — a software engineer who builds agents that do real work: voice agents that run a PC and a phone, coding agents that edit in a hidden copy, browser agents that test live apps.
             </p>
             <p style={{ margin: "0 0 1.875rem", fontSize: "1.1875rem", lineHeight: 1.6 }}>
               What I care about is the part demos skip: exactly-once actions, failover between models, retrieval that checks itself, safety rules in plain code, and evals for every change. Most of it was built at hackathons, the rest on my own.
@@ -82,9 +83,9 @@ export function About() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem", marginTop: "1.875rem" }}>
               <div style={{ background: "#FFD23F", border: "0.1875rem solid #121212", borderRadius: "1rem", boxShadow: "0.25rem 0.25rem 0 #121212", padding: "1.125rem 1.25rem", transform: "rotate(-1deg)" }}>
                 <span className="mono" style={{ fontSize: "0.6875rem", fontWeight: 700 }}>
-                  BASED IN
+                  LOCATION
                 </span>
-                <b style={{ display: "block", fontSize: "1.5rem", marginTop: "0.25rem", letterSpacing: "-.02em" }}>Bengaluru, India</b>
+                <b style={{ display: "block", fontSize: "1.5rem", marginTop: "0.25rem", letterSpacing: "-.02em" }}>{profile.location}</b>
                 <span style={{ fontSize: "0.9375rem" }}>IST · UTC+5:30</span>
               </div>
               <div style={{ background: "#2F47D9", color: "#fff", border: "0.1875rem solid #121212", borderRadius: "1rem", boxShadow: "0.25rem 0.25rem 0 #121212", padding: "1.125rem 1.25rem", transform: "rotate(1deg)" }}>
@@ -92,7 +93,7 @@ export function About() {
                   STATUS
                 </span>
                 <b style={{ display: "block", fontSize: "1.5rem", marginTop: "0.25rem", letterSpacing: "-.02em" }}>Available</b>
-                <span style={{ fontSize: "0.9375rem" }}>Full-time roles from Jan 2027</span>
+                <span style={{ fontSize: "0.9375rem" }}>Internships and full-time roles</span>
               </div>
             </div>
           </Win>
@@ -109,7 +110,7 @@ export function About() {
             <span style={{ background: "#7CE0B3", border: "0.1875rem solid #121212", borderRadius: "0.625rem", padding: "0 0.375rem", display: "inline-block", transform: "rotate(1.5deg)" }}>and can be trusted.</span>
           </p>
           <p style={{ margin: "0 0 1.25rem", fontSize: "1rem", lineHeight: 1.55 }}>
-            An AI engineer who builds agents that do real work — voice, coding, browser and RAG — and makes them safe to trust: exactly-once actions, model failover, evals for every change.
+            A software engineer who builds agents that do real work — voice, coding, browser and RAG — and makes them safe to trust: exactly-once actions, model failover, evals for every change.
           </p>
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.75rem" }}>
             {principles.map((p, i) => (

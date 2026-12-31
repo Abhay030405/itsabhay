@@ -25,7 +25,7 @@ const jsonLd = {
       url: profile.url,
       jobTitle: profile.role,
       description: profile.oneLiner,
-      address: { "@type": "PostalAddress", addressLocality: profile.city, addressCountry: "IN" },
+      address: { "@type": "PostalAddress", addressCountry: "IN" },
       sameAs: profile.sameAs,
     },
     {

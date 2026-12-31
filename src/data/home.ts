@@ -3,78 +3,7 @@
  * Everything here is deterministic so server and client render identically.
  */
 import type { CSSProperties } from "react";
-import type { ProjectSlug } from "@/data/profile";
-
-/* ───────────────────────── seeded helpers ───────────────────────── */
-
-/** mulberry32 — the design's seeded RNG. */
-export function rng(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Star-burst polygon points. */
-export function burst(cx: number, cy: number, ro: number, ri: number, n: number) {
-  const pts: string[] = [];
-  for (let i = 0; i < n * 2; i++) {
-    const r = i % 2 ? ri : ro;
-    const a = (Math.PI * i) / n - Math.PI / 2;
-    pts.push((cx + r * Math.cos(a)).toFixed(1) + "," + (cy + r * Math.sin(a)).toFixed(1));
-  }
-  return pts.join(" ");
-}
-export const burstPts = burst(82, 82, 80, 62, 14);
-export const burstShadow = burst(88, 88, 80, 62, 14);
-
-export const INITIAL_SEED = 7;
-export const seedLabel = (seed: number) => ("0000" + (seed % 10000)).slice(-4);
-
-/** Desktop sticker positions (percent left, px top/bottom) for a seed. */
-export function desktopStickers(seed: number): CSSProperties[] {
-  const r = rng(seed * 9973 + 11);
-  const base: { l: number; t?: number; b?: number; side?: 1 }[] = [
-    { l: 3, t: 30 },
-    { l: 30, t: 56 },
-    { l: 0, t: 420, side: 1 },
-    { l: 52, b: 30 },
-    { l: 72, t: 6 },
-    { l: 8, b: 56 },
-    { l: 80, b: 44 },
-  ];
-  return base.map((b) => {
-    let l = b.l + (r() * 6 - 3);
-    if (b.side) l = Math.max(-1, Math.min(1.5, l));
-    l = Math.max(-1, Math.min(84, l));
-    const off = Math.round(r() * 50 - 25);
-    const rot = Math.round(r() * 30 - 15);
-    const s: CSSProperties = { left: l.toFixed(1) + "%", transform: `rotate(${rot}deg)` };
-    if (b.b !== undefined) s.bottom = (Math.max(0, b.b + off)) / 16 + "rem";
-    else s.top = (Math.max(0, (b.t ?? 0) + off)) / 16 + "rem";
-    return s;
-  });
-}
-
-/** Mobile sticker positions (px) for a seed. */
-export function mobileStickers(seed: number): CSSProperties[] {
-  const r = rng(seed * 7919 + 3);
-  const base = [
-    { l: 0, t: 8 },
-    { l: 160, t: 0 },
-    { l: 6, t: 150 },
-    { l: 250, t: 150 },
-    { l: 130, t: 110 },
-  ];
-  return base.map((b) => {
-    const l = Math.max(0, Math.min(240, b.l + Math.round(r() * 30 - 15)));
-    const t = Math.max(0, Math.min(170, b.t + Math.round(r() * 40 - 20)));
-    return { left: (l) / 16 + "rem", top: (t) / 16 + "rem", transform: `rotate(${Math.round(r() * 30 - 15)}deg)` };
-  });
-}
+import { profile, type ProjectSlug } from "@/data/profile";
 
 /* ───────────────────────── hero terminal ───────────────────────── */
 
@@ -100,10 +29,10 @@ export const termOut: Out = {
     ["out", "  clear      wipe the screen"],
   ],
   whoami: [
-    ["ok", "Abhay Agarwal — AI Engineer"],
-    ["out", "Bengaluru, India · IST (UTC+5:30)"],
+    ["ok", `${profile.name} — ${profile.role}`],
+    ["out", `${profile.location} · ${profile.timezone}`],
     ["out", "I build agents that act: voice, browser, coding, RAG."],
-    ["warn", "status: available for full-time roles from Jan 2027"],
+    ["warn", profile.statusLong],
   ],
   projects: [
     ["dim", "total 9 · ~/projects"],
@@ -132,61 +61,12 @@ export const termOut: Out = {
   ],
 };
 
-export const termOutMobile: Out = {
-  help: [
-    ["dim", "available commands:"],
-    ["out", "  whoami    who is behind this"],
-    ["out", "  projects  ls ~/projects"],
-    ["out", "  stack     tools I reach for"],
-    ["out", "  contact   ways to reach me"],
-    ["out", "  clear     wipe the screen"],
-  ],
-  whoami: [
-    ["ok", "Abhay Agarwal — AI Engineer"],
-    ["out", "Bengaluru · IST"],
-    ["out", "Agents that act, safely."],
-    ["warn", "open to work from Jan 2027"],
-  ],
-  projects: [
-    ["dim", "total 9 · ~/projects"],
-    ["out", "orbi.md        voice"],
-    ["out", "moon.md        agents"],
-    ["out", "talnex.md      agents"],
-    ["out", "vaani.md       voice"],
-    ["out", "talkative.md   ml"],
-    ["out", "autonomail.md  agents"],
-    ["out", "wayfarer.md    ml"],
-    ["out", "leyline.md     mobile"],
-    ["out", "deskaway.md    agents"],
-  ],
-  stack: [
-    ["ok", "~/stack"],
-    ["out", "├── lang   Python TS Kotlin"],
-    ["out", "├── agent  LangGraph MCP"],
-    ["out", "├── voice  LiveKit Gemini"],
-    ["out", "├── data   Qdrant Neo4j"],
-    ["out", "└── ship   FastAPI Docker"],
-  ],
-  contact: [
-    ["out", "mail     itsabhay@abhay.si"],
-    ["out", "github   github.com/Abhay030405"],
-    ["out", "linkedin in/abhay-agarwal-mnnit"],
-  ],
-};
-
 export const lineStyle: Record<LineKind, CSSProperties> = {
   out: { whiteSpace: "pre", color: "#121212" },
   dim: { whiteSpace: "pre", color: "#4A4A4A" },
   ok: { whiteSpace: "pre", width: "fit-content", background: "#7CE0B3", color: "#121212", padding: "0 0.5rem", borderRadius: "0.3125rem", fontWeight: 700 },
   warn: { whiteSpace: "pre", width: "fit-content", background: "#FFD23F", color: "#121212", padding: "0 0.5rem", borderRadius: "0.3125rem", fontWeight: 700 },
 };
-export const lineStyleMobile: Record<LineKind, CSSProperties> = {
-  out: { whiteSpace: "pre", overflow: "hidden", textOverflow: "ellipsis", color: "#121212" },
-  dim: { whiteSpace: "pre", color: "#4A4A4A" },
-  ok: { whiteSpace: "pre", width: "fit-content", maxWidth: "100%", overflow: "hidden", background: "#7CE0B3", padding: "0 0.375rem", borderRadius: "0.25rem", fontWeight: 700 },
-  warn: { whiteSpace: "pre", width: "fit-content", maxWidth: "100%", overflow: "hidden", background: "#FFD23F", padding: "0 0.375rem", borderRadius: "0.25rem", fontWeight: 700 },
-};
-
 export const chips: { cmd: Command; bg: string; fg: string; rot: number }[] = [
   { cmd: "help", bg: "#FFD23F", fg: "#121212", rot: -1.5 },
   { cmd: "whoami", bg: "#FF7AB6", fg: "#121212", rot: 1 },

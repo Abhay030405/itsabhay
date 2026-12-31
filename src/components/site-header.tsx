@@ -83,7 +83,7 @@ export function SiteHeader() {
             {profile.status}
           </span>
           <span className="mono hidden sm:inline" style={{ fontSize: "0.75rem", fontWeight: 700, border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.375rem 0.75rem", background: "#fff" }}>
-            {profile.cityCode}
+            {profile.location}
           </span>
           <span
             className="mono"

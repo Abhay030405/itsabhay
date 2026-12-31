@@ -8,12 +8,11 @@ export const profile = {
   url: "https://abhay.si",
   /** Real public profiles that belong to Abhay. Google uses these (JSON-LD sameAs) to tie the site to the person. */
   sameAs: ["https://github.com/Abhay030405", "https://www.linkedin.com/in/abhay-agarwal-mnnit"],
-  role: "AI Engineer",
-  city: "Bengaluru",
-  cityCode: "BLR",
+  role: "Software Engineer",
+  location: "India · Remote",
   timezone: "IST (UTC+5:30)",
-  status: "open to work · Jan 2027",
-  statusLong: "Available for full-time roles from Jan 2027",
+  status: "internships · full-time",
+  statusLong: "Open to internships and full-time roles",
   oneLiner: "I build AI agents that act in the real world — voice, browser, coding and RAG — and make them safe to trust.",
   email: "itsabhay@abhay.si",
   links: {
