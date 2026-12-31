@@ -37,8 +37,7 @@ export function Achievements() {
         cards.forEach((card, i) => {
           const offset = position.index - i;
           const phase = gsap.utils.clamp(0, 1, 0.5 + offset / 3.7);
-          const direction = i % 2 === 0 ? 1 : -1;
-          const angle = direction * (100 * ease(phase) - 50);
+          const angle = 100 * ease(phase) - 50;
           // Compensate for perspective so the horizontal spacing stays even.
           const depth = 1 - Math.cos(angle * Math.PI / 180);
           const shift = offset * (1 + depth / 4);
