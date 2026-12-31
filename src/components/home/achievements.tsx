@@ -73,7 +73,7 @@ export function Achievements() {
   return (
     <section id="achievements" aria-labelledby="achievements-h">
       <header className="text-center">
-        <SecHead tag="// 04 — milestones" id="achievements-h" us="#7ce0b3">
+        <SecHead tag="// 05 — milestones" id="achievements-h" us="#7ce0b3">
           ~/achievements
         </SecHead>
       </header>

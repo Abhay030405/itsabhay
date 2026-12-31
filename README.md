@@ -10,7 +10,7 @@ Personal developer portfolio in a "Sticker Terminal" style: a light paper backgr
 
 | Route | What's on it |
 | --- | --- |
-| `/` | Home: terminal hero, skills ticker, About, project explorer, pinned GitHub repos, achievements, contact |
+| `/` | Home: terminal hero, skills ticker, About, experience, project explorer, pinned GitHub repos, achievements, contact |
 | `/work/[slug]` | One case study per project (`orbi`, `moon`, `talnex`, `vaani`, `talkative`, `autonomail`, `wayfarer`, `leyline`, `deskaway`): problem, my role, results, architecture, decisions |
 
 ## Tech stack

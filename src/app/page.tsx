@@ -1,6 +1,7 @@
 import { Hero } from "@/components/home/hero";
 import { Marquee } from "@/components/home/marquee";
 import { Work } from "@/components/home/work";
+import { Experience } from "@/components/home/experience";
 import { About } from "@/components/home/about";
 import { GitHub } from "@/components/home/github";
 import { Achievements } from "@/components/home/achievements";
@@ -58,6 +59,7 @@ export default function Home() {
       <Hero />
       <Marquee />
       <About />
+      <Experience />
       <Work />
       <GitHub />
       <Achievements />

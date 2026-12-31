@@ -1,5 +1,5 @@
 ﻿import { Caveat } from "next/font/google";
-import { Reveal } from "@/components/reveal";
+import { Letter } from "./letter";
 
 const handwriting = Caveat({ subsets: ["latin"], weight: "700" });
 
@@ -43,8 +43,8 @@ function JhansiPostcard() {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-h" className="sec about-intro">
-      <Reveal>
+    <section aria-labelledby="about-h" className="sec about-intro">
+      <Letter>
         <article className="about-postcard">
           <JhansiPostcard />
           <div className="postcard-note">
@@ -74,7 +74,7 @@ export function About() {
             <span className={handwriting.className} aria-hidden="true">Abhay</span>
           </div>
         </article>
-      </Reveal>
+      </Letter>
     </section>
   );
 }
