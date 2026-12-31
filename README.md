@@ -4,7 +4,7 @@ Live at **[abhay.si](https://abhay.si)**.
 
 Personal developer portfolio in a "Sticker Terminal" style: a light paper background, chunky ink borders, hard shadows, sticker-like windows and a terminal you can actually type commands into.
 
-> **Status:** the projects, stack and contact details are real. There is no experience page or résumé download yet; both will return once the real details are ready.
+> **Status:** the projects, stack and contact details are real. The hero links to the current résumé in `public/resume.pdf`.
 
 ## Pages
 

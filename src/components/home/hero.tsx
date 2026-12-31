@@ -1,15 +1,9 @@
-"use client";
-
 import { Win } from "@/components/win";
 import { profile } from "@/data/profile";
-import { useCopy } from "@/hooks/use-copy";
 import { AsciiName } from "./ascii-word";
 import { ComputerSticker } from "./computer-sticker";
-import { CopyIcon } from "./ui";
 
 export function Hero() {
-  const { copied, copy } = useCopy();
-
   return (
     <section aria-labelledby="hero-name" className="sec hero-intro">
       <div className="stage enter enter-1">
@@ -33,12 +27,9 @@ export function Hero() {
             {profile.statusLong}
           </p>
           <div className="hero-actions">
-            <a className="chip" href="#work">View projects <span aria-hidden="true">↓</span></a>
-            <a className="chip" href={`mailto:${profile.email}`}>Email me</a>
-            <button className="chip" type="button" onClick={() => copy("hero")}>
-              <CopyIcon />
-              <span aria-live="polite">{copied === "hero" ? "Copied!" : "Copy email"}</span>
-            </button>
+            <a className="chip" href="#work"><span aria-hidden="true">$</span> View projects</a>
+            <a className="chip" href="/resume.pdf" target="_blank" rel="noopener"><span aria-hidden="true">$</span> View resume</a>
+            <a className="chip" href="#contact"><span aria-hidden="true">$</span> Contact me</a>
           </div>
           <p className="hero-summary">
             I build AI agents that control devices by voice, test websites, and write code for review.
