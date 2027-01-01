@@ -184,6 +184,25 @@ export const screens: Record<ProjectSlug, Screen> = {
       ["LANGUAGE", "Kotlin", "#fff"],
     ],
   },
+  bimaaudit: {
+    title: "bimaaudit · synthetic claim",
+    lines: [
+      ["cmd", "audit sample-settlement-pdf"],
+      ["out", "Hospital bill       ₹78,000"],
+      ["out", "Insurer paid        ₹37,350"],
+      ["dim", "Room deduction applies to surgery, excludes pharmacy"],
+      ["out", "After co-pay        ₹44,100"],
+      ["warn", "Shortfall           ₹6,750"],
+      ["ok", "Draft ready for review · nothing sent"],
+    ],
+    badge: "demo claim",
+    flow: ["Upload", "Bill", "Policy", "Audit", "Review"],
+    stats: [
+      ["PAID", "₹37,350", "#fff"],
+      ["PAYABLE", "₹44,100", "#7CE0B3"],
+      ["GAP", "₹6,750", "#FFD23F"],
+    ],
+  },
   deskaway: {
     title: "deskaway · run your desktop from your phone",
     lines: [

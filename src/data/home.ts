@@ -88,6 +88,13 @@ export const projects: HomeProject[] = [
     result: "Protocol defined. The relay, planner and clients are in development.",
     stack: ["Python", ".NET", "Kotlin", "JSON Schema"], bar: "#ffdc71",
   },
+  {
+    id: "bimaaudit", name: "BimaAudit", typeLabel: "Claim auditor", team: "Team of 3",
+    desc: "Checks a health insurance payout against the hospital bill and policy, line by line.",
+    build: "I built the claim upload flow and linked each chat to its TrueForge session.",
+    result: "Flagged a ₹6,750 shortfall in a synthetic claim.",
+    stack: ["Python", "React", "TrueForge", "MCP"], bar: "#85ebbf",
+  },
 ];
 
 /* ───────────────────────── github ───────────────────────── */

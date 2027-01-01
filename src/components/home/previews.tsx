@@ -135,6 +135,23 @@ function Scene({ id }: { id: ProjectSlug }) {
           <path d="M159 62q45-41 90 0m-73 17q27-25 56 0m-36 19q9-7 17 0" strokeWidth="8" />
         </>
       );
+    case "bimaaudit":
+      return (
+        <g transform="rotate(-6 200 160)">
+          <rect x="98" y="43" width="214" height="242" rx="14" fill={ink} />
+          <rect x="90" y="35" width="214" height="242" rx="14" fill={cream} />
+          <path d="M120 73h28m-14-14v28" stroke={blue} strokeWidth="10" />
+          <text x="169" y="81">CLAIM</text>
+          <path d="M118 110h156m-156 28h54m-54 26h40m-40 26h65" />
+          <rect x="115" y="211" width="126" height="42" rx="7" fill="#ffd23f" />
+          <text x="131" y="240">₹6,750</text>
+          <path d="m294 197 53 66" strokeWidth="23" />
+          <path d="m294 197 53 66" stroke={blue} strokeWidth="14" />
+          <circle cx="257" cy="157" r="61" fill={pink} />
+          <circle cx="257" cy="157" r="49" fill={cream} />
+          <path d="m232 156 17 17 33-36" stroke={blue} strokeWidth="10" />
+        </g>
+      );
     case "deskaway":
       return (
         <>

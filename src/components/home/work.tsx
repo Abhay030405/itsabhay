@@ -8,6 +8,9 @@ import { projects } from "@/data/home";
 import { ProjectArt } from "./previews";
 
 const last = projects.length - 1;
+// Leave extra room after the final selection so wheel momentum doesn't push it off screen.
+const leadIn = 0.25;
+const intervals = last + leadIn + 1.5;
 const number = (i: number) => String(i + 1).padStart(2, "0");
 
 export function Work() {
@@ -25,7 +28,6 @@ export function Work() {
     function followScroll() {
       if (!steps.current) return;
       const { start, distance } = steps.current;
-      // Switch at the midpoint so the reader always lands on a flat, legible card.
       const index = Math.round((window.scrollY - start) / distance);
       setActive(Math.max(0, Math.min(last, index)));
     }
@@ -36,9 +38,10 @@ export function Work() {
       const canPin = motion.matches && panel.offsetHeight + top <= window.innerHeight + 1;
       const changed = canPin !== host.classList.contains("project-pinned");
       host.classList.toggle("project-pinned", canPin);
+      const distance = (host.offsetHeight - panel.offsetHeight) / intervals;
       steps.current = canPin ? {
-        start: host.getBoundingClientRect().top + window.scrollY - top,
-        distance: (host.offsetHeight - panel.offsetHeight) / last,
+        start: host.getBoundingClientRect().top + window.scrollY - top + leadIn * distance,
+        distance,
       } : null;
       followScroll();
       if (changed) ScrollTrigger.refresh();
@@ -67,12 +70,15 @@ export function Work() {
       const lenis = Lenis.get(document.documentElement);
       if (lenis) lenis.scrollTo(target, { immediate: true });
       else window.scrollTo({ top: target, behavior: "instant" });
+    } else if (stage.current && stage.current.getBoundingClientRect().top < parseFloat(getComputedStyle(stage.current).top) - 1) {
+      // The project picker can sit below the fold on shorter screens.
+      track.current?.scrollIntoView({ block: "start", behavior: "instant" });
     }
     setActive(next);
   }
 
   return (
-    <section id="work" ref={track} aria-labelledby="work-h" style={{ ["--intervals" as string]: last }}>
+    <section id="work" ref={track} aria-labelledby="work-h" style={{ ["--intervals" as string]: intervals }}>
       <div className="project-stage" ref={stage}>
         <div
           className="project-inner"

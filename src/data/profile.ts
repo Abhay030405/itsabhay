@@ -29,5 +29,5 @@ export const navLinks = [
 ] as const;
 
 /** Case-study slugs — /work/[slug]. Keep in this order. */
-export const projectSlugs = ["orbi", "moon", "talnex", "vaani", "talkative", "autonomail", "wayfarer", "leyline", "deskaway"] as const;
+export const projectSlugs = ["orbi", "moon", "talnex", "vaani", "talkative", "autonomail", "wayfarer", "leyline", "deskaway", "bimaaudit"] as const;
 export type ProjectSlug = (typeof projectSlugs)[number];
