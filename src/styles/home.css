@@ -396,26 +396,25 @@
 }
 @media (max-width: 61.25em) {
   .hero-intro {
-    padding-block: 2rem 3rem;
+    padding-block: clamp(4.75rem, 20vw, 6rem) 6rem;
   }
   .hero-skills {
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    position: relative;
-    margin: -0.7em auto 0;
-    max-width: 34rem;
-    font-size: clamp(0.875rem, 4.2vw, 1.25rem);
-  }
-  .hero-skills li {
-    position: relative;
-    inset: auto;
-  }
-  .skill-mcp {
-    rotate: -6deg;
+    font-size: clamp(.875rem, 4vw, 1.125rem);
   }
   .skill-fastapi {
-    padding-inline: 0.5em;
+    left: 6%;
+    top: -1.9em;
+    padding-inline: .6em;
+  }
+  .skill-mcp {
+    right: -.2em;
+    top: -3.45em;
+    width: 4.25em;
+    rotate: -6deg;
+  }
+  .skill-python {
+    bottom: -3.75em;
+    right: 10%;
   }
 }
 

@@ -482,9 +482,6 @@ html {
   }
 }
 @media (max-width: 61.25em) {
-  .stage {
-    padding: 1.5rem 0 !important;
-  }
   .stk {
     display: none;
   }
