@@ -30,19 +30,27 @@ export function EnvelopeBack() {
 
 export function EnvelopeFlap() {
   return (
-    <div className="envelope-layer envelope-flap" aria-hidden="true">
-      <svg viewBox="0 0 480 280">
-        <path d={flap} fill="url(#mail-lining)" stroke="currentColor" strokeWidth="4" />
-        <g className="envelope-writing">
-          <path d={flap} fill="#ffe896" stroke="currentColor" strokeWidth="4" />
-          <path d="m28 15 194 135q18 13 36 0L452 15" stroke="#c38624" strokeDasharray="5 5" strokeWidth="1.5" fill="none" />
-          <g transform="rotate(-4 240 58)">
-            <text x="240" y="67" textAnchor="middle" className={handwriting.className} fontSize="39" fill="#172577">A little about me</text>
-            <path d="M170 79q72-9 140 2-69-3-89 5" stroke="#2f47d9" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-          </g>
-        </g>
-      </svg>
-    </div>
+    <>
+      <div className="envelope-layer envelope-lining" aria-hidden="true">
+        <div className="flap-face">
+          <svg viewBox="0 0 480 280">
+            <path d={flap} fill="url(#mail-lining)" stroke="currentColor" strokeWidth="4" />
+          </svg>
+        </div>
+      </div>
+      <div className="envelope-layer envelope-flap" aria-hidden="true">
+        <div className="flap-face">
+          <svg viewBox="0 0 480 280">
+            <path d={flap} fill="#ffe896" stroke="currentColor" strokeWidth="4" />
+            <path d="m28 15 194 135q18 13 36 0L452 15" stroke="#c38624" strokeDasharray="5 5" strokeWidth="1.5" fill="none" />
+            <g transform="rotate(-4 240 58)">
+              <text x="240" y="67" textAnchor="middle" className={handwriting.className} fontSize="39" fill="#172577">A little about me</text>
+              <path d="M170 79q72-9 140 2-69-3-89 5" stroke="#2f47d9" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </>
   );
 }
 

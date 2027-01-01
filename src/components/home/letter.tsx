@@ -51,10 +51,8 @@ export function Letter({ children }: { children: ReactNode }) {
         .to(".envelope-rays", { opacity: 0, duration: 0.32 }, "<")
         .to(".envelope-layer", { y: drop, duration: 0.62 }, 0.35)
         .to(paper, { y: () => envelope.offsetTop + drop() - paper.offsetTop + envelope.offsetHeight * 0.04, duration: 0.62 }, "<")
-        .to(".envelope-flap", { rotateX: 180, duration: 0.96 }, 0.35)
-        // Switch sides only when the flap is edge-on.
-        .set(".envelope-flap", { zIndex: 0 }, "<50%")
-        .set(".envelope-writing", { visibility: "hidden" }, "<")
+        // Both fixed layers follow the same hinge angle, even when scroll reverses.
+        .fromTo(stage, { "--flap-angle": "0deg" }, { "--flap-angle": "180deg", duration: 0.96 }, 0.35)
         .to(paper, { y: () => Math.max(0, envelope.offsetTop - envelope.offsetHeight * 0.65) - paper.offsetTop, duration: 0.76 }, 0.97)
         .to(".envelope-layer", { y: () => envelope.offsetHeight * 0.78, duration: 0.85 }, 1.05)
         .to(".envelope-layer", { opacity: 0, duration: 0.55 }, 1.35)

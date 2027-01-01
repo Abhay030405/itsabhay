@@ -473,9 +473,21 @@
 .envelope-front {
   z-index: 2;
 }
-.envelope-flap {
-  z-index: 3;
+.envelope-lining { z-index: 0; }
+.envelope-flap { z-index: 3; }
+.flap-face {
   transform-origin: center top;
+  transform: rotateX(var(--flap-angle, 0deg));
+  backface-visibility: hidden;
+}
+.envelope-lining .flap-face {
+  transform: rotateX(calc(var(--flap-angle, 0deg) - 180deg));
+}
+.envelope-lining svg {
+  transform-origin: center top;
+  transform: scaleY(-1);
+}
+.envelope-flap .flap-face {
   filter: drop-shadow(0 0.3125rem #63370040);
 }
 .envelope-badge {
