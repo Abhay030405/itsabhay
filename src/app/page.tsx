@@ -1,3 +1,4 @@
+import { Responsibilities, CodingProfiles } from "@/components/home/community";
 import { Hero } from "@/components/home/hero";
 import { Marquee } from "@/components/home/marquee";
 import { Work } from "@/components/home/work";
@@ -61,6 +62,8 @@ export default function Home() {
       <Experience />
       <Work />
       <Achievements />
+      <Responsibilities />
+      <CodingProfiles />
       <Contact />
     </div>
   );

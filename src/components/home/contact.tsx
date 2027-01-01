@@ -16,7 +16,7 @@ export function Contact() {
         <div className="contact-bar" aria-hidden="true">
           <Bar bg="#FFD23F" dots={["#FF7AB6", "#fff", "#7CE0B3"]} title="~/contact — zsh" />
         </div>
-        <span className="tag">{"// 05 — contact"}</span>
+        <span className="tag">{"// 07 — contact"}</span>
         <h2 id="contact-h">
           <span className="contact-short">Let&apos;s talk.</span>
           <span className="contact-long">Got something that needs to ship?</span>

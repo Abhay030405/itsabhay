@@ -141,3 +141,23 @@ export const achievements = [
     detail: "CC Club, MNNIT, for a machine learning model that detects potholes on roads.",
   },
 ] as const;
+
+// Sample talking points. Replace with the activities for each club.
+export const clubRoles = [
+  {
+    name: "Student Mentorship Club",
+    points: [
+      "Paired first-year students with senior mentors.",
+      "Hosted Q&A sessions on courses, clubs and campus life.",
+      "Checked in with mentors to see where students needed help.",
+    ],
+  },
+  {
+    name: "Computer Coding Club",
+    points: [
+      "Ran weekly problem-solving sessions for beginners.",
+      "Organised coding contests and walked through solutions afterwards.",
+      "Reviewed members’ code and suggested simpler approaches.",
+    ],
+  },
+];

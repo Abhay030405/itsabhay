@@ -1,3 +1,11 @@
+const links = {
+  github: "https://github.com/Abhay030405",
+  codeforces: "https://codeforces.com/profile/absolutabhay",
+  leetcode: "https://leetcode.com/u/absolutabhay/",
+  kaggle: "https://www.kaggle.com/abhayondata",
+  linkedin: "https://www.linkedin.com/in/abhay-agarwal-mnnit",
+} as const;
+
 /** Shared profile data: name, links and navigation. */
 export const profile = {
   name: "Abhay Agarwal",
@@ -7,7 +15,7 @@ export const profile = {
   /** Production domain. Used for canonical URLs, the sitemap and robots.txt. */
   url: "https://abhay.si",
   /** Real public profiles that belong to Abhay. Google uses these (JSON-LD sameAs) to tie the site to the person. */
-  sameAs: ["https://github.com/Abhay030405", "https://www.linkedin.com/in/abhay-agarwal-mnnit"],
+  sameAs: Object.values(links),
   role: "Software Engineer",
   location: "India · Remote",
   timezone: "IST (UTC+5:30)",
@@ -15,10 +23,7 @@ export const profile = {
   statusLong: "Open to internships and full-time roles",
   oneLiner: "I build AI agents that act in the real world — voice, browser, coding and RAG — and make them safe to trust.",
   email: "itsabhay@abhay.si",
-  links: {
-    github: "https://github.com/Abhay030405",
-    linkedin: "https://www.linkedin.com/in/abhay-agarwal-mnnit",
-  },
+  links,
 } as const;
 
 /** Primary navigation — identical on every page. */
