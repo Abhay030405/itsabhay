@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2rem" height="2rem" viewBox="0 0 32 32">
+  <defs>
+    <path id="arrow" d="M3 3 26 15 16 17 21 26 16 29 11 19 5 26Z"/>
+  </defs>
+  <g stroke-linejoin="round" stroke="#121212" stroke-width="2.25">
+    <use href="#arrow" transform="translate(1.5 1)" fill="#121212" stroke="#fffcf2" stroke-width="3.75"/>
+    <use href="#arrow" transform="translate(1.5 1)" fill="#121212"/>
+    <use href="#arrow" fill="#ffd23f"/>
+  </g>
+  <path d="m6.5 9 .5 7" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

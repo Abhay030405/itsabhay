@@ -285,7 +285,7 @@
   width: 34%;
   right: 2%;
   top: 3.5rem;
-  cursor: pointer;
+  cursor: var(--action-cursor, pointer);
 }
 .hero-computer svg {
   width: 100%;
@@ -951,7 +951,7 @@
   margin-top: 2rem;
 }
 .project-index button {
-  cursor: pointer;
+  cursor: var(--action-cursor, pointer);
   position: relative;
   flex: 1;
   font-size: clamp(0.8125rem, 1.04vw, 1rem);

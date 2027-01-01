@@ -19,7 +19,7 @@
 }
 .study-nav > a:first-child { margin-right: auto; }
 .study-nav > span { margin-inline: .5rem; font-size: .875rem; }
-.study summary { list-style: none; cursor: pointer; }
+.study summary { list-style: none; cursor: var(--action-cursor, pointer); }
 .study summary::-webkit-details-marker { display: none; }
 .study-nav summary, .study-nav > a:not(:first-child), .study-links a {
   display: inline-flex;
