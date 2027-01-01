@@ -775,254 +775,346 @@
   }
 }
 
-/* ── Home projects: Chrome window with one tab per project ── */
-.home-work {
-  padding-top: 11.875rem;
-}
-.home-work-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  flex-wrap: wrap;
-  margin-bottom: 3rem;
-}
-.home-work-head p {
-  margin: 0;
-  max-width: 28rem;
-  font-size: 1.1875rem;
-  line-height: 1.5;
-}
-.home-chrome {
-  background: #fffcf2;
-  border: 0.1875rem solid #121212;
-  border-radius: 1.25rem;
-  box-shadow: 0.5rem 0.5rem 0 #121212;
-  overflow: clip;
-}
-.home-chrome-tabs {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.5rem;
-  padding: 0.625rem 0.75rem 0;
-  background: #e8e2d2;
-  min-width: 0;
-}
-.home-chrome-lights {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  flex: none;
-  padding: 0 0.25rem 0.625rem;
-}
-.home-chrome-tablist {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.25rem;
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.home-chrome-tablist::-webkit-scrollbar {
-  display: none;
-}
-.home-chrome-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex: 1 1 0;
-  min-width: 6.75rem;
-  max-width: 11.5rem;
-  min-height: 2.5rem;
-  padding: 0 0.75rem;
-  border: 0.1563rem solid #121212;
-  border-bottom: 0;
-  border-radius: 0.75rem 0.75rem 0 0;
-  font-weight: 700;
-  font-size: 0.875rem;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.home-chrome-tab[aria-selected="true"] {
-  min-height: 2.875rem;
-  box-shadow: 0 0.1875rem 0 #fffcf2;
+/* The pinned area has room for one complete brief. Keep shorter screens manual. */
+#work {
   position: relative;
-  z-index: 1;
+  margin-block: clamp(3rem, 6vw, 6rem);
+  scroll-margin-top: -0.75rem;
 }
-.home-chrome-fav {
-  width: 1.25rem;
-  height: 1.25rem;
-  flex: none;
+#work.project-pinned::after {
+  content: "";
+  display: block;
+  height: calc(var(--intervals) * 58svh);
+}
+.project-stage {
+  top: 5.25rem;
+  min-height: calc(100svh - 5.25rem);
+  padding-block: 1.75rem;
   display: grid;
   place-items: center;
-  border: 0.125rem solid #121212;
-  border-radius: 0.3125rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
+  overflow: clip;
 }
-.home-chrome-tab-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.project-pinned .project-stage {
+  position: sticky;
 }
-.home-chrome-toolbar {
+.project-inner {
+  width: min(80vw, 73rem);
+  min-width: 0;
+}
+.project-heading,
+.project-arrows,
+.project-index,
+.project-shortcuts {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.625rem 0.75rem 0.75rem;
-  background: #fffcf2;
-  border-bottom: 0.1875rem solid #121212;
+  justify-content: space-between;
 }
-.home-chrome-omnibox {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  flex: 1;
-  min-width: 0;
-  min-height: 2.5rem;
-  padding: 0 0.875rem;
-  background: #fff;
-  border: 0.1563rem solid #121212;
-  border-radius: 62.4375rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+.project-heading {
+  margin-bottom: clamp(1.5rem, 3.5svh, 3rem);
+}
+.project-heading h2 {
+  font-weight: 700;
+  font-size: clamp(3rem, min(6vw, 9svh), 6.25rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.project-heading h2 span {
+  color: #2f47d9;
+}
+.project-arrows {
+  gap: 0.75rem;
+}
+.project-hint { display: none; }
+@media (min-width: 60em) {
+  .project-pinned .project-hint {
+    display: block;
+    margin-right: 1rem;
+    color: #504d47;
+  }
+}
+.project-arrows .mono {
+  margin-right: 0.625rem;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
-.home-chrome-url {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.project-arrows button {
+  width: 3rem;
+  aspect-ratio: 1;
+  background: white;
+  border: 0.15625rem solid;
+  box-shadow: 0.1875rem 0.1875rem #121212;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 700;
 }
-.home-chrome-chip {
-  margin-left: auto;
-  flex: none;
+.project-arrows button:last-child {
   background: #ffd23f;
-  border: 0.125rem solid #121212;
-  border-radius: 62.4375rem;
-  padding: 0.125rem 0.625rem;
-  font-size: 0.6875rem;
 }
-.home-chrome-page {
+.project-deck {
+  --shift: 108%;
+  touch-action: pan-y pinch-zoom;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  min-height: 28rem;
+  perspective: 115rem;
 }
-.home-chrome-preview {
+.project-sheet {
+  position: relative;
+  grid-area: 1 / 1;
   min-width: 0;
-  border-right: 0.1875rem solid #121212;
-  background: #fffcf2;
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  background: #fff;
+  border: 0.1875rem solid;
+  box-shadow: 0.4375rem 0.4375rem #121212;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  transition: transform 0.65s cubic-bezier(.22,.75,.2,1), opacity 0.35s;
 }
-.home-chrome-preview-m {
-  display: none;
+.project-sheet[data-position="current"] {
+  z-index: 1;
 }
-.home-chrome-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 2rem 2.125rem 2.25rem;
-  min-width: 0;
+.project-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
 }
-.home-chrome-kicker {
-  margin: 0;
+.project-sheet[data-position="past"]::after {
+  background: var(--accent) radial-gradient(#12121230 0.0625rem, transparent 0.08rem) 0 0 / 1.125rem 1.125rem;
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+.project-sheet[data-position="past"] {
+  transform: translate3d(calc(-1 * var(--shift)), 6%, -7rem) rotateY(12deg) rotate(-5deg);
+  transform-origin: right center;
+}
+.project-sheet[data-position="future"] {
+  transform: translate3d(var(--shift), 6%, -7rem) rotateY(-12deg) rotate(5deg);
+  transform-origin: left center;
+}
+.project-art {
+  display: grid;
+  place-items: center;
+  background-color: var(--accent);
+  background-image: radial-gradient(#12121230 0.0625rem, transparent 0.08rem);
+  background-size: 1.125rem 1.125rem;
+  border-right: 0.1875rem solid;
+}
+.project-art svg {
+  width: 95%;
+  height: auto;
+}
+.project-art text {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  stroke: none;
+}
+.project-art text:not([fill]) {
+  fill: #121212;
+}
+.project-brief {
+  align-self: center;
+  padding: clamp(1.5rem, 2.75vw, 2.75rem);
+  font-size: clamp(1rem, 1.23vw, 1.125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.project-kicker {
   font-size: 0.8125rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
 }
-.home-chrome-copy h3 {
-  margin: 0;
-  font-size: clamp(2.5rem, 4vw, 3.75rem);
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-}
-.home-chrome-desc {
-  margin: 0;
-  font-size: 1.1875rem;
-  line-height: 1.45;
-}
-.home-chrome-result {
-  margin: 0;
-  align-self: flex-start;
-  background: #ffd23f;
-  border: 0.1875rem solid #121212;
-  border-radius: 0.75rem;
-  padding: 0.625rem 0.875rem;
+.project-brief h3 {
+  font-size: clamp(2.375rem, 4.5vw, 4.75rem);
   font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.35;
-  box-shadow: 0.1875rem 0.1875rem 0 #121212;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin-block: 0.5rem 0.75rem;
 }
-.home-chrome-stack {
+.project-purpose {
+  font-size: 1.22em;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.project-brief p + p {
+  margin-top: 0.75rem;
+}
+.project-brief strong {
+  background: linear-gradient(transparent 55%, var(--accent) 55%);
+  margin-right: 0.2em;
+}
+.project-brief ul {
+  margin-block: 1.25rem;
   display: flex;
+  gap: 0.375rem;
   flex-wrap: wrap;
-  gap: 0.5rem;
 }
-.home-chrome-open {
-  margin-top: auto;
-  align-self: flex-start;
-  text-decoration: none;
+.project-brief li {
+  font-size: 0.75rem;
+  border: 0.09375rem solid;
+  border-radius: 0.4375rem;
+  background: #fffcf2;
+  padding: 0.25rem 0.5rem;
+}
+.project-link {
   display: inline-flex;
   align-items: center;
+  gap: 1rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  padding: 0.625rem 1rem;
+  min-height: 2.875rem;
+  border: 0.15625rem solid;
+  box-shadow: 0.1875rem 0.1875rem #121212;
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: 1rem;
+}
+.project-index {
+  margin-top: 2rem;
+}
+.project-index button {
+  cursor: pointer;
+  position: relative;
+  flex: 1;
+  font-size: clamp(0.8125rem, 1.04vw, 1rem);
+  padding-top: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.project-index button::before {
+  content: "";
+  position: absolute;
+  inset: 0 0.25rem auto;
+  height: 0.375rem;
+  background: #d8d3c9;
+  border-radius: 1rem;
+}
+.project-index button[aria-pressed="true"]::before,
+.project-index button:hover::before {
   background: #2f47d9;
-  color: #fff;
-  border: 0.1875rem solid #121212;
-  border-radius: 0.875rem;
-  padding: 0.75rem 1.25rem;
-  box-shadow: 0.25rem 0.25rem 0 #121212;
 }
-@media (max-width: 64em) {
-  .home-chrome-page {
-    grid-template-columns: 1fr;
-  }
-  .home-chrome-preview {
-    border-right: 0;
-    border-bottom: 0.1875rem solid #121212;
-    height: 18rem;
-  }
+.project-index button[aria-pressed="true"] {
+  color: #2f47d9;
 }
-@media (max-width: 40em) {
-  .home-work {
-    padding-top: 6rem;
-  }
-  .home-work-head {
-    margin-bottom: 1.75rem;
-  }
-  .home-work-head p {
-    font-size: 1rem;
-  }
-  .home-chrome-lights {
+.project-shortcuts {
+  justify-content: flex-end;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.project-shortcuts a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.project-shortcuts select {
+  display: none;
+}
+@media (max-height: 52em) and (min-width: 46.01em) {
+  .project-stage { padding-block: 1rem; }
+  .project-brief { padding-block: 1.25rem; }
+  .project-heading { margin-bottom: 1.25rem; }
+  .project-brief ul { margin-block: 1rem; }
+  .project-index { margin-top: 1.5rem; }
+  .project-shortcuts { margin-top: 0.625rem; }
+  .project-art svg { max-height: 46svh; }
+}
+@media (max-width: 70em), (max-height: 44em) {
+  .project-index {
     display: none;
   }
-  .home-chrome-tab {
-    flex: none;
-    min-width: 7.25rem;
-    max-width: 9.5rem;
+  .project-shortcuts {
+    justify-content: space-between;
+    margin-top: 1.5rem;
   }
-  .home-chrome-chip {
-    display: none;
-  }
-  .home-chrome-preview-d {
-    display: none;
-  }
-  .home-chrome-preview-m {
+  .project-shortcuts select {
     display: block;
-    height: 14.125rem;
+    max-width: 58%;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: 0.125rem solid;
+    background: #fff;
   }
-  .home-chrome-copy {
-    padding: 1.375rem 1rem 1.5rem;
+  .project-stage {
+    padding-block: 1rem;
   }
-  .home-chrome-copy h3 {
-    font-size: 2.375rem;
+}
+@media (max-width: 60em) {
+  .project-deck { --shift: 111%; }
+  .project-inner {
+    width: 89vw;
   }
-  .home-chrome-desc {
-    font-size: 1rem;
+  .project-sheet {
+    grid-template-columns: 37% 1fr;
   }
-  .home-chrome-open {
-    align-self: stretch;
-    justify-content: center;
+  .project-brief {
+    padding: 1.25rem;
   }
+}
+@media (max-width: 46em) {
+  .project-deck { --shift: 118%; }
+  .project-inner {
+    width: min(89vw, 32rem);
+  }
+  .project-sheet {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    border-radius: 1.125rem;
+    box-shadow: 0.25rem 0.25rem #121212;
+  }
+  .project-heading {
+    margin-bottom: 1rem;
+  }
+  .project-heading h2 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+  .project-arrows {
+    gap: 0.5rem;
+  }
+  .project-arrows button {
+    width: 2.5rem;
+  }
+  .project-arrows .mono {
+    font-size: 0.75rem;
+    margin-right: 0;
+  }
+  .project-art {
+    border: 0;
+    border-bottom: 0.15625rem solid;
+  }
+  .project-art svg {
+    width: auto;
+    height: clamp(8.25rem, 19svh, 12rem);
+  }
+  .project-brief {
+    padding: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .project-kicker { font-size: 0.6875rem; }
+  .project-brief h3 {
+    margin-block: 0.25rem 0.5rem;
+    font-size: 2.125rem;
+  }
+  .project-brief p + p { margin-top: 0.5rem; }
+  .project-brief ul { margin-block: 0.875rem; }
+  .project-brief li { font-size: 0.6875rem; }
+  .project-shortcuts { font-size: 0.8125rem; }
+  .project-brief { align-self: start; }
+}
+
+@media (max-width: 46em) and (max-height: 52em) {
+  .project-art svg { height: 7rem; }
+  .project-brief li { padding: 0.1875rem 0.3125rem; }
+  .project-brief ul { margin-block: 0.625rem; }
+  .project-shortcuts { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-sheet { transition: none; }
 }
 
 /* ── Contact: one card with the email and two links ── */

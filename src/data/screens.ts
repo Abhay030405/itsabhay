@@ -1,7 +1,7 @@
 /**
  * The "screenshot" drawn for each project: an agent log, the pipeline it runs and three numbers.
  * Each log is a sample run built from what the project's own README and code say it does.
- * Used by the home cards (previews.tsx) and the case-study hero (hero-visuals.tsx).
+ * Used by the case-study hero (hero-visuals.tsx).
  */
 import type { ProjectSlug } from "./profile";
 

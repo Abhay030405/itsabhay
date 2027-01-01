@@ -1,133 +1,158 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
-import { Reveal } from "@/components/reveal";
-import { projects, type HomeProject } from "@/data/home";
-import { FeaturedPreview, ReadmePreviewM } from "./previews";
-import { SecHead } from "./ui";
+import Lenis from "lenis";
+import { useLayoutEffect, useRef, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { projects } from "@/data/home";
+import { ProjectArt } from "./previews";
 
-const INK = "#121212";
-
-function Icon({ d }: { d: string }) {
-  return (
-    <svg aria-hidden="true" width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} />
-    </svg>
-  );
-}
-
-const navBtn: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "2.25rem",
-  height: "2.25rem",
-  flex: "none",
-  color: INK,
-  border: `0.1563rem solid ${INK}`,
-  borderRadius: "50%",
-  background: "#fff",
-  cursor: "pointer",
-};
+const last = projects.length - 1;
+const number = (i: number) => String(i + 1).padStart(2, "0");
 
 export function Work() {
-  const [sel, setSel] = useState<HomeProject["id"]>("orbi");
-  const cur = projects.find((p) => p.id === sel) ?? projects[0];
-  const idx = projects.findIndex((p) => p.id === cur.id);
-  const prev = projects[(idx - 1 + projects.length) % projects.length];
-  const next = projects[(idx + 1) % projects.length];
+  const [active, setActive] = useState(0);
+  const track = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const steps = useRef<{ start: number; distance: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const host = track.current!;
+    const panel = stage.current!;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+
+    function followScroll() {
+      if (!steps.current) return;
+      const { start, distance } = steps.current;
+      // Switch at the midpoint so the reader always lands on a flat, legible card.
+      const index = Math.round((window.scrollY - start) / distance);
+      setActive(Math.max(0, Math.min(last, index)));
+    }
+
+    function measure() {
+      // Short screens keep the controls and let the whole card scroll naturally.
+      const top = parseFloat(getComputedStyle(panel).top);
+      const canPin = motion.matches && panel.offsetHeight + top <= window.innerHeight + 1;
+      const changed = canPin !== host.classList.contains("project-pinned");
+      host.classList.toggle("project-pinned", canPin);
+      steps.current = canPin ? {
+        start: host.getBoundingClientRect().top + window.scrollY - top,
+        distance: (host.offsetHeight - panel.offsetHeight) / last,
+      } : null;
+      followScroll();
+      if (changed) ScrollTrigger.refresh();
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(panel);
+    observer.observe(document.body);
+    motion.addEventListener("change", measure);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", followScroll, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", measure);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", followScroll);
+    };
+  }, []);
+
+  function select(index: number) {
+    const next = (index + projects.length) % projects.length;
+    if (steps.current) {
+      const { start, distance } = steps.current;
+      const target = start + next * distance;
+      const lenis = Lenis.get(document.documentElement);
+      if (lenis) lenis.scrollTo(target, { immediate: true });
+      else window.scrollTo({ top: target, behavior: "instant" });
+    }
+    setActive(next);
+  }
 
   return (
-    <div id="work">
-      <section aria-labelledby="work-h" className="sec home-work">
-        <Reveal>
-          <div className="home-work-head">
-            <SecHead tag="// 03 — selected work" id="work-h">
-              Projects
-            </SecHead>
-            <p>Nine projects. Click a tab to see what I built, what it does, and the result. Open the case study when you want the full story.</p>
-          </div>
-        </Reveal>
-
-        <div className="home-chrome">
-          <div className="home-chrome-tabs">
-            <div className="home-chrome-lights" aria-hidden="true">
-              <span className="dot" style={{ background: "#FF7AB6" }} />
-              <span className="dot" style={{ background: "#FFD23F" }} />
-              <span className="dot" style={{ background: "#7CE0B3" }} />
-            </div>
-            <div className="home-chrome-tablist" role="tablist" aria-label="Projects">
-              {projects.map((p) => {
-                const on = p.id === cur.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    role="tab"
-                    id={`work-tab-${p.id}`}
-                    aria-selected={on}
-                    aria-controls="work-panel"
-                    className="home-chrome-tab"
-                    title={p.name}
-                    style={on ? { background: "#FFFCF2" } : { background: p.bar, color: p.bar === "#2F47D9" ? "#fff" : INK }}
-                    onClick={() => setSel(p.id)}
-                  >
-                    <span className="home-chrome-fav" style={{ background: on ? p.bar : "#FFFCF2", color: INK }}>
-                      {p.name.slice(0, 1)}
-                    </span>
-                    <span className="home-chrome-tab-name">{p.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="home-chrome-toolbar">
-            <button type="button" aria-label={`Previous project: ${prev.name}`} style={navBtn} onClick={() => setSel(prev.id)}>
-              <Icon d="M15 6l-6 6 6 6" />
-            </button>
-            <button type="button" aria-label={`Next project: ${next.name}`} style={navBtn} onClick={() => setSel(next.id)}>
-              <Icon d="M9 6l6 6-6 6" />
-            </button>
-            <div className="home-chrome-omnibox">
-              <Icon d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v10H6z" />
-              <span className="home-chrome-url">
-                abhay.si/work/<b>{cur.id}</b>
+    <section id="work" ref={track} aria-labelledby="work-h" style={{ ["--intervals" as string]: last }}>
+      <div className="project-stage" ref={stage}>
+        <div
+          className="project-inner"
+          onKeyDown={(event) => {
+            if (event.target instanceof HTMLSelectElement || event.altKey || event.metaKey || event.ctrlKey) return;
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              select(active + (event.key === "ArrowLeft" ? -1 : 1));
+            }
+          }}
+        >
+          <header className="project-heading">
+            <h2 id="work-h">Projects<span aria-hidden="true">.</span></h2>
+            <div className="project-arrows">
+              <span className="project-hint">Scroll to browse ↓</span>
+              <span className="mono" aria-live="polite">
+                <span className="sr">{projects[active].name} </span>
+                {number(active)} / {number(last)}
               </span>
-              <span className="home-chrome-chip">{cur.typeLabel}</span>
+              <button className="btn" aria-label="Previous project" onClick={() => select(active - 1)}>←</button>
+              <button className="btn" aria-label="Next project" onClick={() => select(active + 1)}>→</button>
             </div>
+          </header>
+          <div
+            className="project-deck"
+            onTouchStart={({ touches }) => {
+              touch.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+            }}
+            onTouchCancel={() => { touch.current = null; }}
+            onTouchEnd={({ changedTouches, currentTarget }) => {
+              if (!touch.current) return;
+              const dx = changedTouches[0].clientX - touch.current.x;
+              const dy = changedTouches[0].clientY - touch.current.y;
+              touch.current = null;
+              if (Math.abs(dx) > currentTarget.clientWidth * 0.12 && Math.abs(dx) > 1.5 * Math.abs(dy)) select(active - Math.sign(dx));
+            }}
+          >
+            {projects.map((project, i) => {
+              const offset = i - active;
+              return (
+                <article
+                  key={project.id}
+                  className="project-sheet"
+                  inert={offset !== 0}
+                  data-position={offset === 0 ? "current" : offset < 0 ? "past" : "future"}
+                  style={{ ["--accent" as string]: project.bar, opacity: Math.abs(offset) > 1 ? 0 : 1 }}
+                >
+                  <ProjectArt id={project.id} />
+                  <div className="project-brief">
+                    <div className="project-kicker mono">{project.typeLabel} · {project.team}</div>
+                    <h3>{project.name}</h3>
+                    <p className="project-purpose">{project.desc}</p>
+                    <p><strong>{project.id === "wayfarer" ? "Approach" : "My part"}</strong> {project.build}</p>
+                    <p><strong>{project.id === "deskaway" ? "Status" : "Result"}</strong> {project.result}</p>
+                    <ul aria-label="Technology stack">
+                      {project.stack.map((tool) => <li className="mono" key={tool}>{tool}</li>)}
+                    </ul>
+                    <Link className="btn project-link" href={`/work/${project.id}`} aria-label={`Read the ${project.name} case study`}>
+                      Read case study <span aria-hidden="true">↗</span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-
-          <div className="home-chrome-page" id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${cur.id}`}>
-            <div className="home-chrome-preview home-chrome-preview-d">
-              <FeaturedPreview id={cur.id} />
-            </div>
-            <div className="home-chrome-preview home-chrome-preview-m">
-              <ReadmePreviewM id={cur.id} />
-            </div>
-
-            <div className="home-chrome-copy">
-              <p className="mono home-chrome-kicker">
-                Project {cur.num} of {String(projects.length).padStart(2, "0")} · {cur.typeLabel} · {cur.year}
-              </p>
-              <h3>{cur.name}</h3>
-              <p className="home-chrome-desc">{cur.desc}</p>
-              <p className="home-chrome-result">{cur.result}</p>
-              <div className="home-chrome-stack">
-                {cur.stack.map((s) => (
-                  <span key={s} className="pill">
-                    {s}
-                  </span>
-                ))}
-              </div>
-              <Link className="btn home-chrome-open" href={`/work/${cur.id}`}>
-                Read the full {cur.name} case study →
-              </Link>
-            </div>
+          <div className="project-index" role="group" aria-label="Choose a project">
+            {projects.map((p, i) => (
+              <button key={p.id} aria-pressed={i === active} onClick={() => select(i)}>
+                {p.name}
+              </button>
+            ))}
+          </div>
+          <div className="project-shortcuts">
+            <select aria-label="Choose a project" value={active} onChange={(event) => select(Number(event.target.value))}>
+              {projects.map((p, i) => <option key={p.id} value={i}>{number(i)} · {p.name}</option>)}
+            </select>
+            <a href="#achievements">Skip projects ↓</a>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

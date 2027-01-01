@@ -12,46 +12,82 @@ export const marquee = stackNames.concat(stackNames).map((name, i) => ({ name, c
 
 /* ───────────────────────── projects ───────────────────────── */
 
-export type ProjectType = "agents" | "voice" | "ml" | "mobile";
-export type HomeProject = {
+type HomeProject = {
   id: ProjectSlug;
-  file: string;
   name: string;
-  type: ProjectType;
   typeLabel: string;
-  year: string;
-  size: string;
-  num: string;
+  team: string;
   desc: string;
+  build: string;
   result: string;
   stack: string[];
-  url: string;
-  urlMobile: string;
   bar: string;
-  tilt: number;
 };
 
-/** Home cards and the file explorer. Long-form versions live in projects.ts. */
 export const projects: HomeProject[] = [
-  { id: "orbi", file: "orbi.md", name: "Orbi", type: "voice", typeLabel: "Voice agent", year: "2026", size: "6.8K", num: "01", desc: "A voice agent that runs your Windows PC and Android phone — and stays correct when the connection drops.", result: "70+ tools, exactly-once actions, undo that survives a restart.", stack: ["Gemini Live", "Electron", "TypeScript", "SQLite"], url: "orbi · \"hey orbi\" · listening", urlMobile: "orbi · listening", bar: "#FFD23F", tilt: -0.6 },
-  { id: "moon", file: "moon.md", name: "Moon", type: "agents", typeLabel: "Coding agent", year: "2026", size: "7.4K", num: "02", desc: "A VS Code coding agent that works in a hidden copy and lands only when you say yes.", result: "Automatic failover to a backup model in ~10–12 s, files untouched.", stack: ["TrueForge", "MCP", "TypeScript", "tree-sitter"], url: "moon · agent mode · review 3 hunks", urlMobile: "moon · review", bar: "#FF7AB6", tilt: 0.6 },
-  { id: "talnex", file: "talnex.md", name: "TalNex", type: "agents", typeLabel: "Browser agent", year: "2026", size: "7.9K", num: "03", desc: "An agent that uses a project's live link like a real person and proves what works.", result: "A full proof report in 9–12 min for about $0.45.", stack: ["Python", "Playwright", "TinyFish", "Go"], url: "talnex · proof card", urlMobile: "talnex · proof", bar: "#7CE0B3", tilt: -0.4 },
-  { id: "vaani", file: "vaani.md", name: "Vaani", type: "voice", typeLabel: "Voice + video agent", year: "2026", size: "6.1K", num: "04", desc: "A face-to-face AI companion for 20-minute conversations in English or Hinglish.", result: "Real-time voice + avatar, plain-code safety rules, evals on every run.", stack: ["LiveKit", "Python", "Anthropic", "Sarvam"], url: "vaani · live call · 20:00", urlMobile: "vaani · live", bar: "#2F47D9", tilt: 0.5 },
-  { id: "talkative", file: "talkative.md", name: "Mr. Talkative", type: "ml", typeLabel: "RAG system", year: "2026", size: "5.6K", num: "05", desc: "A RAG system that checks every answer against its sources before you see it.", result: "Vector + graph retrieval with a self-correcting critique loop.", stack: ["LangGraph.js", "Qdrant", "Neo4j", "Cohere"], url: "talkative · POST /query", urlMobile: "talkative · query", bar: "#FFD23F", tilt: -0.5 },
-  { id: "autonomail", file: "autonomail.md", name: "Autonomail", type: "agents", typeLabel: "Multi-agent", year: "2026", size: "5.2K", num: "06", desc: "Six AI agents that plan, write and run email campaigns — a human approves every send.", result: "Live at autonomail.dev.", stack: ["LangGraph", "FastAPI", "MongoDB", "Gemini"], url: "autonomail.dev · pending approval", urlMobile: "autonomail.dev", bar: "#FF7AB6", tilt: 0.4 },
-  { id: "wayfarer", file: "wayfarer.md", name: "Wayfarer", type: "ml", typeLabel: "3D vision", year: "2026", size: "5.9K", num: "07", desc: "A phone video in, a photoreal walkable 3D twin with indoor navigation out.", result: "Metric scale to ~1%, A* routes and on-site AR arrows.", stack: ["Gaussian Splatting", "COLMAP", "three.js"], url: "wayfarer · ?scene=home", urlMobile: "wayfarer · twin", bar: "#7CE0B3", tilt: -0.6 },
-  { id: "leyline", file: "leyline.md", name: "Leyline", type: "mobile", typeLabel: "Mobile mesh", year: "2026", size: "4.3K", num: "08", desc: "An offline SOS app that hops emergency messages phone to phone over Bluetooth.", result: "SOS with no internet and no cell signal.", stack: ["Kotlin", "Android", "Bluetooth LE"], url: "leyline · SOS · 3 hops", urlMobile: "leyline · SOS", bar: "#2F47D9", tilt: 0.5 },
-  { id: "deskaway", file: "deskaway.md", name: "DeskAway", type: "agents", typeLabel: "Agent platform", year: "2026", size: "3.8K", num: "09", desc: "Run your desktop from your phone: an agent plans, you approve what can't be undone.", result: "Early build — the wire protocol is defined.", stack: ["Python", ".NET", "Kotlin", "JSON Schema"], url: "deskaway · awaiting approval", urlMobile: "deskaway", bar: "#FFD23F", tilt: -0.4 },
-];
-export const featured = [projects[0], projects[1]];
-
-export type Filter = "all" | ProjectType;
-export const flags: { id: Filter; label: string; mLabel: string; bg: string; fg: string; rot: number }[] = [
-  { id: "all", label: "--type=all", mLabel: "--all", bg: "#FFD23F", fg: "#121212", rot: 1 },
-  { id: "agents", label: "--type=agents", mLabel: "--agents", bg: "#FF7AB6", fg: "#121212", rot: -1 },
-  { id: "voice", label: "--type=voice", mLabel: "--voice", bg: "#7CE0B3", fg: "#121212", rot: 1.2 },
-  { id: "ml", label: "--type=rag-vision", mLabel: "--ml", bg: "#fff", fg: "#121212", rot: -0.8 },
-  { id: "mobile", label: "--type=mobile", mLabel: "--mobile", bg: "#2F47D9", fg: "#fff", rot: 1 },
+  {
+    id: "orbi", name: "Orbi", typeLabel: "Voice agent", team: "Solo",
+    desc: "Control a Windows PC and an Android phone by voice.",
+    build: "I built the voice loop and logged each action in SQLite so retries can’t run it twice.",
+    result: "70+ tools, with undo even after a restart.",
+    stack: ["Gemini Live", "Electron", "TypeScript", "SQLite"], bar: "#FFD23F",
+  },
+  {
+    id: "moon", name: "Moon", typeLabel: "Coding agent", team: "Team of 4",
+    desc: "A VS Code agent that tests edits in a separate copy before asking you to apply them.",
+    build: "I built the MCP tools for code search, edits and commands, plus the backup model switch.",
+    result: "Switches models in 10–12 seconds without touching your files.",
+    stack: ["TrueForge", "MCP", "TypeScript", "tree-sitter"], bar: "#ff9aca",
+  },
+  {
+    id: "talnex", name: "TalNex", typeLabel: "Browser agent", team: "Team of 4",
+    desc: "Checks whether a candidate’s live projects do what their résumé claims.",
+    build: "I built the résumé reader, a sandbox for running repositories and the recruiter report.",
+    result: "Four projects checked in 9–12 minutes for about $0.45.",
+    stack: ["Python", "Playwright", "TinyFish", "Go"], bar: "#7ce0b3",
+  },
+  {
+    id: "vaani", name: "Vaani", typeLabel: "Voice + video agent", team: "Solo",
+    desc: "A voice and video companion for 20-minute calls in English or Hinglish.",
+    build: "I connected speech, voice and avatar services through LiveKit and built a test suite for each release.",
+    result: "Calls can continue with a backup voice if the primary service fails.",
+    stack: ["LiveKit", "Python", "Anthropic", "Sarvam"], bar: "#a9baff",
+  },
+  {
+    id: "talkative", name: "Mr. Talkative", typeLabel: "RAG system", team: "Solo",
+    desc: "An assistant that checks its answers against the documents you give it.",
+    build: "I combined vector search and a knowledge graph, then built a loop to check each claim.",
+    result: "Unsupported answers trigger a new search and a revised draft.",
+    stack: ["LangGraph.js", "Qdrant", "Neo4j", "Cohere"], bar: "#ffbe82",
+  },
+  {
+    id: "autonomail", name: "Autonomail", typeLabel: "Multi-agent", team: "Solo",
+    desc: "Six agents turn a brief into a targeted email campaign.",
+    build: "I built the campaign editor, backend and LangGraph workflow with a human approval step.",
+    result: "Campaigns pause for review before any emails go out.",
+    stack: ["LangGraph", "FastAPI", "MongoDB", "Gemini"], bar: "#ffa3a0",
+  },
+  {
+    id: "wayfarer", name: "Wayfarer", typeLabel: "3D vision", team: "Team",
+    desc: "Turn a phone video into a 3D indoor map you can explore in a browser.",
+    build: "We reconstructed the space with Gaussian splatting and used A* to route around obstacles.",
+    result: "Indoor directions with AR arrows and scale accurate to about 1%.",
+    stack: ["Gaussian Splatting", "COLMAP", "three.js"], bar: "#8de1e7",
+  },
+  {
+    id: "leyline", name: "Leyline", typeLabel: "Mobile mesh", team: "Team of 3",
+    desc: "An Android app that relays SOS messages between nearby phones over Bluetooth.",
+    build: "I built the simulator, data layer and device services, including battery-aware relaying.",
+    result: "Messages can travel across multiple phones without cell service or internet.",
+    stack: ["Kotlin", "Android", "Bluetooth LE"], bar: "#c9b5ff",
+  },
+  {
+    id: "deskaway", name: "DeskAway", typeLabel: "Agent platform", team: "Solo",
+    desc: "A phone app for directing a desktop agent and approving sensitive actions remotely.",
+    build: "I designed the message protocol in JSON Schema and generated Python types from it.",
+    result: "Protocol defined. The relay, planner and clients are in development.",
+    stack: ["Python", ".NET", "Kotlin", "JSON Schema"], bar: "#ffdc71",
+  },
 ];
 
 /* ───────────────────────── github ───────────────────────── */
