@@ -1503,3 +1503,41 @@
   .profile-arrow { grid-area: 1 / 3 / 3; width: 2rem; height: 2rem; }
   .club-grid h3 { font-size: 1.2rem; }
 }
+
+/* The resume tab docks at the bottom once the hero scrolls away. */
+.resume-tab {
+  position: fixed;
+  z-index: 20;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 0 1rem env(safe-area-inset-bottom);
+  min-height: calc(2.875rem + env(safe-area-inset-bottom));
+  background: #ffd23f;
+  color: #121212;
+  border: .1875rem solid;
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: .25rem 0 #121212;
+  font-size: .9375rem;
+  font-weight: 700;
+  transition: transform .48s cubic-bezier(.2, .85, .3, 1.15), background-color .2s;
+}
+.resume-tab[inert] {
+  transform: translateY(110%);
+  transition: transform .3s ease-in;
+}
+.resume-tab svg { width: 1em; }
+.resume-tab:is(:hover, :focus-visible) { background: #7ce0b3; }
+.resume-tab:focus-visible { outline: .2rem solid #2f47d9; }
+body:has(nextjs-portal) .resume-tab { left: 4.5rem; }
+@media (max-width: 70em), (max-height: 44em) {
+  .resume-tab { font-size: .8125rem; padding-inline: .75rem; }
+  .project-shortcuts { justify-content: center; gap: 1.5rem; }
+}
+@media (max-width: 46em) {
+  .project-shortcuts { justify-content: space-between; gap: .5rem; }
+  .project-stage { padding-bottom: calc(3.25rem + env(safe-area-inset-bottom)); }
+}
