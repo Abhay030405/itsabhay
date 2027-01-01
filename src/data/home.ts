@@ -142,14 +142,13 @@ export const achievements = [
   },
 ] as const;
 
-// Student Mentorship Club bullets are sample copy.
 export const clubRoles = [
   {
     name: "Student Mentorship Club",
     points: [
-      "Paired first-year students with senior mentors.",
       "Hosted Q&A sessions on courses, clubs and campus life.",
       "Checked in with mentors to see where students needed help.",
+      "Organised Expanding Origins and wrote practice questions to help students prepare for internship and placement interviews.",
     ],
   },
   {
