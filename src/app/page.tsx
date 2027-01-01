@@ -1,6 +1,5 @@
 import { Responsibilities, CodingProfiles } from "@/components/home/community";
 import { Hero } from "@/components/home/hero";
-import { ResumeTab } from "@/components/home/resume-tab";
 import { Marquee } from "@/components/home/marquee";
 import { Work } from "@/components/home/work";
 import { Experience } from "@/components/home/experience";
@@ -58,7 +57,6 @@ export default function Home() {
     <div style={{ background: "#FFFCF2", color: "#121212", overflowX: "clip" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Hero />
-      <ResumeTab />
       <Marquee />
       <About />
       <Experience />

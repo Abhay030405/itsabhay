@@ -43,18 +43,16 @@ export function SiteHeader() {
 
   return (
     <header className="site-header" style={{ position: "sticky", top: 0, zIndex: 30, background: "#FFFCF2", borderBottom: "0.1875rem solid #121212" }}>
-      <div className="sec flex items-center gap-[1.375rem] h-[4.75rem] lg:h-[4.625rem]">
+      <div className="sec header-row flex items-center h-[4.75rem] lg:h-[4.625rem]">
         <Link
           href="/"
-          className="mono"
+          className="mono header-brand"
           style={{
             textDecoration: "none",
             fontWeight: 700,
-            fontSize: "1.1875rem",
             background: "#FFD23F",
             border: "0.1875rem solid #121212",
             borderRadius: "0.75rem",
-            padding: "0.3125rem 0.875rem",
             boxShadow: "0.1875rem 0.1875rem 0 #121212",
             transform: "rotate(-2deg)",
             display: "inline-flex",
@@ -66,7 +64,7 @@ export function SiteHeader() {
           {profile.handle}
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:flex" style={{ gap: "0.25rem", flexWrap: "wrap" }}>
+        <nav aria-label="Primary" className="header-links hidden lg:flex">
           {navLinks.map((l) => (
             <Link key={l.href} className="navlink" href={l.href} aria-current={isActive(pathname, l.href) ? "page" : undefined}>
               {l.label}
@@ -74,7 +72,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "0.75rem" }}>
+        <div className="header-details">
           <span
             className="mono hidden xl:inline-flex"
             style={{ alignItems: "center", gap: "0.5rem", fontSize: "0.75rem", fontWeight: 700, background: "#7CE0B3", border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.375rem 0.75rem" }}
@@ -85,8 +83,11 @@ export function SiteHeader() {
           <span className="mono hidden sm:inline" style={{ fontSize: "0.75rem", fontWeight: 700, border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.375rem 0.75rem", background: "#fff" }}>
             {profile.location}
           </span>
+          <a className="header-resume mono" href="/resume.pdf" target="_blank" rel="noopener">
+            View Resume <span aria-hidden="true">↗</span>
+          </a>
           <span
-            className="mono"
+            className="mono header-clock"
             suppressHydrationWarning
             style={{ fontSize: "0.8125rem", fontWeight: 700, background: "#2F47D9", color: "#fff", border: "0.125rem solid #121212", borderRadius: "62.4375rem", padding: "0.375rem 0.875rem", boxShadow: "0.125rem 0.125rem 0 #121212" }}
           >
@@ -180,6 +181,9 @@ export function SiteHeader() {
                   </span>
                 </Link>
               ))}
+              <a className="header-resume mono" href="/resume.pdf" target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+                View Resume <span aria-hidden="true">↗</span>
+              </a>
             </nav>
             <div style={{ marginTop: "auto", paddingTop: "1.75rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               <span
