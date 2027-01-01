@@ -1,6 +1,3 @@
-"use client";
-
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Reveal } from "@/components/reveal";
 
 const roles = [
@@ -9,8 +6,12 @@ const roles = [
     role: "Software Engineer Intern",
     date: "Mar – Jul 2026 · Remote",
     color: "#ffd23f",
-    summary: "Built a recruiting assistant that uses past conversations to tailor follow-up calls to each candidate.",
-    detail: "I tested the interview scorer with 15 simulated candidates. Across repeated runs, the scores were consistent 97% of the time.",
+    points: [
+      "I built a multi-agent HR copilot in Python. It uses the Anthropic API to interpret requests, choose from 10 asynchronous tools and remember the conversation. Regex rules catch common requests the model misses.",
+      "I gave Zia, the voice recruiter, a memory of past calls using Qdrant vector search. I tracked how far each conversation had progressed and adjusted the mix of Hindi and English for each candidate.",
+      "I tested the interview scorer with 15 simulated candidates whose expected results I knew. The scorer was 97% consistent across repeated runs.",
+      "I built a three-stage check to separate pay expectations, communication and job skills. In two of six tests, one factor influenced a score it shouldn’t have.",
+    ],
     tools: ["Python", "Anthropic API", "Qdrant"],
     icon: (
       <>
@@ -23,8 +24,11 @@ const roles = [
     name: "PrintDigiworld",
     role: "Freelance Backend Developer",
     color: "#ff92c6",
-    summary: "Created a live price calculator and checkout for custom prints. Customers see the total change as they adjust quantities, print options or delivery speed.",
-    detail: "I added a guest cart and a separate quote flow for bulk orders. Each request gets a reference number so the shop can follow up.",
+    points: [
+      "I built a live price calculator for custom prints. Changing the quantity, print options or delivery speed updates the total before checkout.",
+      "I added a guest cart and a quote request for bulk orders. Each quote gets a reference number the shop can use to follow up.",
+      "For Carrership, I worked on both sides of hiring. Candidates can find jobs and track applications, while employers can post openings and review applicants.",
+    ],
     tools: ["PHP", "Laravel", "MySQL"],
     icon: (
       <>
@@ -41,9 +45,12 @@ const roles = [
     name: "FieldHawk",
     role: "Freelance Backend Developer",
     color: "#7ce0b3",
-    summary: "Developed APIs that let sales reps plan routes, log customer visits and record orders at each stop.",
-    detail: "I worked on the approval flow for route changes. Reps keep their current schedule until a manager approves the new one. When leave is approved, only affected visits need a new date.",
-    tools: ["TypeScript", "Hono", "MongoDB"],
+    points: [
+      "I built APIs for planning sales routes, recording visits and taking orders. Reps keep their existing schedules until a manager approves a change.",
+      "I worked on Kiki, the AI assistant that turns a rep’s voice note into a visit report. If a detail is missing or unclear, the rep can check the draft and fill in the gaps.",
+      "I also worked on client Q&A. Reps can ask questions during a visit, and Kiki answers from that client’s documents or says when it can’t find the answer.",
+    ],
+    tools: ["TypeScript", "Hono", "MongoDB", "OpenAI"],
     icon: (
       <>
         <path fill="white" d="m5 24 19-7 23 8 20-6v40l-20 7-23-8-19 7Z" />
@@ -66,32 +73,28 @@ export function Experience() {
             View resume <span aria-hidden="true">↗</span>
           </a>
         </Reveal>
-        <Reveal stagger className="experience-list">
-          {roles.map(({ name, role, date, color, summary, detail, tools, icon }) => (
-            <details key={name} data-reveal className="experience-ticket" onToggle={() => ScrollTrigger.refresh()}>
-              <summary>
-                <span className="ticket-stub" style={{ background: color }} aria-hidden="true">
-                  <svg viewBox="0 0 72 72" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
-                    {icon}
-                  </svg>
-                </span>
-                <span className="ticket-role">
-                  <strong>{name}</strong>
-                  <span>{role}</span>
-                  {date && <span className="mono">{date}</span>}
-                </span>
-                <span className="ticket-summary">{summary}</span>
-                <span className="ticket-toggle" aria-hidden="true" />
-              </summary>
-              <div className="ticket-detail">
-                <p>{detail}</p>
-                <ul aria-label="Technologies">
-                  {tools.map((tool) => <li className="mono" key={tool}>{tool}</li>)}
-                </ul>
-              </div>
-            </details>
+        <div className="experience-list">
+          {roles.map(({ name, role, date, color, points, tools, icon }) => (
+            <article className="experience-entry" key={name}>
+              <header style={{ background: color }}>
+                <svg aria-hidden="true" viewBox="0 0 72 72" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
+                  {icon}
+                </svg>
+                <div>
+                  <h3>{name}</h3>
+                  <p>{role}</p>
+                </div>
+                {date && <span className="mono">{date}</span>}
+              </header>
+              <ul className="experience-points">
+                {points.map(point => <li key={point}>{point}</li>)}
+              </ul>
+              <ul className="experience-tools mono" aria-label="Technologies">
+                {tools.map(tool => <li key={tool}>{tool}</li>)}
+              </ul>
+            </article>
           ))}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

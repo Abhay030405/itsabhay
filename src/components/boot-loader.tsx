@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
+import { projectSlugs } from "@/data/profile";
 import "@/styles/boot.css";
 
 /** Total time from navigation start until the loader starts leaving. */
@@ -13,7 +14,7 @@ const ENTER_MS = 2400;
 
 const lines = [
   ["$", "./boot.sh --theme=sticker-terminal"],
-  ["ok", "mounting ~/work · 9 case studies"],
+  ["ok", `mounting ~/work · ${projectSlugs.length} case studies`],
   ["ok", "loading achievements"],
   ["ok", "peeling stickers…"],
 ] as const;

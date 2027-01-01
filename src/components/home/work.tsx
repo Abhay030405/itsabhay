@@ -4,6 +4,7 @@ import Link from "next/link";
 import Lenis from "lenis";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { demos } from "@/data/demos";
 import { projects } from "@/data/home";
 import { ProjectArt } from "./previews";
 
@@ -136,9 +137,16 @@ export function Work() {
                     <ul aria-label="Technology stack">
                       {project.stack.map((tool) => <li className="mono" key={tool}>{tool}</li>)}
                     </ul>
-                    <Link className="btn project-link" href={`/work/${project.id}`} aria-label={`Read the ${project.name} case study`}>
-                      Read case study <span aria-hidden="true">↗</span>
-                    </Link>
+                    <div className="project-actions">
+                      <Link className="btn project-link" href={`/work/${project.id}`} aria-label={`Read the ${project.name} case study`}>
+                        Read case study <span aria-hidden="true">↗</span>
+                      </Link>
+                      {demos[project.id] && (
+                        <a href={demos[project.id]} target="_blank" rel="noopener" aria-label={`Watch the ${project.name} demo`}>
+                          Demo <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </article>
               );

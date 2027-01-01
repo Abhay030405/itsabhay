@@ -69,7 +69,7 @@ export const projects: HomeProject[] = [
   },
   {
     id: "autonomail", name: "Autonomail", typeLabel: "Multi-agent", team: "Solo",
-    desc: "Six agents turn a brief into a targeted email campaign.",
+    desc: "Turns a campaign brief into tailored email drafts for different customer groups.",
     build: "I built the campaign editor, backend and LangGraph workflow with a human approval step.",
     result: "Campaigns pause for review before any emails go out.",
     stack: ["LangGraph", "FastAPI", "MongoDB", "Gemini"], bar: "#ffa3a0",
@@ -90,7 +90,7 @@ export const projects: HomeProject[] = [
   },
   {
     id: "deskaway", name: "DeskAway", typeLabel: "Agent platform", team: "Solo",
-    desc: "A phone app for directing a desktop agent and approving sensitive actions remotely.",
+    desc: "A planned phone app for directing a desktop agent and approving sensitive actions remotely.",
     build: "I designed the message protocol in JSON Schema and generated Python types from it.",
     result: "Protocol defined. The relay, planner and clients are in development.",
     stack: ["Python", ".NET", "Kotlin", "JSON Schema"], bar: "#ffdc71",

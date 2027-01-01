@@ -1,255 +1,173 @@
-/* Case study (/work/[slug]) — classes from Project.dc.html <helmet> that are not in globals.css,
-   or whose rules differ there. Everything is scoped to .work so other pages are unaffected. */
-
-.work .h2 {
-  margin: 1.125rem 0 0;
-  font-size: clamp(3.5rem, 6.2vw, 6.25rem);
-  line-height: 0.92;
-  letter-spacing: -0.05em;
+.study {
+  max-width: 78rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  padding-bottom: 4rem;
+}
+.study-nav, .study-links, .study-end {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
   font-weight: 700;
 }
-.work .tl {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.75rem;
-  white-space: pre;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.study-nav {
+  position: relative;
+  font-size: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: .125rem solid;
 }
-
-.ftab {
+.study-nav > a:first-child { margin-right: auto; }
+.study-nav > span { margin-inline: .5rem; font-size: .875rem; }
+.study summary { list-style: none; cursor: pointer; }
+.study summary::-webkit-details-marker { display: none; }
+.study-nav summary, .study-nav > a:not(:first-child), .study-links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  min-height: 3.625rem;
-  padding: 0 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  text-decoration: none;
-  border: 0.1875rem solid #121212;
-  border-bottom: 0;
-  border-radius: 1rem 1rem 0 0;
-  cursor: pointer;
-  transition:
-    transform 0.15s,
-    background 0.15s;
-  margin-bottom: -0.1875rem;
-  position: relative;
-  flex: none;
-  transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+  justify-content: center;
+  gap: .625rem;
+  border: .125rem solid;
+  border-radius: .75rem;
+  background: white;
+  min-height: 2.625rem;
+  padding-inline: .875rem;
 }
-.ftab:hover {
-  transform: translateY(-0.625rem) rotate(0deg);
-}
-.ftab[aria-current="page"] {
+.study-nav > a:not(:first-child) { font-size: 1.25rem; width: 2.625rem; }
+.study-nav details div {
+  position: absolute;
+  right: 0;
+  top: 90%;
   z-index: 2;
-  min-height: 4.125rem;
+  background: white;
+  border-radius: 1rem;
+  padding: .5rem;
+  border: .15rem solid;
+  box-shadow: .25rem .25rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: min(100%, 28rem);
+  max-height: 55svh;
+  overflow-y: auto;
 }
-
-.cl2 {
-  display: flex;
-  gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.6875rem;
-  padding: 0 0.875rem;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.cl2 i {
-  font-style: normal;
-  color: #555;
-  width: 1.375rem;
-  text-align: right;
-  flex: none;
-}
-.cl2 span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: pre;
-}
-.cl2.add {
+.study-nav details a { padding: .625rem; border-radius: .5rem; }
+.study-nav details .mono { font-size: .75em; margin-right: .25em; }
+.study-nav details a[aria-current], .study-links a:first-child { background: #ffd23f; }
+.study-nav a:hover, .study-nav summary:hover, .study-links a:hover, .study-end a:hover {
   background: #7ce0b3;
 }
-.cl2.del {
-  background: #ff7ab6;
-}
-
-.code {
-  font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  line-height: 1.875rem;
-  white-space: pre;
-}
-
-.flow {
-  stroke-dasharray: 6 6;
-  animation: flow 1.2s linear infinite;
-}
-@keyframes flow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-.swap {
-  animation: swap 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@keyframes swap {
-  from {
-    opacity: 0;
-    transform: translateY(1.125rem);
-  }
-}
-
-.node2 {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.study-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
-  text-align: center;
-  border: 0.1875rem solid #121212;
-  border-radius: 0.75rem;
-  box-shadow: 0.25rem 0.25rem 0 #121212;
-  font-weight: 700;
-  font-size: 0.9375rem;
-  line-height: 1.15;
-  padding: 0.25rem;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.25rem, 5vw, 4.5rem);
 }
-.node2 small {
-  font-family: var(--font-mono);
-  font-size: 0.6563rem;
+.study-meta, .study-hero aside strong {
+  color: #243cc3;
+  letter-spacing: .035em;
+  font-size: .875rem;
   font-weight: 700;
-  margin-top: 0.1875rem;
-  opacity: 0.85;
 }
-
-.navbtn {
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  padding: 2.125rem 2.375rem;
-  border: 0.1875rem solid #121212;
+.study h1, .study h2, .study h3 {
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.study h1 {
+  font-size: clamp(2.75rem, 6.35vw, 6rem);
+  margin-block: .75rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+.study-lead { font-size: clamp(1.25rem, 1.8vw, 1.625rem); line-height: 1.4; letter-spacing: -.02em; }
+.study-role { margin-top: 1.375rem; }
+.study-role strong { display: block; margin-bottom: .25rem; }
+.study-links { flex-wrap: wrap; margin-top: 1.75rem; font-size: 1rem; gap: 1rem; }
+.study-links a { min-height: 3rem; box-shadow: .1875rem .1875rem; }
+.study-hero aside {
+  border: .1875rem solid;
   border-radius: 1.375rem;
-  box-shadow: 0.375rem 0.375rem 0 #121212;
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s;
-  cursor: pointer;
-  text-align: left;
-  font-family: var(--font-sans);
+  box-shadow: .4rem .4rem;
+  overflow: hidden;
+  background: white;
 }
-.navbtn:hover {
-  transform: translate(-0.1875rem, -0.1875rem);
-  box-shadow: 0.625rem 0.625rem 0 #121212;
+.study-hero .project-art {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-bottom: .1875rem solid;
+  background: radial-gradient(#12121230 .0625rem, transparent .08rem) 0 0 / 1.125rem 1.125rem, var(--study-color);
 }
-.navbtn:active {
-  transform: translate(0.1875rem, 0.1875rem);
-  box-shadow: 0.125rem 0.125rem 0 #121212;
+.study-hero .project-art svg { width: 100%; height: clamp(13rem, 19vw, 17rem); }
+.study-hero .project-art text { font: 700 1.25rem var(--font-mono); stroke: none; }
+.study-hero .project-art text:not([fill]) { fill: #121212; }
+.study-hero aside > div:last-child { padding: 1.25rem 1.5rem 1.5rem; }
+.study-hero aside p { margin-top: .375rem; font-weight: 500; }
+.study-facts, .study-flow {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  border-top: .125rem solid;
 }
-
-/* ── Layout helpers (desktop values = the design's inline styles) ── */
-.work-sec {
-  padding-top: 10.625rem;
-}
-.case-h1 {
-  font-size: clamp(5.25rem, 10.5vw, 10.5rem);
-}
-.res-num {
-  font-size: clamp(4.25rem, 7vw, 7rem);
-}
-.arch-row {
-  display: flex;
-  align-items: stretch;
-  gap: 0;
-}
-.arch-lane {
-  flex: 1 1 0;
-}
-.arch-arrow {
-  width: 5.5rem;
+.study-facts { padding-block: 1.5rem; font-size: 1rem; }
+.study-facts strong { display: block; margin-bottom: .25rem; }
+.study-flow { padding-block: 3rem; }
+.study h2 { font-size: clamp(2rem, 3.3vw, 3.25rem); }
+.study-flow li { display: flex; align-items: flex-start; gap: 1.25rem; }
+.study-flow li + li { margin-top: 2rem; }
+.study-flow .mono {
+  background: #ffd23f;
+  font-weight: 700;
+  border-radius: 50%;
+  border: .125rem solid;
   flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
 }
-.tl-line {
-  display: block;
+.study h3 { font-size: 1.5rem; margin-block: .25rem .5rem; letter-spacing: -.025em; }
+.study-notes { border-bottom: .125rem solid; }
+.study-notes details { border-top: .125rem solid; padding-block: 1.125rem; }
+.study-notes summary { font-weight: 700; font-size: 1.25rem; }
+.study-notes summary::after { content: "+"; float: right; }
+.study-notes details[open] summary::after { content: "−"; }
+.study-notes details > div, .study-notes details > p { margin-top: 1.5rem; max-width: 65ch; }
+.study-notes pre {
+  margin-block: 1rem;
+  padding: 1rem;
+  background: white;
+  border: .125rem solid;
+  border-radius: .75rem;
+  overflow: auto;
+  white-space: pre;
+  font-size: .9375rem;
 }
-.ftabs {
-  display: flex;
-  gap: 0.625rem;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  margin-top: 3.5rem;
-  padding-left: 0.75rem;
+.study-notes small { overflow-wrap: anywhere; color: #494949; }
+.study-end { justify-content: space-between; margin-top: 2rem; font-size: 1.375rem; }
+.study-end small { display: block; font-size: .9375rem; font-weight: 500; }
+.study-end a:last-child { text-align: right; }
+@media (max-width: 52em) {
+  .study { font-size: 1.0625rem; }
+  .study-hero, .study-flow { grid-template-columns: 1fr; }
+  .study h1 { font-size: clamp(2.5rem, 11vw, 4.5rem); }
+  .study-hero .project-art svg { height: 10rem; }
+  .study-hero aside > div:last-child { padding: 1rem; }
+  .study-flow { padding-block: 2rem; }
 }
-
-/* Stacks into a single readable column on tablets / phones. */
-@media (max-width: 68.75em) {
-  .arch-row {
-    flex-direction: column;
-  }
-  .arch-lane {
-    flex: none;
-  }
-  .arch-arrow {
-    width: auto;
-    flex-direction: row;
-    padding: 0.875rem 0;
-  }
-  .arch-arrow svg {
-    transform: rotate(90deg);
-    width: 2.5rem;
-  }
-  .tl-line {
-    display: none;
-  }
+@media (max-width: 37em) {
+  .study-nav { gap: .5rem; font-size: .9375rem; }
+  .study-nav > span { display: none; }
+  .study-nav summary { padding-inline: .5rem; gap: .25rem; }
+  .study-nav details a { padding: .5rem .25rem; }
+  .study-facts { grid-template-columns: 1fr; gap: 1rem; }
+  .study-links { gap: .75rem; font-size: .875rem; }
+  .study-links a { padding-inline: .625rem; }
+  .study-flow li { gap: .75rem; }
+  .study-end { font-size: 1.125rem; }
 }
-@media (max-width: 40em) {
-  .work-sec {
-    padding-top: 6.5rem;
-  }
-  .case-h1 {
-    font-size: clamp(3rem, 15vw, 5.25rem);
-  }
-  .work .h2 {
-    font-size: clamp(2.625rem, 12vw, 3.5rem);
-  }
-  .res-num {
-    font-size: clamp(3.25rem, 16vw, 4.25rem);
-  }
-  .work .code {
-    font-size: 0.8125rem;
-    line-height: 1.625rem;
-  }
-  .navbtn {
-    padding: 1.5rem 1.375rem;
-  }
-  /* file tabs: one scrollable row instead of wrapping into stacked rows */
-  .ftabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-top: 2rem;
-    padding: 0.875rem 0.75rem 0;
-    scrollbar-width: none;
-  }
-  .ftabs::-webkit-scrollbar {
-    display: none;
-  }
-  .ftab {
-    min-height: 3.125rem;
-    padding: 0 0.875rem;
-    font-size: 0.8125rem;
-  }
-  .ftab[aria-current="page"] {
-    min-height: 3.625rem;
-  }
-  .wp {
-    padding: 1.75rem 1.25rem 2rem !important;
-  }
+@media (max-width: 23em) {
+  .study-nav { gap: .375rem; font-size: .8125rem; }
+  .study-nav details .mono { display: none; }
+  .study-links a { flex-grow: 1; }
 }
