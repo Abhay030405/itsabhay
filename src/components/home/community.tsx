@@ -25,7 +25,7 @@ function ClubBadge({ coding }: { coding: boolean }) {
 export function Responsibilities() {
   return (
     <section className="sec clubs" id="responsibilities" aria-labelledby="clubs-h">
-      <span className="tag">{"// 05 — campus life"}</span>
+      <span className="tag">{"// 03 — campus life"}</span>
       <h2 id="clubs-h">Positions of <span>Responsibility</span></h2>
       <div className="club-grid">
         {clubRoles.map(({ name, points }, i) => (
@@ -52,6 +52,16 @@ const platforms = [
   ["Kaggle", profile.links.kaggle],
 ] as const;
 
+function PlatformMark({ name }: { name: typeof platforms[number][0] }) {
+  const marks = {
+    LeetCode: <path d="M17 2 5 14q-2 2 0 4l3 3q2 2 5 0l4-4M9 10q3-3 6-1l2 2m-5 3h9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />,
+    GitHub: <path d="M12 1a11 11 0 0 0-3.5 21.4c.5.2.7-.2.7-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.7 1 .7 2.1v3c0 .3.2.7.7.5A11 11 0 0 0 12 1Z" />,
+    Codeforces: <path d="M1 8h6v13H1zM9 3h6v18H9zM17 11h6v10h-6z" />,
+    Kaggle: <path d="M5 1h3.5v12L15 6.5h4.7l-7.5 7.4L20 23h-4.6l-6-6.9-.9.9v6H5Z" />,
+  };
+  return <svg aria-hidden="true" className="platform-mark" viewBox="0 0 24 24" fill="currentColor">{marks[name]}</svg>;
+}
+
 export function CodingProfiles() {
   return (
     <section id="profiles" aria-labelledby="profiles-h">
@@ -64,9 +74,10 @@ export function CodingProfiles() {
           {platforms.map(([name, url]) => (
             <li key={name}>
               <a href={url} target="_blank" rel="noopener noreferrer">
+                <PlatformMark name={name} />
                 <strong>{name}</strong>
                 <span className="mono">@{url.split("/").filter(Boolean).at(-1)}</span>
-                <span aria-hidden="true">↗</span>
+                <span className="profile-arrow" aria-hidden="true">↗</span>
               </a>
             </li>
           ))}

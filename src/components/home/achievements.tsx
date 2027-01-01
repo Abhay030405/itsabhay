@@ -85,7 +85,7 @@ export function Achievements() {
       <div ref={runway} className="achievement-scroll">
         <div ref={stage} className="achievement-stage">
           <header className="text-center">
-            <SecHead tag="// 04 — milestones" id="achievements-h" us="#7ce0b3">
+            <SecHead tag="// 05 — milestones" id="achievements-h" us="#7ce0b3">
               ~/achievements
             </SecHead>
           </header>

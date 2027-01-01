@@ -60,9 +60,9 @@ export default function Home() {
       <Marquee />
       <About />
       <Experience />
+      <Responsibilities />
       <Work />
       <Achievements />
-      <Responsibilities />
       <CodingProfiles />
       <Contact />
     </div>

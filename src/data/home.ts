@@ -142,7 +142,7 @@ export const achievements = [
   },
 ] as const;
 
-// Sample talking points. Replace with the activities for each club.
+// Student Mentorship Club bullets are sample copy.
 export const clubRoles = [
   {
     name: "Student Mentorship Club",
@@ -155,9 +155,9 @@ export const clubRoles = [
   {
     name: "Computer Coding Club",
     points: [
-      "Ran weekly problem-solving sessions for beginners.",
-      "Organised coding contests and walked through solutions afterwards.",
-      "Reviewed members’ code and suggested simpler approaches.",
+      "Organised machine learning and AI hackathons on campus and wrote the problem statements.",
+      "Guided juniors as they learned to work with ML models.",
+      "Worked on the AI and ML components of college projects.",
     ],
   },
 ];
