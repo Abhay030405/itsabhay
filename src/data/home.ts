@@ -26,6 +26,13 @@ type HomeProject = {
 
 export const projects: HomeProject[] = [
   {
+    id: "bimaaudit", name: "BimaAudit", typeLabel: "Claim auditor", team: "Team of 3",
+    desc: "Checks a health insurance payout against the hospital bill and policy, line by line.",
+    build: "I built the claim upload flow and linked each chat to its TrueForge session.",
+    result: "Flagged a ₹6,750 shortfall in a synthetic claim.",
+    stack: ["Python", "React", "TrueForge", "MCP"], bar: "#85ebbf",
+  },
+  {
     id: "orbi", name: "Orbi", typeLabel: "Voice agent", team: "Solo",
     desc: "Control a Windows PC and an Android phone by voice.",
     build: "I built the voice loop and logged each action in SQLite so retries can’t run it twice.",
@@ -87,13 +94,6 @@ export const projects: HomeProject[] = [
     build: "I designed the message protocol in JSON Schema and generated Python types from it.",
     result: "Protocol defined. The relay, planner and clients are in development.",
     stack: ["Python", ".NET", "Kotlin", "JSON Schema"], bar: "#ffdc71",
-  },
-  {
-    id: "bimaaudit", name: "BimaAudit", typeLabel: "Claim auditor", team: "Team of 3",
-    desc: "Checks a health insurance payout against the hospital bill and policy, line by line.",
-    build: "I built the claim upload flow and linked each chat to its TrueForge session.",
-    result: "Flagged a ₹6,750 shortfall in a synthetic claim.",
-    stack: ["Python", "React", "TrueForge", "MCP"], bar: "#85ebbf",
   },
 ];
 
